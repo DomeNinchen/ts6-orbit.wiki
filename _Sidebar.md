@@ -2,6 +2,8 @@
 
 * [Home](Home)
 * [Getting Started](Getting-Started)
+  * [Setup: same machine](Setup-Same-Machine)
+  * [Setup: elsewhere / rented](Setup-Remote-or-Hosted)
 * [Users and Roles](Users-and-Roles)
 
 **Using the app**

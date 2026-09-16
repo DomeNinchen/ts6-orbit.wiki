@@ -10,7 +10,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 
 | I want to… | Go to |
 |---|---|
-| Install it and connect my TeamSpeak server | [Getting Started](Getting-Started) |
+| Install it and connect my TeamSpeak server | [Getting Started](Getting-Started) — then [same machine](Setup-Same-Machine) or [elsewhere / rented](Setup-Remote-or-Hosted) |
 | Give someone access without making them an admin | [Users and Roles](Users-and-Roles) |
 | Understand why a permission isn't doing what I expect | [Permissions](Permissions) |
 | Work on server or channel groups, copy them between servers | [Server and Channel Groups](Server-and-Channel-Groups) |
@@ -45,4 +45,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.3, last edited 17.09.2026
+v0.5, last edited 17.09.2026
