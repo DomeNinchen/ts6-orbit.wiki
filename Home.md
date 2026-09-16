@@ -1,8 +1,48 @@
-# Welcome to the ts6forkmanager wiki!
+# TS6 Manager Wiki
 
-![alt](https://github.com/DomeNinchen/ts6forkmanager/raw/main/docs/logo.png)
+![TS6 Manager](https://github.com/DomeNinchen/ts6forkmanager/raw/main/docs/logo.png)
 
-Example Text
+A web interface for administering TeamSpeak servers. This wiki explains **how to actually use it**, and why some things behave the way they do.
+
+The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version — what this is and how to get it running. Everything longer lives here.
+
+## Where do I go for what?
+
+| I want to… | Go to |
+|---|---|
+| Install it and connect my TeamSpeak server | [Getting Started](Getting-Started) |
+| Give someone access without making them an admin | [Users and Roles](Users-and-Roles) |
+| Understand why a permission isn't doing what I expect | [Permissions](Permissions) |
+| Work on server or channel groups, copy them between servers | [Server and Channel Groups](Server-and-Channel-Groups) |
+| Automate something (welcome messages, temp channels, cleanup) | [Bot Flows](Bot-Flows) |
+| Play music or stream video into a channel | [Music Bots](Music-Bots) |
+| Hand someone admin rights, or set up a temporary server password | [Tokens and Passwords](Tokens-and-Passwords) |
+| Find out why something silently isn't happening | [Troubleshooting](Troubleshooting) |
+| Look up an environment variable | [Configuration](Configuration) |
+| Put it behind a reverse proxy | [Deployment](Deployment) |
+| Work on the code itself | [Development](Development) |
+
+**If you read only one page, make it [Tips and Pitfalls](Tips-and-Pitfalls).** It collects the things that cost people the most time — behaviour that looks like a bug but isn't, and a few places where TeamSpeak's own documentation is wrong.
+
+## What this fork is
+
+It started as a fork of [clusterzx/ts6-manager](https://github.com/clusterzx/ts6-manager), because of a persistent video-streaming stutter that was never resolved upstream and a set of untriaged security findings. Both were fixed here, and it has grown well past that since — a bot flow engine, music bots with video streaming, SSO, two-factor authentication, role-based access, and a considerably deeper permission editor.
+
+The [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md) documents every user-visible change in the order it shipped, including the reasoning behind the more unusual decisions.
+
+## The shape of the thing
+
+Three containers, which is worth knowing when something breaks:
+
+* **backend** — talks to your TeamSpeak server, runs the bot flow engine and the music bots, holds the database
+* **frontend** — the web interface you log into
+* **sidecar** — a small Go service that handles WebRTC video streaming only. If you never stream video, it simply sits idle
+
+Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; this app connects to it over its query interface like any other admin tool would.
+
+## A note on permissions
+
+TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree**. That ordering is documented incorrectly on TeamSpeak's current documentation website; the page explains what the server actually does and where that is written down.
 
 ***
-Initial Release v0.1, last edited 17.09.2026
+v0.2, last edited 17.09.2026

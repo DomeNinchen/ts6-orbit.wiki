@@ -1,0 +1,95 @@
+# Permissions
+
+TeamSpeak's permission system is the part that costs administrators the most time. This page explains the model first, then the tools this app gives you for working with it.
+
+## The five layers
+
+A permission can be granted in five different places. TeamSpeak calls them tiers:
+
+| Tier | Layer | What it is |
+|---|---|---|
+| 1 | **Server Group** | A group a client belongs to. Applies everywhere on the server. A client can be in several at once |
+| 2 | **Client** | Set directly on one specific client, server-wide |
+| 3 | **Channel** | A property of the channel itself — e.g. the talk power needed to speak in it |
+| 4 | **Channel Group** | A group a client holds *within one channel*. Every client is in exactly one per channel |
+| 5 | **Client in Channel** | One client, in one specific channel. The narrowest possible scope |
+
+If a permission isn't set on any layer, it counts as zero or false.
+
+## Which layer wins
+
+**A higher tier overwrites a lower one.** In order:
+
+> Server Group → Client → Channel → Channel Group → Client in Channel
+
+This surprises people, so it is worth stating plainly: **a channel group beats a permission set directly on the client.** Being "personally" granted something does not make it win.
+
+> ⚠️ **TeamSpeak's own documentation website gets this wrong.** Its permissions page lists client permissions as the highest priority and channel-client third. The correct order is the one above, as documented in `doc/server/permissiondoc.txt`, which ships with the server itself. If you have ever been confused by conflicting explanations online, this is why.
+
+### Several groups, same permission
+
+Within a single tier — a client in three server groups, all granting `i_client_kick_power` — the **highest value wins**.
+
+### The negate flag
+
+Negate exists to build groups that take something *away*. If any entry for that permission carries the negate flag, the result within that tier is the **lowest negated value** instead of the highest.
+
+The classic use is a "Sticky" group containing only `i_channel_join_power = -1` with negate set. Anyone put in it can no longer switch channels, even if another of their groups grants a positive value.
+
+### The skip flag
+
+Skip protects a permission from being overridden by the channel layers. Set on a **Server Group (1)** or **Client (2)** permission, it means that permission *"will not be altered by any overlapping permission in the Channel Groups (Tier 4) or the Channel (Tier 3) layer"*.
+
+This is how an admin group stays immune to channel groups: without skip, any channel group could quietly restrict your administrators inside a channel.
+
+Note that skip does **not** protect against Tier 5 (Client in Channel) — the documentation names only tiers 3 and 4.
+
+## The Permissions page
+
+Five tabs correspond to the five layers above, plus two tools that work across all of them.
+
+### Editing one entity
+
+Pick a layer, pick an entity on the left, edit its permissions on the right. Permissions are grouped into categories; use the search box to narrow down.
+
+* **Only show set** hides everything this entity doesn't explicitly define — usually what you want, since the full list is around 500 entries.
+* **Advanced / Simple** switches what each row is labelled with. *Advanced* shows the raw name (`b_virtualserver_create`), *Simple* shows TeamSpeak's own plain-language description ("Create virtual servers"). Whichever isn't shown appears on hover. This applies everywhere, including the dialogs.
+
+The **Client in Channel** tab works differently from the others by necessity: TeamSpeak has no command to list every channel-client override that exists on a server, so there is nothing to browse. Pick a channel, then add the clients you want to work on.
+
+### Bulk Apply
+
+Select several entities with the checkboxes, and you get Bulk Apply: set a value once and push it to all of them. Current per-entity values aren't shown here — this is a write tool, not a comparison.
+
+### Compare
+
+With several entities selected, switch to Compare to see them side by side, one column each, and edit any single cell independently.
+
+* **With three or fewer entities**, every row colours itself automatically: **red** is the highest value in that row, **green** the lowest, **yellow** a tie or the middle value, **pink** means not set. No clicking required.
+* **With more than three**, that ranking stops making sense, so it falls back to a reference-based scheme: click any cell to pin it, and the rest of that row colours relative to it.
+* **Add/Remove Perm** controls which permissions are listed. Everything is shown by default; untick what you don't care about. It is organised into category tabs with a select-all per tab.
+* **Add Target** loads a previously exported group file as an extra, read-only column — useful for comparing a live group against a saved reference or against a group from another server.
+* **Only show differing** hides every row where all columns agree.
+
+### Find Permission
+
+The reverse lookup: *"where is this permission actually set?"*
+
+Pick a permission and get every place it is assigned across all five layers, with the entity's real name and the value. Clicking a result opens it in the editor.
+
+Useful when you know something is granting an ability but not where it comes from.
+
+### Permission Overview
+
+Pick a client **and** a channel, and see every permission that applies to them there, with the layer each one comes from.
+
+Where several layers grant the same permission, the winning one is highlighted and the losing sources stay listed, struck through with their values. That is deliberate: TeamSpeak reports every contributing layer but never tells you which one it actually used, and there is no command that reveals the effective value for another client. The winner is therefore calculated here, following the tier rules above — so the raw sources stay visible for you to check.
+
+## Exporting and importing groups
+
+On the Server Groups and Channel Groups pages you can select groups with checkboxes and export them to a JSON file containing each group's name and full permission set. Import reads that file back and creates **new** groups — it never overwrites an existing group, even on a name collision.
+
+Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
+
+***
+v0.2, last edited 17.09.2026
