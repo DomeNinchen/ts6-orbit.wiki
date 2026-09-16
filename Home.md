@@ -42,7 +42,7 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 
 ## A note on permissions
 
-TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree**. That ordering is documented incorrectly on TeamSpeak's current documentation website; the page explains what the server actually does and where that is written down.
+TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.2, last edited 17.09.2026
+v0.3, last edited 17.09.2026

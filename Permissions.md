@@ -24,7 +24,7 @@ If a permission isn't set on any layer, it counts as zero or false.
 
 This surprises people, so it is worth stating plainly: **a channel group beats a permission set directly on the client.** Being "personally" granted something does not make it win.
 
-> ⚠️ **TeamSpeak's own documentation website gets this wrong.** Its permissions page lists client permissions as the highest priority and channel-client third. The correct order is the one above, as documented in `doc/server/permissiondoc.txt`, which ships with the server itself. If you have ever been confused by conflicting explanations online, this is why.
+> This is documented in `doc/server/permissiondoc.txt`, which ships with the TeamSpeak server itself — worth reading in full if you administer permissions regularly. Explanations found elsewhere online sometimes state a different order, so prefer that file.
 
 ### Several groups, same permission
 
@@ -92,4 +92,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.2, last edited 17.09.2026
+v0.3, last edited 17.09.2026

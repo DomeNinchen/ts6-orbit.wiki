@@ -1,25 +1,68 @@
 # Configuration
 
-> 🚧 This page is still being written. The environment variable tables will move here from the README.
+Almost nothing here is required. `JWT_SECRET` is the only variable you genuinely have to set; everything else has a working default, and most settings that matter day to day are changed in the UI rather than in `.env`.
 
-Planned content:
-
-* **Backend environment variables** — currently in the [README](https://github.com/DomeNinchen/ts6forkmanager#environment-variables)
-* **Sidecar environment variables** (video streaming) — currently [here](https://github.com/DomeNinchen/ts6forkmanager#environment-variables--sidecar-video-streaming)
-* Which settings live in the database and are changed in the UI rather than in `.env`
-* Where data is stored, and what to back up
-
-Two that matter from the start:
+## The two that matter from the start
 
 * **`JWT_SECRET` is required.** The backend refuses to start in production without it.
-* **`ENCRYPTION_KEY` is optional but recommended.** It encrypts stored credentials — API keys and SSH passwords. If unset, `JWT_SECRET` is used instead, which means rotating that secret would make stored credentials unreadable.
+* **`ENCRYPTION_KEY` is optional but recommended.** It encrypts stored credentials — API keys and SSH passwords. If unset, `JWT_SECRET` is used instead, which means rotating that secret would make every stored credential unreadable.
 
-Generate both with:
+Generate both:
 
 ```bash
 echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
 echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 ```
 
+## Backend
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `JWT_SECRET` | — | **Required.** Secret for JWT signing. Must be set in production. |
+| `ENCRYPTION_KEY` | — | Optional. Dedicated key for AES-256-GCM credential encryption. Falls back to `JWT_SECRET` if not set. |
+| `PORT` | `3001` | Backend port |
+| `DATABASE_URL` | `file:./data/ts6webui.db` | SQLite database path |
+| `JWT_ACCESS_EXPIRY` | `15m` | Access token lifetime |
+| `JWT_REFRESH_EXPIRY` | `7d` | Refresh token lifetime |
+| `FRONTEND_URL` | `http://localhost:3000` | CORS origin |
+| `MUSIC_DIR` | `/data/music` | Root for the media library. New uploads and downloads are organized into `music/` and `video/` subfolders underneath it; files sitting directly in the root (from before that split, or a volume shared with another app) are still picked up by the library scan and the stream-source picker |
+| `SIDECAR_URL` | — | Optional. Full URL of the WebRTC sidecar service (e.g. `http://ts6-sidecar:9800`). Set in Docker when the sidecar runs as a separate container. |
+| `SIDECAR_BINARY_PATH` | `sidecar` | Path to the sidecar binary, used only in local mode (running the sidecar as a subprocess instead of a separate container). |
+| `YT_COOKIE_FILE` | — | Optional. Path to a Netscape-format `cookies.txt` for yt-dlp. Can also be managed under **Settings → YouTube**. |
+| `TS_ALLOW_SELF_SIGNED` | `false` | Set to `true`/`1` to accept self-signed TLS certificates when connecting to the TeamSpeak WebQuery API. |
+| `VOICE_DEBUG` | unset (off) | Legacy. Verbose voice-bot/audio-pipeline logging. Only read once, on first boot, to seed the database-backed setting if it has never been saved — after that **Settings → Debug** is authoritative and this variable is ignored. |
+| `RANK_CHECK_DEBUG` | unset (off) | Legacy. As above, for per-client Rank Check detail. Promotions, errors and the per-run summary always log regardless. Prefer **Settings → Debug**, which toggles at runtime without a restart. |
+| `NODE_ENV` | `development` | Set to `production` in Docker; enables the startup guard that refuses a default `JWT_SECRET`. |
+
+## Sidecar (video streaming)
+
+These are tuning knobs — none are required for a working setup. Defaults below are the sidecar's own built-in fallbacks, read from `packages/sidecar/main.go`. The shipped `docker-compose.yml` raises `VIDEO_QUEUE_SIZE` and `AUDIO_QUEUE_SIZE` to `8192`/`16384`, sized for the server this fork was tuned against rather than as a hard requirement.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `SIDECAR_PORT` | `9800` | HTTP API port |
+| `FFMPEG_PATH` | `ffmpeg` | Path to the ffmpeg binary |
+| `SIDECAR_DEBUG_LOGS` | unset (off) | Set to `1` for verbose per-packet debug logging |
+| `STUN_SERVERS` | built-in public list | Comma-separated STUN server URLs, overriding the default list |
+| `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` | `50000` / `50100` | Fixed UDP port range for WebRTC ICE candidates, so it can be firewalled explicitly. Must match the published Docker port range. |
+| `VIDEO_QUEUE_SIZE` | `1024` (compose: `8192`) | Video RTP queue between the UDP reader and the pacing goroutine |
+| `AUDIO_QUEUE_SIZE` | `2048` (compose: `16384`) | Audio RTP queue |
+| `VIDEO_RTP_READ_BUFFER` | `4194304` (4 MiB) | OS-level UDP socket read buffer for the video port |
+| `AUDIO_RTP_READ_BUFFER` | `1048576` (1 MiB) | OS-level UDP socket read buffer for the audio port |
+| `SYNC_PLAYOUT_BUFFER_MS` | `50` | Baseline playout buffer added on top of measured latency in the A/V sync pacing |
+| `SYNC_VIDEO_BIAS_MS` | `0` | Extra holdback applied to video only, to fine-tune A/V sync |
+| `SYNC_MAX_DELAY_MS` | `500` | Upper bound on the computed pacing delay — stops a single bad RTP timestamp from stalling playback and overflowing the queues |
+| `VIDEO_WIDTH` / `VIDEO_HEIGHT` / `VIDEO_FRAMERATE` | `1280` / `720` / `30` | Fallback dimensions and framerate when no preset is given (e.g. the idle black-screen source) |
+| `VIDEO_BITRATE` | `1500k` | Fallback video bitrate when none is passed by the app |
+| `AUDIO_BITRATE` | `128k` | Audio encode bitrate |
+| `AUDIO_DELAY_MS` | `0` | Manual audio delay (`adelay` filter); expected to stay `0` under the current pacing logic |
+| `VIDEO_CPU_USED` | `4` | libvpx `-cpu-used` — a speed/quality tradeoff (0 = slowest/best, 8 = fastest/worst), **not** a core count |
+| `VIDEO_ENCODE_THREADS` | host CPU cores | `-threads` passed to libvpx, which unlike most ffmpeg encoders doesn't auto-scale across cores |
+| `VIDEO_BUFSIZE` | 2× the target bitrate | ffmpeg `-bufsize` rate-control buffer. Scales with bitrate so high-bitrate streams aren't limited by too small a buffer; set explicitly to override |
+
+## Settings that live in the database
+
+Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
+
 ***
-v0.2, last edited 17.09.2026
+v0.3, last edited 17.09.2026

@@ -4,7 +4,7 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 ## Permissions
 
-**A channel group beats a permission set directly on a client.** This is the single most common misconception, and TeamSpeak's own documentation website states the opposite. See [Permissions](Permissions) for the correct order and where it is documented.
+**A channel group beats a permission set directly on a client.** This is the single most common misconception — granting something to one person specifically does not make it win. See [Permissions](Permissions) for the full order and where it is documented.
 
 **TeamSpeak's built-in template groups cannot be assigned to anyone.** Every server ships with template versions of Channel Admin, Operator, Voice and Guest alongside the real ones. They exist as blueprints for new virtual servers. Trying to assign one fails with *"invalid group ID"* (error 2560). This app only offers the assignable groups in its pickers, but if you work with the query interface directly, this is why an assignment may be rejected for no apparent reason.
 
@@ -49,4 +49,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.2, last edited 17.09.2026
+v0.3, last edited 17.09.2026
