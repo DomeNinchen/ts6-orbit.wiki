@@ -10,9 +10,9 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 |---------|-------------|
 | `!radio` | List available radio stations |
 | `!radio <id>` | Play a radio station |
-| `!play <url, search terms, or Spotify track link>` | Play immediately. Search terms are resolved via YouTube search, Spotify links via their public page |
+| `!play <url, search terms, or Spotify track link>` | Queue it, or start it if nothing is playing — it never cuts off a running track. Search terms are resolved via YouTube search, Spotify links via their public page |
 | `!play` | Resume paused playback |
-| `!queue <url, search terms, or Spotify track link>` (alias `!add`) | Add to the queue without interrupting what's playing |
+| `!queue <url, search terms, or Spotify track link>` (alias `!add`) | The same as `!play <url>`; the command also takes `show`, `remove <n>`, `<n>` and `clear` |
 | `!stop` | Stop playback — replies "Nothing was playing." if there wasn't any |
 | `!pause` | Toggle pause and resume |
 | `!skip` / `!next` | Next track in the queue |
@@ -35,6 +35,8 @@ Audio and video live in a shared folder on the backend (`MUSIC_DIR`, see [Config
 * **Scan for new files**, which picks up anything already sitting in the folder, for instance a volume shared with another application
 
 New uploads and downloads are sorted into `music/` and `video/` subfolders automatically; anything sitting loose in the root is still found.
+
+> Neither chat command can interrupt a running track - that is deliberate, so nobody in the channel can cut off what everyone else is listening to. Interrupting on purpose is done from the web interface, where the Play Music dialog offers **Play** and **Queue** next to each other for both library tracks and previously requested links.
 
 > **"Keep played songs"** (Settings → YouTube) controls only the ad-hoc downloads made by `!play`, `!queue` and `!stream`. Turn it off and those are deleted about an hour after playing, to save disk space. Anything you added deliberately through the Library tab is always kept.
 
@@ -95,4 +97,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.7, last edited 17.09.2026
+v0.8, last edited 17.09.2026
