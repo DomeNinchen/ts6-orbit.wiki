@@ -56,7 +56,15 @@ A queued link is only fetched when its turn comes, so queueing ten videos does n
 
 Presets are 480p (1500k, 30fps), 720p (4000k, 60fps) and 1080p (6000k, 60fps). A preset sets resolution, frame rate and bitrate together.
 
-What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate and bitrate, with one button to put the shipped values back. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+
+### Volume
+
+Streams start at **10% of the video's own level**, and that is almost certainly what you want. A video is mastered at whatever loudness its creator chose, which is routinely far above the level people speak at in a channel — a stream at its own level arrives as a shout. Viewers can turn their own player up; they cannot turn down something that is already too loud for them.
+
+The percentage is set under **Settings → Streaming** and applies from the next stream on. There is no control on a running stream on purpose: ffmpeg fixes the level when it starts, so changing it mid-stream would mean restarting the video for everyone watching. Decide before you start, or restart the stream.
+
+The level in force is shown in the stream's status line in the web interface, next to the preset — worth a look if someone reports that a stream is inaudible.
 
 The web interface has a preview player with a mute toggle, and a live viewer list where you can remove individual viewers.
 
@@ -87,4 +95,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.6, last edited 17.09.2026
+v0.7, last edited 17.09.2026

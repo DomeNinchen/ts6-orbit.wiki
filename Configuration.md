@@ -36,7 +36,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 
 ## Sidecar (video streaming)
 
-> Looking for the stream's resolution, frame rate or bitrate? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
+> Looking for the stream's resolution, frame rate, bitrate or volume? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
 
 These are tuning knobs — none are required for a working setup. Defaults below are the sidecar's own built-in fallbacks, read from `packages/sidecar/main.go`. The shipped `docker-compose.yml` raises `VIDEO_QUEUE_SIZE` and `AUDIO_QUEUE_SIZE` to `8192`/`16384`, sized for the server this fork was tuned against rather than as a hard requirement.
 
@@ -67,4 +67,4 @@ These are tuning knobs — none are required for a working setup. Defaults below
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.6, last edited 17.09.2026
+v0.7, last edited 17.09.2026
