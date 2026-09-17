@@ -20,7 +20,9 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!vol` | Show the current volume |
 | `!vol <0-100>` | Set the volume |
 | `!np` | Show the current track |
-| `!stream <url, search terms, or Spotify link> [preset]` | Start or switch a video stream; optional trailing `480p`, `720p` or `1080p` |
+| `!stream <url, search terms, or Spotify link> [preset]` | Start a video stream, or **queue behind one that is already running**; optional trailing `480p`, `720p` or `1080p` |
+| `!streamqueue` | Show what is streaming and what follows, with who asked for each |
+| `!streamskip` | Move on to the next queued video early |
 | `!stopstream` | Stop the video stream, independently of audio playback |
 | `!viewers` | List the clients currently watching the video stream |
 
@@ -40,7 +42,23 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 Sources can be YouTube, Twitch, a direct URL, or a video already in your library. YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
-Quality presets are 480p, 720p and 1080p. The web interface has a preview player with a mute toggle, and a live viewer list where you can remove individual viewers.
+### The stream queue
+
+`!stream` behaves like `!play`: if nothing is streaming it starts one, and if something already is, the new video is **lined up behind it** rather than cutting off whatever everyone is currently watching. The reply tells you the position. When a video plays through, the next one takes over without the stream going down — viewers stay connected and keep watching. Only an empty queue stops the stream.
+
+`!streamqueue` prints what is playing and what follows; `!streamskip` moves on early. Removing a single entry, and switching over immediately instead of queueing, are done in the web interface: the source field there offers both **Queue** and **Switch now**, and the **Up Next** panel lists the queue with a remove button per entry and a skip button.
+
+A queued link is only fetched when its turn comes, so queueing ten videos does not download ten files up front. The flip side is that a link can have gone stale by then — deleted, region-locked, or longer than the duration limit. Such an entry is skipped with a log line and the queue carries on; it does not end the stream.
+
+> Queueing is per stream, not per bot. `!stopstream` is an explicit "that's enough" and discards anything still queued.
+
+### Quality
+
+Presets are 480p (1500k, 30fps), 720p (4000k, 60fps) and 1080p (6000k, 60fps). A preset sets resolution, frame rate and bitrate together.
+
+What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate and bitrate, with one button to put the shipped values back. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+
+The web interface has a preview player with a mute toggle, and a live viewer list where you can remove individual viewers.
 
 Video needs the sidecar container running, and its UDP ports reachable — see [Deployment](Deployment), which covers the single most common reason streaming fails.
 
@@ -69,4 +87,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.3, last edited 17.09.2026
+v0.6, last edited 17.09.2026
