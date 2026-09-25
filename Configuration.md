@@ -62,9 +62,22 @@ These are tuning knobs — none are required for a working setup. Defaults below
 | `VIDEO_ENCODE_THREADS` | host CPU cores | `-threads` passed to libvpx, which unlike most ffmpeg encoders doesn't auto-scale across cores |
 | `VIDEO_BUFSIZE` | 2× the target bitrate | ffmpeg `-bufsize` rate-control buffer. Scales with bitrate so high-bitrate streams aren't limited by too small a buffer; set explicitly to override |
 
+## GitHub API Token (Update Status)
+
+**Settings → Update Status** checks this deployment's version against GitHub, using three unauthenticated API calls per check. GitHub limits unauthenticated calls to 60/hour for the *whole server*, shared with anything else on it that talks to GitHub — a handful of container restarts (each one checks once at boot) plus a couple of manual "Recheck Now" clicks is enough to exhaust it, after which every result reads `unknown` until the hourly reset. Without a token, "Recheck Now" is throttled to 20 uses/hour server-side specifically to avoid that.
+
+A token raises the limit to 5,000/hour. It needs **no repository access at all** — it only ever reads this repo's public files.
+
+**To create one** (GitHub → your profile → Settings → Developer settings → Personal access tokens):
+
+* **Fine-grained token** (`github_pat_...`): [generate one here](https://github.com/settings/tokens?type=beta). Set repository access to **Public Repositories (read-only)** — no specific repository or permission checkboxes needed. These tokens require an expiration date (GitHub caps it, typically at 1 year), so it will eventually need regenerating.
+* **Classic token** (`ghp_...`), simpler if you'd rather not think about renewal: [generate one here](https://github.com/settings/tokens/new). Leave every scope checkbox unchecked (public read access needs none of them) and set Expiration to **No expiration**.
+
+Paste the token into **Settings → Update Status → GitHub API Token → Save**. It's stored encrypted the same way server connection credentials are.
+
 ## Settings that live in the database
 
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.7, last edited 17.09.2026
+v0.8, last edited 25.09.2026
