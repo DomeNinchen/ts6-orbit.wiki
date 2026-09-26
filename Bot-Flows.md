@@ -1,19 +1,72 @@
 # Bot Flows
 
-> 🚧 This page is still being written.
+A bot flow automates something on your server: a **trigger** fires, and a chain of **actions** runs, with **conditions**, **variables** and **loops** in between if you need them. You build them in a visual editor — drag nodes onto the canvas, connect an output dot to an input dot — and nothing runs until you enable the flow.
 
-Bot flows automate things on your TeamSpeak server: a trigger fires, and a chain of actions runs.
+> Three things trip everyone up at least once, so they're worth stating first: a new flow is **disabled** until you switch it on; **event triggers need SSH** configured on the connection (everything else works with WebQuery alone); and a stored WebQuery result is **always a list**, even for a single-row command — see [Placeholders](#placeholders-and-expressions) and [Tips and Pitfalls](Tips-and-Pitfalls).
 
-Planned content:
+## The shape of a flow
 
-* **Triggers** — TeamSpeak events, cron schedules, webhooks, chat commands
-* **Actions** — kick, ban, move, message, poke, channel create/edit/delete, HTTP requests, WebQuery commands, counting online clients, list add/remove
-* **Flow control** — conditions, variables, delays, the Loop node, and optional error outputs that let a flow carry on when an action fails
-* **Placeholders** — the templating system, its filters, and the expression helpers `hasGroup()` and `count()`
-* **The template gallery** — ready-made flows including Welcome Message and Private Channel Creator
-* **Bot Identity** — giving automated actions their own name in TeamSpeak's logs
+Every flow starts with exactly one trigger and flows left to right through whatever you connect after it. Most nodes have a single output; conditions have two (true / false); actions can optionally expose an **error output** so the flow carries on down a different path when the action fails instead of stopping.
 
-Three things worth knowing before you start, covered in [Tips and Pitfalls](Tips-and-Pitfalls): a new flow is **disabled** until you switch it on, event triggers need **SSH** configured on the connection, and a stored WebQuery result is always a **list** even for single-row commands.
+## Triggers
+
+| Trigger | Fires when | Needs |
+|---|---|---|
+| **Event** | A live TeamSpeak event happens — a client joins (`notifycliententerview`), leaves (`notifyclientleftview`), moves channel (`notifyclientmoved`), a chat message, and so on | **SSH** on the connection ([Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)) |
+| **Cron** | A schedule you give in cron syntax comes round | — |
+| **Webhook** | An external system calls this flow's unauthenticated webhook URL | — |
+| **Chat command** | Someone types a `!command` you define | SSH, same as events |
+
+Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron and webhook flows work on a WebQuery-only connection.
+
+## Actions
+
+The editor groups them; the full set:
+
+- **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker.
+- **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job).
+- **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
+- **Integration** — WebQuery (run any raw ServerQuery command and store its result), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
+- **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
+
+## Flow control
+
+- **Condition** — an expression; the flow takes the true or false output. See expressions below.
+- **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions and are stored per flow.
+- **Delay** — wait a fixed time before the next node.
+- **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
+- **Log** — write a line to the execution log at a chosen level; the fastest way to see what a flow actually did.
+
+## Placeholders and expressions
+
+Any text field in a node can contain `{{...}}` placeholders, resolved when the flow runs:
+
+- `{{event.<field>}}` — data from the trigger event, e.g. `{{event.clid}}`, `{{event.client_database_id}}`.
+- `{{temp.<name>.<row>.<field>}}` — a result you stored earlier with a WebQuery action's *Store As*. **It's always a list**, so address the first row explicitly: `{{temp.myResult.0.client_unique_identifier}}`.
+- `{{var.<name>}}` — a persisted flow variable.
+- `{{time.time}}`, `{{time.timestamp}}` and similar — the current time.
+- `{{flowId}}`, `{{executionId}}`, `{{configId}}`, `{{sid}}`, `{{triggerType}}` — context about this run.
+
+Placeholders take a pipe **filter**: `{{...|uptime}}` formats a seconds count as `2d 3h 40m`, `{{...|round}}` and `{{...|floor}}` for numbers.
+
+**Condition** nodes use expression syntax (not placeholders) with these helpers: `contains`, `startsWith`, `endsWith`, `lower`, `upper`, `length`, `split`, plus two specific to this app — `hasGroup(clientGroups, groupId)` to test group membership, and `count(value)` to count the **rows** of a stored WebQuery result (a plain string length or `.length` would give the wrong answer on an array of row objects).
+
+## Bot Identity
+
+A flow's actions can run under a **separate WebQuery login** — the connection's Bot Identity — so they appear under their own name in TeamSpeak's own logs instead of blurring into your admin connection. Set it on the server connection; leave it unset and the flow uses the admin login.
+
+## The template gallery
+
+New flows can start from a ready-made template you then adjust — a much faster start than a blank canvas. The gallery ships:
+
+**Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name.
+**Onboarding & channels:** Welcome Message, Support System, Private Channel Creator.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Anti-VPN.
+**Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
+
+## Watching a flow run
+
+Each execution is recorded with its per-node log, reachable from the flow list — the place to look when a flow "did nothing." Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
 ***
-v0.2, last edited 17.09.2026
+v1.0, last edited 26.09.2026

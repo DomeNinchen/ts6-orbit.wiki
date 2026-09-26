@@ -1,0 +1,34 @@
+# Server Widgets
+
+A widget is an embeddable, public snapshot of a server — the kind of live status banner you put on a website or forum so visitors can see who's online without opening TeamSpeak. You manage them from the **Widgets** button on the Dashboard.
+
+## Creating one
+
+In the widget manager, **Create** and set:
+
+- **Name** — for your own reference.
+- **Server** and **Virtual Server ID** — which server it reports on.
+- **Theme** — a visual style for the rendered banner.
+- **Show Channel Tree** / **Show Clients** — what the widget includes.
+- **Hide Empty Channels** and **Max Channel Depth** — trim a large tree down to something that fits in a banner.
+
+## How it's embedded — and the token
+
+Each widget gets its own **token**, and that token is the public key to it: anyone with the URL can view the widget without logging in, and only that one widget's data is exposed. Three forms are served, all under `/api/widget/<token>/`:
+
+| URL | Use |
+|---|---|
+| `…/<token>/image.svg` | Sharp vector image — best for a web page |
+| `…/<token>/image.png` | Raster image — for places that won't render SVG, like some forum software |
+| `…/<token>/data` | Raw JSON — if you want to build your own display |
+
+There's also a live embed (an `<iframe>` snippet the manager gives you) for a self-updating banner rather than a static image. The manager's **SVG** and embed buttons copy the right URL or snippet for you.
+
+Because the token grants public read access, treat it like a shared link: regenerating or deleting the widget invalidates the old URL. Widget responses are briefly cached, so a change on your server shows up within a short delay rather than instantly.
+
+## What it does and doesn't expose
+
+A widget shows only what you enabled — channel tree and/or client list for the one virtual server. It's read-only and carries no management access whatsoever; the token can't be used against the rest of the API. Still, it *is* public, so don't enable the client list on a widget if who's connected is something you'd rather not put on a public page.
+
+***
+v0.1, last edited 26.09.2026

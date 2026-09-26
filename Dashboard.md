@@ -25,5 +25,9 @@ By default it times a connection to the same host the manager already uses to re
 
 **Worth knowing:** because measurement runs continuously, the configured ping target is contacted every 30 seconds around the clock, even when no dashboard is open. That's a steady, tiny stream of connections you may notice in a firewall or connection log — it's the dashboard history being kept current, not something probing your server.
 
+## Statistics vs. the Dashboard
+
+There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once.
+
 ***
-v0.1, last edited 26.09.2026
+v0.2, last edited 26.09.2026

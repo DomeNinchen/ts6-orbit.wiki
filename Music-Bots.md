@@ -26,6 +26,21 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!stopstream` | Stop the video stream, independently of audio playback |
 | `!viewers` | List the clients currently watching the video stream |
 
+## Command permissions
+
+By default anyone in the bot's channel can type any command. The **Permissions** tab on the Music Bots page restricts that per command, by TeamSpeak server group.
+
+- **Assign one or more server groups** to a command and only members of those groups may run it; everyone else gets a short refusal naming the group they'd need.
+- **Admin bypass** — designate one or more server groups that skip *every* restriction, so you don't have to add your admin group to each command individually.
+- Aliases that share a handler share one entry, so you can't restrict one and leave its twin open: `!skip`/`!next`, `!vol`/`!volume`, `!np`/`!nowplaying`, `!queue`/`!add`.
+
+The default isn't the same for every command, deliberately:
+
+- **Open to everyone until you say otherwise:** `!play`, `!stream` and `!np`/`!nowplaying` — the commands a fresh install expects everyone to use.
+- **Closed until you grant a group:** everything else (`!stop`, `!skip`, `!vol`, `!queue`, `!radio`, the stream controls…). A command in this state shows a **"No group assigned — unusable"** badge and, in chat, tells the caller nobody has been granted access yet. This is the point of the feature: privileged controls shouldn't sit open until an admin remembers to lock them down.
+
+The caller's groups are only looked up (via WebQuery) when a command actually has a restriction, so if you use none of this, the bots pay no extra round-trip.
+
 ## The media library
 
 Audio and video live in a shared folder on the backend (`MUSIC_DIR`, see [Configuration](Configuration)). You can get files in there three ways:
@@ -97,4 +112,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.8, last edited 17.09.2026
+v0.9, last edited 26.09.2026
