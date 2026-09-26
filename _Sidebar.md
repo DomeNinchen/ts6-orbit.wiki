@@ -20,6 +20,10 @@
 
 **Using the app**
 
+* [Dashboard](Dashboard)
+  * [What it shows](Dashboard#what-it-shows)
+  * [The 20-minute history](Dashboard#the-20-minute-history)
+  * [What "ping" measures](Dashboard#what-ping-actually-measures)
 * [Permissions](Permissions)
   * [The five layers](Permissions#the-five-layers)
   * [Which layer wins](Permissions#which-layer-wins)
