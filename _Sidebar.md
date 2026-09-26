@@ -88,7 +88,13 @@
   * [Music Bots](Tips-and-Pitfalls#music-bots)
   * [Connections](Tips-and-Pitfalls#connections)
 * [Troubleshooting](Troubleshooting)
-  * [Something silently does nothing](Troubleshooting#when-something-silently-does-nothing)
+  * [Start here: debug logging](Troubleshooting#start-here-turn-on-debug-logging)
+  * [Connection won't establish](Troubleshooting#the-connection-wont-establish)
+  * [Triggers/commands don't fire](Troubleshooting#event-triggers-and-chat-commands-dont-fire)
+  * [A flow does nothing](Troubleshooting#a-bot-flow-runs-but-nothing-happens)
+  * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
+  * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
+  * [The server log viewer](Troubleshooting#reading-the-server-log-viewer)
 
 **Contributing**
 

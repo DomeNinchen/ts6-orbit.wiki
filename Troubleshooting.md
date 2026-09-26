@@ -1,25 +1,69 @@
 # Troubleshooting
 
-> 🚧 This page is still being written.
+Real failures and what to do about them, grouped by symptom. If something behaves oddly but *consistently*, check [Tips and Pitfalls](Tips-and-Pitfalls) first — most "this is broken" reports turn out to be documented behaviour listed there.
 
-Start with [Tips and Pitfalls](Tips-and-Pitfalls) — most "this is broken" reports turn out to be documented behaviour listed there.
-
-## When something silently does nothing
+## Start here: turn on debug logging
 
 **Settings → Debug** has runtime logging toggles that need no restart and no environment variable:
 
-* **ServerQuery Debug** logs every command sent to your TeamSpeak server and the raw response or error. This is the fastest way to find out why a bot flow isn't doing what you expect — it shows the actual command and TeamSpeak's actual answer
-* **Voice Bot** and **Rank Check** logging cover the music bots and automatic ranking respectively
+- **ServerQuery Debug** logs every command sent to your TeamSpeak server and the raw response or error. This is the single fastest way to find out why almost anything isn't working — it shows the actual command and TeamSpeak's actual answer, error code and all.
+- **Voice Bot** and **Rank Check** logging cover the music bots and automatic ranking respectively.
 
-Read the output with `docker compose logs -f backend`.
+Read the output with:
 
-## Planned content
+```
+docker compose logs -f backend
+```
 
-* Connection problems and what each error actually means
-* Bot flows that don't fire, and how to tell a trigger problem from an action problem
-* Music bot connection and playback issues
-* Video streaming: when the sidecar is the problem
-* Reading the server log viewer
+Almost every section below is quicker to diagnose with ServerQuery Debug on.
+
+## The connection won't establish
+
+The clearest signal is **Settings → Connections → Test Connection**, which now shows the real reason, not just success/fail. Match it to one of these:
+
+- **`ECONNREFUSED`, or "connection refused / reset".** Nothing is listening where the manager is looking. Three usual causes: **WebQuery isn't enabled** on the TeamSpeak server, the **port is wrong** (WebQuery defaults to `10080`, not the client port `9987`), or **"Host" isn't reachable from inside the backend container**. That last one catches almost everyone running in Docker: `localhost` means the backend container itself, not your TeamSpeak server — see [Setup](Setup-Same-Machine) and [Tips and Pitfalls](Tips-and-Pitfalls#connections).
+- **"invalid apikey" (error 5122).** The stored API key is wrong or has been rotated. Re-copy it from the TeamSpeak server and save it again. The server itself being up doesn't mean the key still matches — keys change independently.
+- **The connection is accepted, then immediately reset, and TeamSpeak logs nothing.** The server's **query IP allowlist** is rejecting the manager's address. A connection arriving through Docker's published-port NAT appears to come from the Docker bridge gateway (typically `172.17.0.1`), not `127.0.0.1`, and the server drops it before it gets anywhere. Add the manager's real source range to the allowlist — this is covered in detail for both local and remote setups in [Setup: elsewhere / rented](Setup-Remote-or-Hosted#4-add-the-manager-to-the-query-ip-allowlist).
+- **`ENOTFOUND` / DNS errors.** The hostname doesn't resolve from inside the container. Use an address the backend can actually resolve, or the container's gateway.
+
+## Event triggers and chat commands don't fire
+
+These are the two things that need **SSH ServerQuery**, not just WebQuery ([why](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)). A cron- or webhook-triggered flow that works while an event-triggered one doesn't is the giveaway that SSH is the problem.
+
+- **`ECONNREFUSED` on the SSH port.** SSH ServerQuery isn't enabled on the TeamSpeak server, or the port is wrong (defaults to `10022`).
+- **"All configured authentication methods failed".** The SSH username or password is wrong. Note these are the **ServerQuery** login credentials, which are separate from the WebQuery API key — having a working WebQuery connection tells you nothing about whether SSH will authenticate.
+- **It worked, then stopped, and now even correct credentials fail.** Repeated failed ServerQuery logins can trip the **TeamSpeak server's own query ban**. Stop the manager from retrying, clear the ban on the server, fix the credentials, and only then reconnect — otherwise each failed attempt re-arms the ban. This is a server-side protection, not something this app can override.
+
+## A bot flow runs but nothing happens
+
+Work down this list — it's ordered by how often each is the answer:
+
+1. **Is the flow enabled?** A new flow is disabled until switched on ([Tips](Tips-and-Pitfalls#bot-flows)).
+2. **Open the flow's execution log.** Every run is recorded per node, reachable from the flow list. It tells you whether the flow even fired (a trigger problem) or fired and an action failed (an action problem) — the single most useful split.
+3. **Turn on ServerQuery Debug** and run it again. An action that "does nothing" almost always shows a real TeamSpeak error there — a permission refusal, a bad channel ID, an out-of-scope identity.
+4. **"out of scope" errors** mean the Bot Identity's key was issued with too little access. Settings → Connections → Bot Identity → **Fix Permissions** reissues it ([Tips](Tips-and-Pitfalls#bot-flows)).
+5. **A placeholder renders blank** — usually the WebQuery-result-is-a-list gotcha: use `{{temp.name.0.field}}`, not `{{temp.name.field}}` ([Tips](Tips-and-Pitfalls#bot-flows)).
+
+## A music bot won't connect or play
+
+- **The bot won't join.** It's a real TeamSpeak client connection, so it needs the **voice port** (`9987/udp`) reachable and a free slot. Turn on **Voice Bot** logging (Settings → Debug) to see the connection attempt.
+- **A track fails to play or download.** Most often yt-dlp: the source is age-restricted or members-only (needs cookies — [Music Bots](Music-Bots#age-restricted-and-members-only-content)), or yt-dlp has gone stale as YouTube changed. The backend updates yt-dlp on every start, so a restart often fixes extraction that broke overnight.
+- **"cookies stopped working" banner.** Cookies rotate and expire; re-upload a fresh `cookies.txt` under Settings → YouTube.
+- **Library files aren't found.** They must be under `MUSIC_DIR`; use the Library tab's **Scan** to pick up files added outside the app ([Music Bots](Music-Bots#the-media-library)).
+
+## Video streaming: when the sidecar is the problem
+
+Video is the one feature with a third moving part — the Go **sidecar** — so it has its own failure modes:
+
+- **"Sidecar health check timeout".** The backend can't reach the sidecar. Check the sidecar container is running and that `SIDECAR_URL` points at it ([Configuration](Configuration#sidecar-video-streaming)).
+- **The stream starts but the player stays black, or nobody sees video.** Almost always the sidecar's **UDP ports aren't reachable**, or the **shared volume between backend and sidecar is missing** so the sidecar can't read the downloaded file. Both are covered as the single most common streaming failure in [Deployment](Deployment).
+- **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the duration limit) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
+
+## Reading the server log viewer
+
+**Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
+
+For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v0.2, last edited 17.09.2026
+v1.0, last edited 26.09.2026
