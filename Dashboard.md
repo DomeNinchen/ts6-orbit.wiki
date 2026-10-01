@@ -15,7 +15,19 @@ The bandwidth chart and the small ping graph always show the **last 20 minutes t
 
 That's because the backend measures every *running* virtual server continuously, on its own, from the moment it starts — whether or not anyone has a dashboard open. It takes a sample every 30 seconds, re-checks every couple of minutes which virtual servers are actually online (so one you start later is picked up without restarting the backend), and stores the samples in its database. Because they're in the database and not just in memory, the history is still there right after a backend restart or a deployment, instead of being wiped every time the container restarts.
 
-The window is exactly 20 minutes: older samples are pruned as new ones arrive, so this never grows into a long-term archive. At a 30-second cadence that's about 40 points per virtual server. If you want a finer or longer graph, the sampling interval and retention window are the two knobs, in the backend's `bandwidth-sampler.ts`.
+The window is exactly 20 minutes: older samples are pruned as new ones arrive, so this never grows into a long-term archive. At a 30-second cadence that's about 40 points per virtual server. If you want a finer or longer graph, the sampling interval and retention window are the two knobs, in the backend's `bandwidth-sampler.ts`. For the **number of users** over days or weeks there is a separate long-term view, described [next](#user-history-over-days-and-weeks).
+
+## User history over days and weeks
+
+The dashboard only looks 20 minutes back. To see *how many users were on a virtual server over time*, open **Statistics → History** (admins only, like the rest of the Statistics page). It follows the server and virtual server you've selected at the top of the page.
+
+- **Range:** the last 24 hours, 3, 7, 14 or 31 days. The line is the average per time slot, with the peak as a faint area behind it and a dashed 24-hour average on top; hover to see the average, peak and minimum for a slot. Saturdays are shaded grey and Sundays red. A bar above the chart shows the current user count, the peak and when it happened, the average, availability, and when the last measurement was taken.
+- **Time zone:** switch between your browser's own time zone and UTC. Day boundaries, weekends and the axis labels all follow the choice, and it's remembered in your browser.
+- **A gap is never drawn as zero users.** While measuring, the backend records *why* it couldn't count anyone: **red** means the server could not be reached, **hatched grey** means that virtual server was stopped, and **plain empty** means nobody was measuring (the backend itself wasn't running, or recording was switched off). A server that answers but refuses the request (a revoked API key, say) is logged but not drawn as an outage. A real "nobody online" is a genuine 0 on the line.
+- **Who counts as a user:** the same figure as on the Virtual Servers page, all connected clients minus the ServerQuery connections. Other bots, including this app's own music bots, count like any client.
+- **Recording and storage:** the backend measures from the moment it starts, once a minute by default, and keeps 32 days. Both are settings in the **Recording** card at the bottom of the History tab (every 30 seconds to 5 minutes; 7 to 365 days). A month at the defaults is about 4 MB per virtual server. Shortening the retention deletes the older history straight away, after a confirmation. Every connection is recorded by default; to leave one out, switch off **Record user history** when you edit it (Settings → your connection) — what was already recorded is kept.
+
+Only the user count is kept this long; bandwidth and ping stay at the 20 minutes above.
 
 ## What "ping" actually measures
 
@@ -27,7 +39,7 @@ By default it times a connection to the same host the manager already uses to re
 
 ## Statistics vs. the Dashboard
 
-There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once.
+There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count described [above](#user-history-over-days-and-weeks).
 
 ***
-v0.2, last edited 26.09.2026
+v0.3, last edited 01.10.2026
