@@ -5,6 +5,7 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 ## What it shows
 
 - **Online users** against the server's slot limit, and **channel count**, **uptime**, and **server version / platform** — the same figures `serverinfo` reports, refreshed every 10 seconds.
+- **Users, last 24 hours** — a card right under the live user count that charts how many users were on the server over the past day; see [User history over days and weeks](#user-history-over-days-and-weeks).
 - **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
 - **Server capacity**, the enabled **bot flows** for this server, and a shortcut to manage embeddable **widgets**.
@@ -19,9 +20,10 @@ The window is exactly 20 minutes: older samples are pruned as new ones arrive, s
 
 ## User history over days and weeks
 
-The dashboard only looks 20 minutes back. To see *how many users were on a virtual server over time*, open **Statistics → History** (admins only, like the rest of the Statistics page). It follows the server and virtual server you've selected at the top of the page.
+The dashboard's bandwidth and ping charts only look 20 minutes back. To see *how many users were on a virtual server over time*, use the recorded user count: the **Users, last 24 hours** card on the dashboard for the past day (every role that can see the server sees it; admins also get a **More in History** link), or **Statistics → History** for a day up to a month (admins only, like the rest of the Statistics page). Both follow the server and virtual server you've selected at the top of the page, and the card is drawn exactly like the tab — just compact, without legend or controls, and with the time zone you last chose on the tab.
 
-- **Range:** the last 24 hours, 3, 7, 14 or 31 days. The line is the average per time slot, with the peak as a faint area behind it and a dashed 24-hour average on top; hover to see the average, peak and minimum for a slot. Saturdays are shaded grey and Sundays red. A bar above the chart shows the current user count, the peak and when it happened, the average, availability, and when the last measurement was taken.
+- **Range:** the last 24 hours, 3, 7, 14 or 31 days. The line is the average per time slot, with the peak as a faint area behind it and a dashed 24-hour average on top; hover to see the average, peak and minimum for a slot. Saturdays are shaded grey and Sundays red. A bar above the chart shows the current user count, the peak and when it happened (as "13 of 32 slots" when the slot limit at that moment is known), the average, availability, and when the last measurement was taken.
+- **Slot limit:** the **Slot limit** switch on the History tab (off by default, remembered in your browser) draws the server's slot limit as a dashed step line and lets the axis reach up to it, so you can see how close the users came. The limit is stored with every measurement, so a change you made shows up as a step. Measurements from before the limit was stored have none, and the switch is disabled, with an explanation, for a time range that has no limit at all.
 - **Time zone:** switch between your browser's own time zone and UTC. Day boundaries, weekends and the axis labels all follow the choice, and it's remembered in your browser.
 - **A gap is never drawn as zero users.** While measuring, the backend records *why* it couldn't count anyone: **red** means the server could not be reached, **hatched grey** means that virtual server was stopped, and **plain empty** means nobody was measuring (the backend itself wasn't running, or recording was switched off). A server that answers but refuses the request (a revoked API key, say) is logged but not drawn as an outage. A real "nobody online" is a genuine 0 on the line.
 - **Who counts as a user:** the same figure as on the Virtual Servers page, all connected clients minus the ServerQuery connections. Other bots, including this app's own music bots, count like any client.
@@ -42,4 +44,4 @@ By default it times a connection to the same host the manager already uses to re
 There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count described [above](#user-history-over-days-and-weeks).
 
 ***
-v0.3, last edited 01.10.2026
+v0.4, last edited 03.10.2026
