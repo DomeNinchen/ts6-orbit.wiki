@@ -45,11 +45,29 @@ Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a 
 
 ## File uploads and downloads behind a reverse proxy
 
-The **Files** page uploads a file as a single request whose body is the raw file, up to `FILES_MAX_UPLOAD_MB` (100 MB by default; see [Configuration](Configuration)). The frontend container's nginx already has a location for it - no size cap, no buffering to disk first. A reverse proxy of your own in front of it needs the same treatment, or a larger upload fails with HTTP 413 or runs into a timeout:
+The **Files** page uploads a file as a single request whose body is the raw file, up to `FILES_MAX_UPLOAD_MB` (100 MB by default; see [Configuration](Configuration)). The frontend container's nginx already has a location for it - no size cap, no buffering to disk first. A reverse proxy of your own in front of it needs the same treatment, or a larger upload fails with HTTP 413 ([how to recognise and fix that](Troubleshooting#http-413-upload-rejected-by-a-reverse-proxy)) or runs into a timeout. An update of the stack refreshes the container's nginx but never a proxy of yours, so this is a one-time step on your side:
 
 * **Request size.** nginx's default `client_max_body_size` is **1 MB**. Raise it to at least your `FILES_MAX_UPLOAD_MB`, or set it to `0` for the upload path and let the app enforce the limit.
 * **Buffering.** nginx collects a whole request body before passing it on unless `proxy_request_buffering off;` is set. The app copes (it asks the TeamSpeak server for a fresh transfer ticket when the body finally arrives), but it doubles the disk use and delays the start of the transfer, so turn it off for the upload path - `~ ^/api/servers/[0-9]+/vs/[0-9]+/files/[0-9]+/uploads/`.
 * **Timeouts.** A big file on a slow line takes minutes; a `proxy_read_timeout` and `proxy_send_timeout` of an hour for that path leave room.
+
+In nginx that adds up to roughly the following. It is a sketch: which file it goes into depends on your distribution and on how you installed nginx, and the `proxy_pass` target is wherever your existing location sends the manager's traffic.
+
+```nginx
+# inside the server block that serves the manager
+location ~ ^/api/servers/[0-9]+/vs/[0-9]+/files/[0-9]+/uploads/[A-Za-z0-9_-]+$ {
+    client_max_body_size 0;            # the app enforces FILES_MAX_UPLOAD_MB itself
+    proxy_request_buffering off;
+    proxy_read_timeout 3600s;
+    proxy_send_timeout 3600s;
+    proxy_pass http://127.0.0.1:3000;  # same upstream as your other location for the manager
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}
+```
 
 A download is a one-time link the browser opens (`/api/file-downloads/...`). `proxy_buffering off;` for that path lets nginx stream it instead of collecting the whole file first.
 
@@ -79,4 +97,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.5, last edited 04.10.2026
+v0.6, last edited 04.10.2026

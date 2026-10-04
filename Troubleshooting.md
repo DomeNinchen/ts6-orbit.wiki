@@ -62,9 +62,36 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 ## The Files page: uploads and downloads
 
 - **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
-- **HTTP 413, or a larger upload that fails while smaller ones work.** A reverse proxy in front of the app is capping the request body (nginx: `client_max_body_size`, 1 MB by default). Raise it, or exempt the upload path, and check `FILES_MAX_UPLOAD_MB` too.
-- **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. It is the TeamSpeak server, not this app. A TS3 server or a differently configured TS6 server may accept them - rename the file to plain ASCII otherwise.
+- **"The upload was rejected by a reverse proxy in front of the app (HTTP 413)", or a larger upload fails while smaller ones work.** A proxy in front of the app refuses the request body for being too large. The fix is in that proxy: [HTTP 413: upload rejected by a reverse proxy](#http-413-upload-rejected-by-a-reverse-proxy).
+- **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. It is the TeamSpeak server, not this app, and not every installation does it: a PDF with Ä, Ü and Ö in its name uploaded without an error on another one. If yours refuses such names, rename the file to plain ASCII.
 - **A `.ts6m-upload-....part` file in a channel.** That is an upload in progress (the app writes to a temp file and renames it once every byte has arrived). One that stays after the app was restarted mid-upload is safe to delete.
+
+### HTTP 413: upload rejected by a reverse proxy
+
+**What you see.** A larger file fails on the Files page with *"The upload was rejected by a reverse proxy in front of the app (HTTP 413). Raise its request size limit (nginx: client_max_body_size)."* In the German interface the text begins *"Der Upload wurde von einem Reverse-Proxy vor der App abgelehnt (HTTP 413)."* Small files still go through - with nginx's default, anything up to 1 MB.
+
+**What it means.** The file travels as one request through every proxy between your browser and the backend, and one of them refused it for being too large before the app saw the file. nginx does exactly that when the body exceeds `client_max_body_size`, which is **1 MB unless you set it**. It is not the app's own limit (`FILES_MAX_UPLOAD_MB`); that one reads *"The file is larger than the maximum upload size of this app."*
+
+An update does not fix it: the frontend container's own nginx, which comes with every update, is already set up for uploads. A reverse proxy *you* run in front of it - typically the nginx that holds your domain and HTTPS - is a separate piece that no update touches.
+
+**How to fix it.** The details depend on your distribution and on how that proxy is installed, so this is the direction rather than a recipe:
+
+1. Find the proxy that faces the internet and holds your domain.
+2. In it, raise the request-size limit for the upload route (nginx: `client_max_body_size`) and, for the same route, turn off request buffering and allow long timeouts. The directives are sketched under [Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy).
+3. Check the configuration and reload the proxy (nginx: `nginx -t`, then reload it the way your system does, for example `systemctl reload nginx`).
+4. Upload again.
+
+A proxy other than nginx has an equivalent setting for the maximum request body size; look for it in that proxy's documentation.
+
+**Checking without logging in.** This sends 2 MB to an upload address that does not exist. The app answers 401 because there is no login, and nothing is stored:
+
+```
+head -c 2097152 /dev/zero | curl -s -o /dev/null -w '%{http_code}\n' -X PUT -H 'Content-Type: application/octet-stream' --data-binary @- https://manager.example.com/api/servers/1/vs/1/files/0/uploads/probe
+```
+
+- **`401`** - the request got all the way to the app, so no proxy on the way refuses it for its size.
+- **`413`** - a proxy still refuses it. If your compose file publishes the frontend container on a host port (`3000` in the default one), run the same command against `http://127.0.0.1:3000`: `401` there and `413` on your public address means the proxy in between is the one.
+- **`413` even though your own proxy allows large bodies** - something further in front of it, such as a CDN or your hosting provider's proxy, has a limit of its own; check its documentation for the maximum request size.
 
 ## The Query Console's live events
 
@@ -85,4 +112,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.2, last edited 04.10.2026
+v1.3, last edited 04.10.2026
