@@ -79,9 +79,9 @@ Unlike the same-machine setup, the host field is straightforward here — it is 
 
 Press **Test Connection** before saving. It surfaces the real reason for a failure — a refused connection, a timeout, or TeamSpeak's own error message.
 
-## 6. Optional: SSH, for event-triggered bot flows
+## 6. Optional: SSH, for events and files
 
-Only needed for bot flows that react to server events — a client joining, leaving, or moving channel. Scheduled flows, webhooks and chat commands all work over WebQuery alone.
+Only needed for bot flows that react to server events or chat commands — a client joining, leaving, or moving channel — for the live event feed in the [Query Console](Query-Console#live-events), and for the Files page and icon picker. Scheduled flows and webhooks work over WebQuery alone.
 
 This needs a **second** port reachable (`10022` by default) and, on a rented server, usually a second request to your host. The same firewall reasoning applies: restrict it to the manager's address.
 
@@ -102,4 +102,4 @@ This needs a **second** port reachable (`10022` by default) and, on a rented ser
 | TLS/certificate errors | A self-signed certificate on the query interface — see step 3 |
 
 ***
-v0.5, last edited 17.09.2026
+v0.6, last edited 04.10.2026

@@ -60,6 +60,13 @@
 * [Server Maintenance](Server-Maintenance)
   * [Snapshots](Server-Maintenance#snapshots)
   * [Danger Zone](Server-Maintenance#danger-zone)
+* [Query Console](Query-Console)
+  * [Typing a command](Query-Console#typing-a-command)
+  * [Completion and help](Query-Console#completion-and-help)
+  * [Reading results](Query-Console#reading-results)
+  * [Dangerous commands](Query-Console#dangerous-commands)
+  * [The audit trail](Query-Console#the-audit-trail)
+  * [Live events](Query-Console#live-events)
 * [Themes and Appearance](Themes-and-Appearance)
 
 **Running it**
@@ -78,6 +85,7 @@
   * [TeamSpeak in another Docker network](Deployment#reaching-a-teamspeak-server-in-another-docker-network)
   * [Behind nginx, Traefik or Caddy](Deployment#behind-nginx-traefik-or-caddy)
   * [File uploads behind a proxy](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)
+  * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
   * [Updating](Deployment#updating)
   * [What to back up](Deployment#what-to-back-up)
 
@@ -96,6 +104,7 @@
   * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
   * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
   * [Files: uploads and downloads](Troubleshooting#the-files-page-uploads-and-downloads)
+  * [Console: live events](Troubleshooting#the-query-consoles-live-events)
   * [The server log viewer](Troubleshooting#reading-the-server-log-viewer)
 
 **Contributing**

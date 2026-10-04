@@ -55,6 +55,14 @@ A download is a one-time link the browser opens (`/api/file-downloads/...`). `pr
 
 Separately from the proxy, the backend has to reach the TeamSpeak server's own **file-transfer port** (`30033` by default). The query connection can work while that port is closed to the backend - the Files page then lists files fine and fails when an upload or download actually starts, saying it could not reach the file-transfer port.
 
+## Live events behind a reverse proxy
+
+The [Query Console's live events](Query-Console#live-events) arrive as one long-lived response (`GET /api/servers/<id>/console/events`, a server-sent-events stream). A proxy in front of the app has to pass it on as it arrives and must not close it for being idle.
+
+* **The frontend container's own nginx does both**, with nothing to configure. The backend marks the stream `X-Accel-Buffering: no`, which tells nginx not to collect it, and sends a ping every 15 seconds, well inside nginx's 60-second read timeout. (Tested through that container's `/api` location: an event came through in about a tenth of a second, and the stream stayed open and still delivered after 75 seconds without any event.)
+* **A proxy of your own in front of that** has to do the same. Traefik, Caddy and CDNs have not been tested here; if events arrive in bursts or not at all while everything else works, check response buffering and idle timeouts for that path first.
+* The page treats a stream that has been silent for 45 seconds as dead and opens a new one, so a proxy that drops idle connections only costs a short gap.
+
 ## Updating
 
 **Settings → Update Status** shows the current and latest version for backend, sidecar and frontend, when it last checked, and a button to check again. It also rechecks on every login, so what you see straight after signing in is fresh rather than whatever the six-hourly background check last cached.
@@ -71,4 +79,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.4, last edited 04.10.2026
+v0.5, last edited 04.10.2026

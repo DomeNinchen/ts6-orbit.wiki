@@ -36,7 +36,7 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 ## Connections
 
-**SSH is only needed for event triggers.** Everything else runs over WebQuery. See [Getting Started](Getting-Started) for why.
+**SSH is only needed for event and chat-command triggers, the Query Console's live events, and the Files page and icon picker.** Everything else runs over WebQuery. See [Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it) for why.
 
 **"Host" must be reachable from inside the backend container**, not from your browser. `localhost` almost never means what you want here.
 
@@ -49,4 +49,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.3, last edited 17.09.2026
+v0.4, last edited 04.10.2026

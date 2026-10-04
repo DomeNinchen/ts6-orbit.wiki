@@ -26,13 +26,17 @@ Because WebQuery is off out of the box, enabling it is the first real step of ei
 
 ## Why SSH is optional, and what you lose without it
 
-**SSH is needed for exactly one thing: bot flows triggered by server events** — a client joining, leaving, or moving between channels.
+**Three things need SSH:**
 
-Everything else runs over WebQuery alone: the permission editor, groups, clients, channels, bans, music bots, video streaming, and bot flows triggered by schedules, webhooks or chat commands.
+* **bot flows triggered by server events or by a chat command** — a client joining, leaving or moving between channels, or a message written in a channel;
+* **live events in the [Query Console](Query-Console#live-events)**;
+* **the Files page and the icon picker**, because WebQuery has no file-transfer commands.
 
-The reason is structural rather than arbitrary. WebQuery is request/response: the manager can ask questions and issue commands, but the server has no way to push an event back over it. Subscribing to events needs a connection that stays open, which is what SSH ServerQuery provides.
+Everything else runs over WebQuery alone: the permission editor, groups, clients, channels, bans, the rest of the Query Console, music bots (including their own `!play`-style chat commands), video streaming, and bot flows triggered by schedules or webhooks.
 
-So if you never want event-driven automation, you can skip SSH entirely and nothing else is diminished.
+The reason is structural rather than arbitrary. WebQuery is request/response: the manager can ask questions and issue commands, but the server has no way to push an event back over it, and it has no file-transfer commands at all. Subscribing to events needs a connection that stays open, which is what SSH ServerQuery provides.
+
+So if you never want event-driven automation, a live event feed or a file browser, you can skip SSH entirely and nothing else is diminished.
 
 ## What the API key actually is
 
@@ -52,4 +56,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.5, last edited 17.09.2026
+v0.6, last edited 04.10.2026

@@ -66,6 +66,18 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 - **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. It is the TeamSpeak server, not this app. A TS3 server or a differently configured TS6 server may accept them - rename the file to plain ASCII otherwise.
 - **A `.ts6m-upload-....part` file in a channel.** That is an upload in progress (the app writes to a temp file and renames it once every byte has arrived). One that stays after the app was restarted mid-upload is safe to delete.
 
+## The Query Console's live events
+
+Live events use an SSH query session of their own ([why SSH](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)), so many problems are the SSH ones above.
+
+- **The Events panel says it needs SSH credentials, and *Start listening* is greyed out.** The server connection has none. Add them in the server settings — the same SSH fields event-triggered bot flows use.
+- **"TeamSpeak refused the SSH login of this server connection".** The SSH username or password is wrong; these are the ServerQuery login, not the WebQuery API key. The backend does not try again for a minute, so that a wrong password does not trigger TeamSpeak's own query ban. Correcting it in the connection's settings lifts that at once.
+- **"Connection lost - reconnecting..." and it stays there.** The backend lost its SSH session to TeamSpeak (the server restarted, or the SSH port is closed) and keeps retrying with a pause that grows up to 30 seconds. Once TeamSpeak answers, it registers everything again by itself.
+- **A category is shown as refused.** TeamSpeak refused the registration, usually for a missing permission on the SSH login: **Bans** needs `b_client_ban_list`, the other categories `b_virtualserver_notify_register`.
+- **"Another admin is already listening to the chat of channel N".** The listener of a virtual server sits in one channel, and TeamSpeak delivers the chat of the channel it sits in. Listen to the same channel, or wait until the other admin has stopped.
+- **"You already have the most live event streams open", or too many listeners.** Every browser tab that listens is a stream: an admin may have four open at once, and a server connection has at most three listener sessions (one per virtual server), because TeamSpeak only lets one address open so many query connections. Stop one you no longer need.
+- **Events arrive in bursts, or not at all, behind my own reverse proxy.** See [Deployment](Deployment#live-events-behind-a-reverse-proxy).
+
 ## Reading the server log viewer
 
 **Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
@@ -73,4 +85,4 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.1, last edited 04.10.2026
+v1.2, last edited 04.10.2026

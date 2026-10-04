@@ -70,11 +70,11 @@ In the manager: **Settings → Connections → Add**.
 
 Press **Test Connection** before saving. It reports the actual reason for a failure — a refused connection, or TeamSpeak's own error message — rather than just "failed".
 
-## 5. Optional: SSH, for event-triggered bot flows
+## 5. Optional: SSH, for events and files
 
-Only needed if you want bot flows that react to server events — a client joining, leaving, or moving channel. Everything else, including scheduled and webhook-triggered flows, works over WebQuery alone.
+Only needed if you want bot flows that react to server events or chat commands — a client joining, leaving, or moving channel — the live event feed in the [Query Console](Query-Console#live-events), or the Files page and icon picker. Everything else, including scheduled and webhook-triggered flows, works over WebQuery alone.
 
-WebQuery is request/response only: the server cannot push events back over it. Event subscriptions need a persistent connection, which SSH ServerQuery provides.
+WebQuery is request/response only: the server cannot push events back over it, and it has no file-transfer commands. Event subscriptions need a persistent connection, which SSH ServerQuery provides.
 
 Enable it on the TeamSpeak server (`TSSERVER_QUERY_SSH_ENABLED=1`, default port `10022`, published like the others), then fill in the SSH fields on the same connection. If you don't know the `serveradmin` ServerQuery password, reset it through the already-working WebQuery connection with `clientsetserverquerylogin client_login_name=serveradmin` — the response contains the new password.
 
@@ -94,4 +94,4 @@ Enable it on the TeamSpeak server (`TSSERVER_QUERY_SSH_ENABLED=1`, default port 
 | `invalid apikey` (error 5122) | The stored key doesn't match this server's current data volume — re-fetch it from the logs |
 
 ***
-v0.5, last edited 17.09.2026
+v0.6, last edited 04.10.2026
