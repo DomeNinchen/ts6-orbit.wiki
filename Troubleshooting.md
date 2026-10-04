@@ -24,7 +24,7 @@ The clearest signal is **Settings → Connections → Test Connection**, which n
 - **`ECONNREFUSED`, or "connection refused / reset".** Nothing is listening where the manager is looking. Three usual causes: **WebQuery isn't enabled** on the TeamSpeak server, the **port is wrong** (WebQuery defaults to `10080`, not the client port `9987`), or **"Host" isn't reachable from inside the backend container**. That last one catches almost everyone running in Docker: `localhost` means the backend container itself, not your TeamSpeak server — see [Setup](Setup-Same-Machine) and [Tips and Pitfalls](Tips-and-Pitfalls#connections).
 - **"invalid apikey" (error 5122).** The stored API key is wrong or has been rotated. Re-copy it from the TeamSpeak server and save it again. The server itself being up doesn't mean the key still matches — keys change independently.
 - **The connection is accepted, then immediately reset, and TeamSpeak logs nothing.** The server's **query IP allowlist** is rejecting the manager's address. A connection arriving through Docker's published-port NAT appears to come from the Docker bridge gateway (typically `172.17.0.1`), not `127.0.0.1`, and the server drops it before it gets anywhere. Add the manager's real source range to the allowlist — this is covered in detail for both local and remote setups in [Setup: elsewhere / rented](Setup-Remote-or-Hosted#4-add-the-manager-to-the-query-ip-allowlist).
-- **`ENOTFOUND` / DNS errors.** The hostname doesn't resolve from inside the container. Use an address the backend can actually resolve, or the container's gateway.
+- **`ENOTFOUND` / DNS errors.** The hostname doesn't resolve from inside the container. Use an address the backend can actually resolve, or the container's gateway. A music bot reports the same thing as "Cannot resolve TeamSpeak server host" ([see below](#a-music-bot-wont-connect-or-play)).
 
 ## Event triggers and chat commands don't fire
 
@@ -47,6 +47,8 @@ Work down this list — it's ordered by how often each is the answer:
 ## A music bot won't connect or play
 
 - **The bot won't join.** It's a real TeamSpeak client connection, so it needs the **voice port** (`9987/udp`) reachable and a free slot. Turn on **Voice Bot** logging (Settings → Debug) to see the connection attempt.
+- **The bot drops out in the middle of a track, and only when the server is entered as a hostname.** Before backend 2.51.3 the hostname was looked up again for every voice packet, about 50 times a second for each playing bot. A resolver that can't keep up — typically the one inside a container — then fails a lookup and the bot's connection falls over, while the same setup with an IP address is fine. The hostname is now looked up once per connection, so update; if you can't yet, enter the server's IP address as the connection's host instead. A bot picks up a changed server IP the next time it connects, so restart it after the address behind a name changes.
+- **"Cannot resolve TeamSpeak server host" in the backend log.** The name doesn't resolve from inside the container at all (the same cause as the `ENOTFOUND` entry under [The connection won't establish](#the-connection-wont-establish)). The bot stops, then retries by itself with growing pauses, so fixing the name or the container's DNS is enough — no need to recreate the bot.
 - **A track fails to play or download.** Most often yt-dlp: the source is age-restricted or members-only (needs cookies — [Music Bots](Music-Bots#age-restricted-and-members-only-content)), or yt-dlp has gone stale as YouTube changed. The backend updates yt-dlp on every start, so a restart often fixes extraction that broke overnight.
 - **"cookies stopped working" banner.** Cookies rotate and expire; re-upload a fresh `cookies.txt` under Settings → YouTube.
 - **Library files aren't found.** They must be under `MUSIC_DIR`; use the Library tab's **Scan** to pick up files added outside the app ([Music Bots](Music-Bots#the-media-library)).
@@ -122,4 +124,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.9, last edited 04.10.2026
+v1.10, last edited 05.10.2026
