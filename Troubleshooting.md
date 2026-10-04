@@ -63,7 +63,7 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 
 - **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
 - **"The upload was rejected by a reverse proxy in front of the app (HTTP 413)", or a larger upload fails while smaller ones work.** A proxy in front of the app refuses the request body for being too large. The fix is in that proxy: [HTTP 413: upload rejected by a reverse proxy](#http-413-upload-rejected-by-a-reverse-proxy).
-- **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. It is the TeamSpeak server, not this app, and not every installation does it: a PDF with Ä, Ü and Ö in its name uploaded without an error on another one. If yours refuses such names, rename the file to plain ASCII.
+- **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. That is the TeamSpeak server, not this app. Whether such names work varies between installations: on another one an upload through the manager went through and the manager could download the file again, but a TeamSpeak client then reported "file not found" for it (the cause is not pinned down yet). If a name with umlauts or other non-ASCII characters misbehaves, rename the file to plain ASCII.
 - **A `.ts6m-upload-....part` file in a channel.** That is an upload in progress (the app writes to a temp file and renames it once every byte has arrived). One that stays after the app was restarted mid-upload is safe to delete.
 
 ### HTTP 413: upload rejected by a reverse proxy
@@ -112,4 +112,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.3, last edited 04.10.2026
+v1.4, last edited 04.10.2026
