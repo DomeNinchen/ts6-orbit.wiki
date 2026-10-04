@@ -34,6 +34,7 @@
   * [Compare](Permissions#compare)
   * [Find Permission](Permissions#find-permission)
   * [Permission Overview](Permissions#permission-overview)
+  * [Automatic Groups](Permissions#automatic-groups)
   * [Export and import groups](Permissions#exporting-and-importing-groups)
 * [Server and Channel Groups](Server-and-Channel-Groups)
   * [Server Groups](Server-and-Channel-Groups#server-groups)

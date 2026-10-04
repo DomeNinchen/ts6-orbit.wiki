@@ -8,6 +8,8 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 **TeamSpeak's built-in template groups cannot be assigned to anyone.** Every server ships with template versions of Channel Admin, Operator, Voice and Guest alongside the real ones. They exist as blueprints for new virtual servers. Trying to assign one fails with *"invalid group ID"* (error 2560). This app only offers the assignable groups in its pickers, but if you work with the query interface directly, this is why an assignment may be rejected for no apparent reason.
 
+**Automatic Groups changes every virtual server, and cannot be undone.** The Permissions mode that adds or removes permissions on a whole type of server group is not limited to the server selected in the sidebar: TeamSpeak applies it to the matching groups on all virtual servers of the instance, and nothing remembers the previous values. Read [Automatic Groups](Permissions#automatic-groups) and export the groups first, especially on a shared installation.
+
 **Assigning the default channel group makes the entry disappear.** TeamSpeak only records channel group assignments that *differ* from the server's configured default. Put a client into the default group and their entry vanishes from the list — because "explicitly in the default group" and "never assigned anything" are the same state as far as the server is concerned. Nothing was lost.
 
 **The "Needed Powers" permissions have no descriptions.** In Simple mode most permissions show a readable description, but the 255 `i_needed_modify_power_*` entries fall back to their raw names. Those are mechanically generated — one per real permission — and TeamSpeak simply never wrote descriptions for them. Not a display bug.
@@ -49,4 +51,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.4, last edited 04.10.2026
+v0.5, last edited 04.10.2026

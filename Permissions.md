@@ -46,7 +46,7 @@ Note that skip does **not** protect against Tier 5 (Client in Channel) — the d
 
 ## The Permissions page
 
-Five tabs correspond to the five layers above, plus two tools that work across all of them.
+Five tabs correspond to the five layers above, plus two tools that work across all of them. Admins get a third one, [Automatic Groups](#automatic-groups), which works differently from everything else on the page.
 
 ### Editing one entity
 
@@ -85,6 +85,39 @@ Pick a client **and** a channel, and see every permission that applies to them t
 
 Where several layers grant the same permission, the winning one is highlighted and the losing sources stay listed, struck through with their values. That is deliberate: TeamSpeak reports every contributing layer but never tells you which one it actually used, and there is no command that reveals the effective value for another client. The winner is therefore calculated here, following the tier rules above — so the raw sources stay visible for you to check.
 
+### Automatic Groups
+
+**Admins only.** This is the one mode that does not edit a single entity: it adds permissions to, or removes them from, a whole kind of server group at once, on every virtual server of the TeamSpeak instance. It is TeamSpeak's own `servergroupautoaddperm` and `servergroupautodelperm`.
+
+TeamSpeak finds the groups by a number kept in each group's `i_group_auto_update_type` permission:
+
+| Type | Name |
+|---|---|
+| 10 | Channel Guest |
+| 15 | Server Guest |
+| 20 | Query Guest |
+| 25 | Channel Voice |
+| 30 | Server Normal |
+| 35 | Channel Operator |
+| 40 | Channel Admin |
+| 45 | Server Admin |
+| 50 | Query Admin |
+
+1. Open **Permissions** and choose **Automatic Groups**, the last button in the row after *Permission Overview*. Other roles don't see it.
+2. Pick **Add Permissions** or **Remove Permissions**, then the **group type**.
+3. Tick the permissions on the left. For *Add*, each one gets its value on the right: a box for a `b_` permission (on by default), a number for any other, which stays empty until you type one. [Skip](#the-skip-flag) and [Negate](#the-negate-flag) are ticked per permission.
+4. Press the button at the bottom. A confirmation window names the action, the type, the permissions and the scope, and nothing is sent until you accept it.
+
+What to know before you do:
+
+* **Every virtual server, not just the one you are looking at.** The change reaches the matching groups on all virtual servers of the instance, not only the one selected in the sidebar. Groups that already exist change straight away.
+* **Regular groups only.** The match is on the permission's value, as TeamSpeak's own documentation for the command puts it, and only regular server groups (the kind you can put clients in) are changed. The blueprint groups (see [Tips and Pitfalls](Tips-and-Pitfalls#permissions)) and the two built-in *Server Query* groups carry the same permission but were left alone when this was tried on a TeamSpeak 6 server (6.0.0-beta13.1), so *Query Guest* changed nothing there. A group you made yourself is included only if it carries the permission with that value.
+* **Add overwrites.** A group that already has the permission gets the new value, Skip and Negate in place of the old ones. **Remove** takes the permission away from those groups completely.
+* **There is no undo.** Neither command remembers what was there before. [Export the groups](#exporting-and-importing-groups) first: Compare's *Add Target* can then show you the original next to the live group.
+* **The query login needs a permission for it.** TeamSpeak asks for `b_permission_modify_power_ignore` on both commands. The default `serveradmin` query login has it; with a more restricted login TeamSpeak refuses, and the page shows its message.
+
+To see which groups would take part before you press anything, use [Find Permission](#find-permission) on `i_group_auto_update_type`: it lists the regular server groups that carry it, with the number each holds. It lists channel groups too, which these two commands don't touch.
+
 ## Exporting and importing groups
 
 On the Server Groups and Channel Groups pages you can select groups with checkboxes and export them to a JSON file containing each group's name and full permission set. Import reads that file back and creates **new** groups — it never overwrites an existing group, even on a name collision.
@@ -92,4 +125,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.3, last edited 17.09.2026
+v0.4, last edited 04.10.2026
