@@ -111,7 +111,7 @@ TeamSpeak finds the groups by a number kept in each group's `i_group_auto_update
 What to know before you do:
 
 * **Every virtual server, not just the one you are looking at.** The change reaches the matching groups on all virtual servers of the instance, not only the one selected in the sidebar. Groups that already exist change straight away.
-* **Regular groups only.** The match is on the permission's value, as TeamSpeak's own documentation for the command puts it, and only regular server groups (the kind you can put clients in) are changed. The blueprint groups (see [Tips and Pitfalls](Tips-and-Pitfalls#permissions)) and the two built-in *Server Query* groups carry the same permission but were left alone when this was tried on a TeamSpeak 6 server (6.0.0-beta13.1), so *Query Guest* changed nothing there. A group you made yourself is included only if it carries the permission with that value.
+* **Regular groups only.** The match is on the permission's value, as TeamSpeak's own documentation for the command puts it, and only regular server groups (the kind you can put clients in) are changed. The template groups (see [Tips and Pitfalls](Tips-and-Pitfalls#permissions)) and the two built-in *Server Query* groups carry the same permission but were left alone when this was tried on a TeamSpeak 6 server (6.0.0-beta13.1), so *Query Guest* changed nothing there. A group you made yourself is included only if it carries the permission with that value.
 * **Add overwrites.** A group that already has the permission gets the new value, Skip and Negate in place of the old ones. **Remove** takes the permission away from those groups completely.
 * **There is no undo.** Neither command remembers what was there before. [Export the groups](#exporting-and-importing-groups) first: Compare's *Add Target* can then show you the original next to the live group.
 * **The query login needs a permission for it.** TeamSpeak asks for `b_permission_modify_power_ignore` on both commands. The default `serveradmin` query login has it; with a more restricted login TeamSpeak refuses, and the page shows its message.
@@ -125,4 +125,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.4, last edited 04.10.2026
+v0.5, last edited 05.10.2026
