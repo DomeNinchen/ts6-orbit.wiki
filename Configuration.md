@@ -28,6 +28,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `MUSIC_DIR` | `/data/music` | Root for the media library. New uploads and downloads are organized into `music/` and `video/` subfolders underneath it; files sitting directly in the root (from before that split, or a volume shared with another app) are still picked up by the library scan and the stream-source picker |
 | `SIDECAR_URL` | — | Optional. Full URL of the WebRTC sidecar service (e.g. `http://ts6-sidecar:9800`). Set in Docker when the sidecar runs as a separate container. |
 | `SIDECAR_BINARY_PATH` | `sidecar` | Path to the sidecar binary, used only in local mode (running the sidecar as a subprocess instead of a separate container). |
+| `FILES_MAX_UPLOAD_MB` | `100` | Largest single file the **Files** page will upload to a channel's file repository, in megabytes. Checked when the upload is agreed and again against the real body. The frontend image's nginx has a location of its own for upload bodies without a size cap, so raising this needs no rebuild; a reverse proxy of your own in front of it has to allow bodies this large too — see [Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy). |
 | `YT_COOKIE_FILE` | — | Optional. Path to a Netscape-format `cookies.txt` for yt-dlp. Can also be managed under **Settings → YouTube**. |
 | `TS_ALLOW_SELF_SIGNED` | `false` | Set to `true`/`1` to accept self-signed TLS certificates when connecting to the TeamSpeak WebQuery API. |
 | `VOICE_DEBUG` | unset (off) | Legacy. Verbose voice-bot/audio-pipeline logging. Only read once, on first boot, to seed the database-backed setting if it has never been saved — after that **Settings → Debug** is authoritative and this variable is ignored. |
@@ -80,4 +81,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.8, last edited 25.09.2026
+v0.9, last edited 04.10.2026

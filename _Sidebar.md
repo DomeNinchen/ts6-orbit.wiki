@@ -77,6 +77,7 @@
   * [Coolify](Deployment#coolify)
   * [TeamSpeak in another Docker network](Deployment#reaching-a-teamspeak-server-in-another-docker-network)
   * [Behind nginx, Traefik or Caddy](Deployment#behind-nginx-traefik-or-caddy)
+  * [File uploads behind a proxy](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)
   * [Updating](Deployment#updating)
   * [What to back up](Deployment#what-to-back-up)
 
@@ -94,6 +95,7 @@
   * [A flow does nothing](Troubleshooting#a-bot-flow-runs-but-nothing-happens)
   * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
   * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
+  * [Files: uploads and downloads](Troubleshooting#the-files-page-uploads-and-downloads)
   * [The server log viewer](Troubleshooting#reading-the-server-log-viewer)
 
 **Contributing**

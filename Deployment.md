@@ -43,6 +43,18 @@ The frontend is a plain static site served by nginx on port 80; the backend is a
 
 Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a redirect-URI mismatch, while everything else appears to work.
 
+## File uploads and downloads behind a reverse proxy
+
+The **Files** page uploads a file as a single request whose body is the raw file, up to `FILES_MAX_UPLOAD_MB` (100 MB by default; see [Configuration](Configuration)). The frontend container's nginx already has a location for it - no size cap, no buffering to disk first. A reverse proxy of your own in front of it needs the same treatment, or a larger upload fails with HTTP 413 or runs into a timeout:
+
+* **Request size.** nginx's default `client_max_body_size` is **1 MB**. Raise it to at least your `FILES_MAX_UPLOAD_MB`, or set it to `0` for the upload path and let the app enforce the limit.
+* **Buffering.** nginx collects a whole request body before passing it on unless `proxy_request_buffering off;` is set. The app copes (it asks the TeamSpeak server for a fresh transfer ticket when the body finally arrives), but it doubles the disk use and delays the start of the transfer, so turn it off for the upload path - `~ ^/api/servers/[0-9]+/vs/[0-9]+/files/[0-9]+/uploads/`.
+* **Timeouts.** A big file on a slow line takes minutes; a `proxy_read_timeout` and `proxy_send_timeout` of an hour for that path leave room.
+
+A download is a one-time link the browser opens (`/api/file-downloads/...`). `proxy_buffering off;` for that path lets nginx stream it instead of collecting the whole file first.
+
+Separately from the proxy, the backend has to reach the TeamSpeak server's own **file-transfer port** (`30033` by default). The query connection can work while that port is closed to the backend - the Files page then lists files fine and fails when an upload or download actually starts, saying it could not reach the file-transfer port.
+
 ## Updating
 
 **Settings → Update Status** shows the current and latest version for backend, sidecar and frontend, when it last checked, and a button to check again. It also rechecks on every login, so what you see straight after signing in is fresh rather than whatever the six-hourly background check last cached.
@@ -59,4 +71,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.3, last edited 17.09.2026
+v0.4, last edited 04.10.2026

@@ -59,6 +59,13 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 - **The stream starts but the player stays black, or nobody sees video.** Almost always the sidecar's **UDP ports aren't reachable**, or the **shared volume between backend and sidecar is missing** so the sidecar can't read the downloaded file. Both are covered as the single most common streaming failure in [Deployment](Deployment).
 - **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the duration limit) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
 
+## The Files page: uploads and downloads
+
+- **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
+- **HTTP 413, or a larger upload that fails while smaller ones work.** A reverse proxy in front of the app is capping the request body (nginx: `client_max_body_size`, 1 MB by default). Raise it, or exempt the upload path, and check `FILES_MAX_UPLOAD_MB` too.
+- **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. It is the TeamSpeak server, not this app. A TS3 server or a differently configured TS6 server may accept them - rename the file to plain ASCII otherwise.
+- **A `.ts6m-upload-....part` file in a channel.** That is an upload in progress (the app writes to a temp file and renames it once every byte has arrived). One that stays after the app was restarted mid-upload is safe to delete.
+
 ## Reading the server log viewer
 
 **Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
@@ -66,4 +73,4 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.0, last edited 26.09.2026
+v1.1, last edited 04.10.2026
