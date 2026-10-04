@@ -1,0 +1,56 @@
+# Privacy and Hosting
+
+What the web interface loads and keeps in a visitor's browser, what the storage notice is, and what your own hosting adds on top. **This page describes what the software does. It is not legal advice**, and it cannot tell you what you have to do: every installation is run by its own admin, who knows where it runs and who uses it. The app's defaults aim to leave as little behind as possible; what that means for your setup is your call, and a lawyer or your data protection contact can answer it where this page cannot.
+
+## What the app loads
+
+A visitor's browser talks only to the server the app runs on. The interface's fonts are bundled with it and served from that same origin; nothing is fetched from a font service or any other third party. The frontend container's Content-Security-Policy backs that up: it names no external source at all, so a stray external script, style, font or image would be blocked rather than loaded.
+
+The *server* side is separate. The backend contacts what you configure or use: your TeamSpeak servers, an OpenID Connect provider if you set one up, GitHub for the update check, YouTube through yt-dlp, and whatever URLs you put into bot flows. None of that involves a visitor's browser.
+
+**How to check it yourself:** open the browser's developer tools, switch to the *Network* tab, reload the login page (and a widget page), and look at the domain of every request. With a default setup there is only your own domain.
+
+## What the app keeps in the browser
+
+The application sets **no HTTP cookies**. What it keeps is in the browser's `localStorage`, and all of it is there to make the interface work: the login session, the selected server, display choices such as theme and sidebar, the language, which notices were dismissed, and a few page preferences. Nothing is kept in `sessionStorage` or IndexedDB. The exact list is in the [README](https://github.com/DomeNinchen/ts6forkmanager#privacy-what-the-app-stores-and-loads).
+
+Two consequences worth knowing:
+
+* Clearing a browser's site data removes all of it. A user is logged out and any personal choice is back to the installation default.
+* The login session lives in `localStorage`, not in a cookie, so signing out on a shared computer matters.
+
+The same check works here: the developer tools' *Application* tab lists the cookies and the local storage of the site.
+
+## The storage notice
+
+The interface shows a small dismissible bar, on the login page and inside the app, saying in plain words that it only stores what it needs to work, that the application sets no cookies of its own and uses no tracking or analytics service, and that the fonts come from the same server. It exists in English, German and French, following the user's language.
+
+* **It is informational.** There is nothing to accept or decline, and nothing is blocked or waits until it is clicked. The button only hides it, and that is remembered in that one browser.
+* **Admins switch it on or off** under **Settings → WebGui**. It is **on by default**. The switch applies to everyone, including visitors who are not logged in; for that, the one value is readable without a login.
+* **The text is fixed.** It is not editable in the interface. If your situation calls for different wording, that is a reason to switch it off and use your own.
+* **It is not shown on the public widget page** (see below).
+
+Whether to show it at all, and whether it is enough for your installation, is yours to decide. The app only makes sure that what it says is true of the app itself.
+
+## Widgets on other sites
+
+A [widget](Widgets) page is meant to sit in an iframe on somebody else's site. It does not show the storage notice and does not even ask for the setting, and it stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server.
+
+Like any request, a visit still reaches your server, and with it the visitor's IP address (see the next section). What the *embedding* site tells its own visitors is that site's business.
+
+## What your own hosting adds
+
+The app cannot see, and this page cannot cover, what sits around it. Things worth a look, in general terms:
+
+* **Access logs.** A web server or reverse proxy in front of the app usually records the visitor's IP address and browser with every request. Check what yours logs, where, and for how long it keeps it. The proxy in front of the app is yours; see [Deployment](Deployment).
+* **Anything your proxy or CDN adds.** A CDN, a bot filter or a login gateway may set its own cookies or load its own resources. That happens outside this app and is not covered by the statements above.
+* **Anything you inject yourself.** An analytics snippet or a chat widget added at the proxy would be blocked by the frontend container's Content-Security-Policy as shipped, unless you loosen it, and it would then make the notice's wording untrue for your installation.
+* **What the app shows to your admins.** The manager presents what your TeamSpeak server reports, for example the Client Database page's last IP address column. That is data from your TeamSpeak server, visible to your admins, and subject to how you run that server. A widget with the client list enabled makes the nicknames of who is online public; see [Widgets](Widgets).
+* **Backups.** `data/` holds every setting, user and connection, with credentials encrypted. See [Deployment → What to back up](Deployment#what-to-back-up).
+
+## After an update
+
+The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
+
+***
+v0.1, last edited 05.10.2026

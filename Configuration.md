@@ -78,7 +78,7 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 
 ## Settings that live in the database
 
-Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
+Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.9, last edited 04.10.2026
+v0.10, last edited 05.10.2026

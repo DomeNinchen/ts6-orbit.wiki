@@ -22,5 +22,9 @@ User accounts, roles, per-server access and active-session revocation are on the
 
 Age-restricted and members-only video needs YouTube cookies, managed under **Settings → YouTube** — see [Music Bots](Music-Bots#age-restricted-and-members-only-content).
 
+## Storage notice
+
+**Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
+
 ***
-v0.1, last edited 26.09.2026
+v0.2, last edited 05.10.2026

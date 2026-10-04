@@ -30,5 +30,7 @@ Because the token grants public read access, treat it like a shared link: regene
 
 A widget shows only what you enabled — channel tree and/or client list for the one virtual server. It's read-only and carries no management access whatsoever; the token can't be used against the rest of the API. Still, it *is* public, so don't enable the client list on a widget if who's connected is something you'd rather not put on a public page.
 
+The live page stores nothing in the visitor's browser and shows no storage notice, because it sits on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
+
 ***
-v0.1, last edited 26.09.2026
+v0.2, last edited 05.10.2026

@@ -89,6 +89,12 @@
   * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
   * [Updating](Deployment#updating)
   * [What to back up](Deployment#what-to-back-up)
+* [Privacy and Hosting](Privacy-and-Hosting)
+  * [What the app loads](Privacy-and-Hosting#what-the-app-loads)
+  * [What it keeps in the browser](Privacy-and-Hosting#what-the-app-keeps-in-the-browser)
+  * [The storage notice](Privacy-and-Hosting#the-storage-notice)
+  * [Widgets on other sites](Privacy-and-Hosting#widgets-on-other-sites)
+  * [What your hosting adds](Privacy-and-Hosting#what-your-own-hosting-adds)
 
 **When something is odd**
 

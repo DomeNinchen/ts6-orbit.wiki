@@ -26,6 +26,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | Find out why something silently isn't happening | [Troubleshooting](Troubleshooting) |
 | Look up an environment variable | [Configuration](Configuration) |
 | Put it behind a reverse proxy | [Deployment](Deployment) |
+| Know what the interface loads and stores in a browser, or switch the storage notice | [Privacy and Hosting](Privacy-and-Hosting) |
 | Work on the code itself | [Development](Development) |
 
 **If you read only one page, make it [Tips and Pitfalls](Tips-and-Pitfalls).** It collects the things that cost people the most time — behaviour that looks like a bug but isn't, and a few places where TeamSpeak's own documentation is wrong.
@@ -51,4 +52,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.8, last edited 04.10.2026
+v0.9, last edited 05.10.2026
