@@ -41,6 +41,16 @@ The default isn't the same for every command, deliberately:
 
 The caller's groups are only looked up (via WebQuery) when a command actually has a restriction, so if you use none of this, the bots pay no extra round-trip.
 
+## When a bot can't connect
+
+A bot's card on the **Bots** tab says what it is doing while it isn't connected (backend 2.53.0 and frontend 3.67.0 or later):
+
+- **Connecting** — an attempt is running right now.
+- **Retrying** — the last attempt failed. The card shows the retry number (of 10) and a countdown to the next attempt. The pauses grow with every failure, and the **Stop** button cancels the retries.
+- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong server password, a full server). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
+
+Each state shows the reason below the headline in the server's own words — a ban's reason and the time left, the flood protection, an unresolvable host, a timeout — with a plain sentence for each kind of refusal. A **Start** that fails shows the same reason in its notification instead of a generic error. The list refreshes by itself every few seconds while a bot is connecting or waiting. Causes and fixes: [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
+
 ## Flood protection on the TeamSpeak server
 
 The server's anti-flood protection treats a bot like any other client. A bot that sends many commands in a short time is throttled: the server refuses most of them with `client is flooding` (error 524) instead of carrying them out. Keep that off your bots:
@@ -123,4 +133,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.10, last edited 05.10.2026
+v0.11, last edited 05.10.2026
