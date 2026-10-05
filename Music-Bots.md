@@ -41,6 +41,17 @@ The default isn't the same for every command, deliberately:
 
 The caller's groups are only looked up (via WebQuery) when a command actually has a restriction, so if you use none of this, the bots pay no extra round-trip.
 
+## Flood protection on the TeamSpeak server
+
+The server's anti-flood protection treats a bot like any other client. A bot that sends many commands in a short time is throttled: the server refuses most of them with `client is flooding` (error 524) instead of carrying them out. Keep that off your bots:
+
+1. Create a server group for them (for example "Bots") and give it the permission `b_client_ignore_antiflood` (*Ignore Antiflood*) — see [Server and Channel Groups](Server-and-Channel-Groups).
+2. Add each bot to that group **after its first connection**. The server only knows a bot's identity from then on, so this is a step after creating and starting the bot, not before — bots are normally set up one after another, and each one needs it once.
+
+In a test on a TeamSpeak 6 server with the default limits, a bot that sent 400 commands in a burst had 391 of them refused without the permission and none with it.
+
+This covers a bot's **commands** only. A bot in that group was refused just like any other when the server's per-IP limit on new connections was exceeded — if you see "banned (flood prevention …)" when a bot connects, see [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
+
 ## The media library
 
 Audio and video live in a shared folder on the backend (`MUSIC_DIR`, see [Configuration](Configuration)). You can get files in there three ways:
@@ -112,4 +123,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.9, last edited 26.09.2026
+v0.10, last edited 05.10.2026
