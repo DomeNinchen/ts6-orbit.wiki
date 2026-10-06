@@ -59,7 +59,12 @@ The **Client in Channel** tab works differently from the others by necessity: Te
 
 ### Bulk Apply
 
-Select several entities with the checkboxes, and you get Bulk Apply: set a value once and push it to all of them. Current per-entity values aren't shown here — this is a write tool, not a comparison.
+Select several entities with the checkboxes, and you get Bulk Apply: set a value once and push it to all of them. Each row shows what the selection holds — the value they all share, **mixed** where they differ or only some have it (hover to see each one's own value), or the usual empty field where none has it. For every entity side by side, use [Compare](#compare) instead.
+
+* **Removing a permission from all of them:** empty a shared value, untick a granted boolean, or use the row's remove button. A mixed row is removed with the remove button only — typing a value into it and deleting it again just takes the typing back.
+* **Booleans** are three-state: granted, not set, or a dash for mixed. Clicking a mixed one grants it to every selected entity.
+* **Only show set** works here too and lists what at least one of the selected entities has.
+* Nothing is written until you press **Apply to N**.
 
 ### Compare
 
@@ -125,4 +130,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.5, last edited 05.10.2026
+v0.6, last edited 06.10.2026
