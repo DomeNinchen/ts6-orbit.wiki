@@ -16,6 +16,8 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 **Permission changes are not saved until you press Save.** The editor collects changes locally and shows a counter at the top. Navigating away loses them.
 
+**A channel's icon is a permission, and `channeledit` refuses it.** On TeamSpeak 6 a channel's icon is the channel permission `i_icon_id`; `channel_icon_id` is only the value the server derives from it. `channeledit` and `channelcreate` answer *"invalid parameter"* (error 1538) to `channel_icon_id` for every value — `0` included — although the server's own command reference lists it. To set an icon over the query interface, add `i_icon_id` to the channel with `channeladdperm`; `channeldelperm` removes it. The Edit Channel dialog does exactly that, see [Channels](Channels#channel-icons). Checked on TeamSpeak 6.0.0-beta13.1.
+
 ## Bot Flows
 
 **A newly created flow is disabled.** Every flow — whether built from scratch or from a template — starts inactive and has to be switched on. If a brand-new flow "does nothing", check this first.
@@ -51,4 +53,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.5, last edited 04.10.2026
+v0.6, last edited 06.10.2026

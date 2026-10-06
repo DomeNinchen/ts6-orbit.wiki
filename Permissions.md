@@ -10,7 +10,7 @@ A permission can be granted in five different places. TeamSpeak calls them tiers
 |---|---|---|
 | 1 | **Server Group** | A group a client belongs to. Applies everywhere on the server. A client can be in several at once |
 | 2 | **Client** | Set directly on one specific client, server-wide |
-| 3 | **Channel** | A property of the channel itself — e.g. the talk power needed to speak in it |
+| 3 | **Channel** | A property of the channel itself — e.g. the talk power needed to speak in it, or its icon (`i_icon_id`, which the Edit Channel dialog sets — see [Channels](Channels#channel-icons)) |
 | 4 | **Channel Group** | A group a client holds *within one channel*. Every client is in exactly one per channel |
 | 5 | **Client in Channel** | One client, in one specific channel. The narrowest possible scope |
 
@@ -130,4 +130,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.6, last edited 06.10.2026
+v0.7, last edited 06.10.2026
