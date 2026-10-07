@@ -20,7 +20,9 @@ WebQuery is the HTTP query interface, off by default on TeamSpeak 6, and separat
 
 **If you rent the server**, you probably cannot change this yourself. Some hosts expose it in their panel; otherwise ask support to enable the **HTTP query interface** and tell you the port.
 
-> Be aware that some hosts refuse, or only offer the older raw ServerQuery. This manager does not support raw/telnet — WebQuery is required. Worth clarifying before you build anything on top.
+> Be aware that some hosts refuse, or only offer the older raw ServerQuery. This manager does not support raw/telnet — WebQuery is required for everything except the music bots. Worth clarifying before you build anything on top.
+
+**If your host gives you no WebQuery access at all**, you can still add the connection **without an API key** (see [step 5](#5-add-the-connection)). The music bots join the server like any other TeamSpeak client and need only the host and the voice port, so they work; every page that needs WebQuery is hidden while that connection is selected. [Music Bots](Music-Bots#on-a-connection-without-webquery) lists what differs.
 
 ## 2. Get the API key
 
@@ -73,11 +75,13 @@ In the manager: **Settings → Connections → Add**.
 |---|---|
 | Host | The TeamSpeak server's public hostname or IP |
 | WebQuery port | `10080`, or whatever your host told you |
-| API key | From step 2 |
+| API key | From step 2. **Optional** — leave it empty if your host gives you no WebQuery access; only the music bots work then |
 
 Unlike the same-machine setup, the host field is straightforward here — it is the same address you would use from anywhere else.
 
-Press **Test Connection** before saving. It surfaces the real reason for a failure — a refused connection, a timeout, or TeamSpeak's own error message.
+Press **Test Connection** before saving. It surfaces the real reason for a failure — a refused connection, a timeout, or TeamSpeak's own error message. A connection without an API key has nothing to test, so the button is greyed out for it.
+
+Changes to a connection — host, ports, key, enabling or disabling it — take effect straight away; the manager does not need a restart. Deleting a connection also stops its music bots and bot flows.
 
 ## 6. Optional: SSH, for events and files
 
@@ -102,4 +106,4 @@ This needs a **second** port reachable (`10022` by default) and, on a rented ser
 | TLS/certificate errors | A self-signed certificate on the query interface — see step 3 |
 
 ***
-v0.6, last edited 04.10.2026
+v0.7, last edited 07.10.2026

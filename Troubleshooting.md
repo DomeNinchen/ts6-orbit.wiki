@@ -24,6 +24,7 @@ The clearest signal is **Settings → Connections → Test Connection**, which n
 - **`ECONNREFUSED`, or "connection refused / reset".** Nothing is listening where the manager is looking. Three usual causes: **WebQuery isn't enabled** on the TeamSpeak server, the **port is wrong** (WebQuery defaults to `10080`, not the client port `9987`), or **"Host" isn't reachable from inside the backend container**. That last one catches almost everyone running in Docker: `localhost` means the backend container itself, not your TeamSpeak server — see [Setup](Setup-Same-Machine) and [Tips and Pitfalls](Tips-and-Pitfalls#connections).
 - **"invalid apikey" (error 5122).** The stored API key is wrong or has been rotated. Re-copy it from the TeamSpeak server and save it again. The server itself being up doesn't mean the key still matches — keys change independently.
 - **The connection is accepted, then immediately reset, and TeamSpeak logs nothing.** The server's **query IP allowlist** is rejecting the manager's address. A connection arriving through Docker's published-port NAT appears to come from the Docker bridge gateway (typically `172.17.0.1`), not `127.0.0.1`, and the server drops it before it gets anywhere. Add the manager's real source range to the allowlist — this is covered in detail for both local and remote setups in [Setup: elsewhere / rented](Setup-Remote-or-Hosted#4-add-the-manager-to-the-query-ip-allowlist).
+- **"The query connection for this server is not active".** The manager answers this (HTTP 409) when a page or a bot flow action needs WebQuery on a connection that has none: the connection is **disabled**, or it was added **without an API key**. For a connection without a key the pages that need WebQuery are hidden in the sidebar, so you meet the message through a bookmark or a flow action. Enter the key under Settings → Connections → Edit, or enable the connection. Music bots keep working without a key ([what differs](Music-Bots#on-a-connection-without-webquery)).
 - **`ENOTFOUND` / DNS errors.** The hostname doesn't resolve from inside the container. Use an address the backend can actually resolve, or the container's gateway. A music bot reports the same thing as "Cannot resolve TeamSpeak server host" ([see below](#a-music-bot-wont-connect-or-play)).
 
 ## Event triggers and chat commands don't fire
@@ -125,4 +126,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.12, last edited 05.10.2026
+v1.13, last edited 07.10.2026

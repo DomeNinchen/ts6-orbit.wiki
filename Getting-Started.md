@@ -24,6 +24,8 @@ The old raw/telnet ServerQuery on port 10011 is neither used nor supported.
 
 Because WebQuery is off out of the box, enabling it is the first real step of either setup guide — and on a rented server it may be something only your host can do.
 
+There is one exception: the **music bots** need no WebQuery. They connect as ordinary TeamSpeak clients, so a connection added **without an API key** still runs them — and offers only the pages that don't need WebQuery. That is meant for rented servers whose host gives out no query access; see [Setup: elsewhere or rented](Setup-Remote-or-Hosted#1-enable-webquery-on-the-teamspeak-server).
+
 ## Why SSH is optional, and what you lose without it
 
 **Three things need SSH:**
@@ -56,4 +58,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.6, last edited 04.10.2026
+v0.7, last edited 07.10.2026

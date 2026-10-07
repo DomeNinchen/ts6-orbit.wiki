@@ -41,6 +41,15 @@ The default isn't the same for every command, deliberately:
 
 The caller's groups are only looked up (via WebQuery) when a command actually has a restriction, so if you use none of this, the bots pay no extra round-trip.
 
+## On a connection without WebQuery
+
+A music bot only needs the host and the voice port, so it also runs on a [connection added without an API key](Setup-Remote-or-Hosted#1-enable-webquery-on-the-teamspeak-server) — for instance on a rented server whose host gives out no query access. Two things on this page go through WebQuery and differ there:
+
+- **Command permissions can't be assigned.** The bot can't look up a caller's server groups, so the Permissions tab only explains that. The commands that are open to everyone by default (`!play`, `!stream`, `!np`) keep working for everybody; every other command stays refused, whatever else is configured.
+- **The description template isn't shown.** Setting a client's description is something only a query connection can do (TeamSpeak 6 refuses it from the bot's own connection), so the template field carries a note and nothing is sent.
+
+Playing music and the chat commands that are open to everyone work as usual. Adding the API key to the connection later gives the bot those two back without restarting it; removing the key takes them away again.
+
 ## When a bot can't connect
 
 A bot's card on the **Bots** tab says what it is doing while it isn't connected (backend 2.53.0 and frontend 3.67.0 or later):
@@ -133,4 +142,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.11, last edited 05.10.2026
+v0.12, last edited 07.10.2026
