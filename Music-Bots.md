@@ -133,7 +133,7 @@ What a bare `!stream <url>` uses is configurable under **Settings → Streaming*
 **Settings → Streaming** has a field **End the stream when nobody is watching (minutes)** (backend 2.58.0 and frontend 3.72.0 or later). A stream with no viewer for that long is ended by the bot, so a forgotten stream doesn't keep using upload bandwidth and CPU. **0**, the default, means never; the field takes whole minutes up to 1440.
 
 - **When the clock runs.** It starts when the last viewer leaves, or when the stream starts if nobody ever joined, and a viewer joining resets it.
-- **Who counts.** The viewers listed in the web interface. The preview player there does not count. While someone is in the list the clock doesn't run, so remove a stale entry with its remove button if one stays after the person has gone.
+- **Who counts.** The viewers listed in the web interface. The preview player there does not count. While someone is in the list the clock doesn't run. A client that was shut down hard (killed in the task manager, say) leaves the list by itself after about 20 to 30 seconds, as seen on a real server, and the clock starts then; an entry that stays longer can be removed with its remove button.
 - **What happens at the end.** The bot ends the stream exactly as `!stopstream` does, which also discards anything still queued.
 - **Changing the value** applies to a stream that is already running and has been empty for a while as well: a value below the time already waited ends it at once, and 0 lets it run on.
 
@@ -176,4 +176,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.14, last edited 08.10.2026
+v0.15, last edited 08.10.2026
