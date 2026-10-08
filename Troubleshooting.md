@@ -136,6 +136,16 @@ Open the [Connection Journal](Connection-Journal)'s **Settings** tab and look at
 - **A client you expected is missing.** Without an SSH login the server is asked every 15 seconds; a client that joined and left between two questions is not seen. A client the server **refused** (banned, flood protection) leaves nothing to see at all. ServerQuery clients and this app's own music bots are not recorded unless the switches on the page's Settings tab say so.
 - **Far too many rows named `serveradmin`.** The *ServerQuery clients* switch is on: every request this app makes to a server is a query client. Turn it off.
 
+## The Connection Journal's country column is empty
+
+The country comes from a database file on your server ([how](Connection-Journal#the-country-of-an-address)), so first look at the *Country lookup* card on the page's **Settings** tab:
+
+- **"No database installed".** Nothing was downloaded or uploaded yet. Click *Download now*, or upload a file of your own.
+- **The download fails ("The download failed: ...").** The detail names the cause. A refused connection or a timeout means the backend cannot reach `download.db-ip.com` - behind a firewall that only lets chosen hosts through, allow that one, or download the file on another machine and upload it instead. "Not published" means DB-IP has neither this month's nor last month's file under the expected name.
+- **A file you uploaded is refused.** It must be a country or city database in MMDB format (`.mmdb` or `.mmdb.gz`); an ASN database or a damaged file is rejected and what was installed stays.
+- **A row shows only a dash.** No country is known for it: either the database has no entry for that address (reserved ranges, some new allocations), or the row was stored before a database was installed - those older entries are looked up once the database is there, and the card shows how far that is.
+- **A city is missing, or wrong.** Only the *City* edition has cities, and rows stored under the Country edition keep their country only. A city worked out from an address is a rough guess in any case.
+
 ## Reading the server log viewer
 
 **Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
@@ -143,4 +153,4 @@ Open the [Connection Journal](Connection-Journal)'s **Settings** tab and look at
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.16, last edited 08.10.2026
+v1.17, last edited 08.10.2026

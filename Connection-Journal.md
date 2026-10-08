@@ -2,7 +2,7 @@
 
 The **Connection Journal** (sidebar, *Security*) lists who signed in to this web interface and who joined a TeamSpeak server, from which address, and whether it worked. It is for admins only and records on its own - the web side needs nothing switched on, the TeamSpeak side works for every connection unless you turn it off for it. It is also the place to see who is trying passwords against your installation.
 
-A country lookup for the addresses and blocking an address are not part of it yet.
+Every address also gets a country, looked up offline. Blocking an address is not part of it yet.
 
 ## What is recorded
 
@@ -51,10 +51,11 @@ The page opens on the last seven days. Above the list:
 * a search for part of an **account name, nickname, unique ID, connection name or address**,
 * the **period** (24 hours, 7 days, 30 days, everything),
 * the **source** (web or TeamSpeak), the **event** and the **result**,
+* the **country**, once a country database is installed - the list offers the countries that occur, with how many entries each has,
 * for TeamSpeak, the **server** connection (when there is more than one) and **Online now**, which keeps just the clients on a server right now,
 * an **address chip** - click any address in the list and the list narrows to exactly that address; the chip's cross or *Reset filters* takes it away.
 
-Click a column heading to sort by it (time, source, event, result, account, address, details); a second click reverses it. The list is sorted and paged by the server, 25, 50, 100 or 200 entries at a time, so it stays fast on a large journal, and it refreshes itself every 15 seconds. Addresses sort as text, not by number.
+Click a column heading to sort by it (time, source, event, result, account, address, country, details); a second click reverses it. The list is sorted and paged by the server, 25, 50, 100 or 200 entries at a time, so it stays fast on a large journal, and it refreshes itself every 15 seconds. Addresses sort as text, not by number.
 
 The **By address** tab shows the same entries as one line per address: how many entries it has, how many failed and succeeded, how many different accounts were tried from it, and when it was last seen. It uses the same filters. An address with dozens of failures and a dozen different account names is a guess-the-password attempt; the same address with one account and a few failures is somebody mistyping.
 
@@ -63,6 +64,22 @@ The **By address** tab shows the same entries as one line per address: how many 
 On the web side the address is the one the backend works out from the proxy in front of it - if that is not set up right, the journal shows your proxy instead of the visitor. **Settings → Network** checks it, and [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains `TRUST_PROXY`.
 
 On the TeamSpeak side it is the address TeamSpeak reports for the client, and only if the account the app uses may see it (the permission `b_client_remoteaddress_view`; the default admin has it). When it may not, the address column says "unknown" and the page's *Settings* tab names the permission. Behind a NAT or a Docker network, TeamSpeak sees what the connection came from: with the server in a container, that can be the Docker gateway.
+
+## The country of an address
+
+Every address gets a country - with the City database also a region and a city - looked up **in a database file on your server**. No address is sent anywhere for it. Until a database is installed the country column stays empty. The file lives in the backend's data directory, so it survives a container rebuild like everything else there.
+
+**Getting a database** - the *Country lookup* card on the page's *Settings* tab:
+
+* **Download** fetches DB-IP's free Lite database from `download.db-ip.com`: the *Country* edition (a download of about 4 MB) by default, or the *City* edition (about 60 MB, and about 120 MB of memory once loaded) if you pick it in the card. That download is the only request the feature makes to the outside, and only when you click the button or the monthly update is on. It fetches the current month's release; early in a month, before DB-IP has published it, last month's.
+* **Upload** takes a database of your own, as `.mmdb` or `.mmdb.gz` - a MaxMind GeoLite2 Country or City file, say. MaxMind's database needs your own account and licence, so the app neither bundles nor downloads it. Only a country or city database is accepted; anything else (an ASN database, a damaged file) is refused and what was installed stays.
+* **Update by itself every month** is off by default. When on, the app checks every six hours whether DB-IP has published a newer release of the selected edition and fetches it. A file you uploaded yourself is never replaced.
+
+**What you see.** The country column shows the country, and under it the city and region when the City database is installed. An address in a private range shows "private network", one on the machine itself "this machine", and a dash means no country is known - the database has no entry for it, or no database is installed yet. The country filter and the sort work in both lists, and the search box also finds a city.
+
+**Older entries.** Rows that were already in the journal when you installed a database are looked up afterwards; the card shows how far that is. A row keeps the country it was stored with - a newer release later does not rewrite it, and switching from Country to City adds no city to rows already stored.
+
+A country worked out from an address is an estimate: mobile, VPN and company networks often show where the provider is, and a city is less reliable than a country. The page credits DB-IP at its foot ("IP Geolocation by DB-IP", licensed CC BY 4.0) when its data is in use; with a MaxMind file it carries MaxMind's own line instead.
 
 ## Keeping it
 
@@ -74,9 +91,10 @@ The **Settings** tab of the page:
 * **Keep at most (entries)** - 100 000 by default, 1 000 to 1 000 000. Beyond it the oldest entries go first, whatever their age.
 * The journal is pruned every hour, once at start, and **at once** when you save the settings.
 * **TeamSpeak servers watched** lists each virtual server that is being watched - by live events or every 15 seconds - with how many clients are on it, and says why one cannot be: no API key and no SSH login, SSH refused, the server not answering, or no permission to see addresses.
+* **Country lookup** is described [above](#the-country-of-an-address).
 * **Clear the journal** deletes everything after a confirmation; the page says how many entries are stored and how old the oldest is.
 
 Addresses are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-sign-ins) lists everything the app stores.
 
 ***
-v0.2, last edited 08.10.2026
+v0.3, last edited 08.10.2026

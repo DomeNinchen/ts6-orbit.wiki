@@ -81,6 +81,7 @@
   * [What is recorded](Connection-Journal#what-is-recorded)
   * [Reading it](Connection-Journal#reading-it)
   * [The address](Connection-Journal#the-address)
+  * [The country of an address](Connection-Journal#the-country-of-an-address)
   * [Keeping it](Connection-Journal#keeping-it)
 * [Themes and Appearance](Themes-and-Appearance)
 
