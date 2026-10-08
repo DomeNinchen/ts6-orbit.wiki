@@ -60,6 +60,15 @@ A bot's card on the **Bots** tab says what it is doing while it isn't connected 
 
 Each state shows the reason below the headline in the server's own words — a ban's reason and the time left, the flood protection, an unresolvable host, a timeout — with a plain sentence for each kind of refusal. A **Start** that fails shows the same reason in its notification instead of a generic error. The list refreshes by itself every few seconds while a bot is connecting or waiting. Causes and fixes: [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
 
+## The bot's unique ID
+
+The **Edit** dialog of a bot (**Bots** tab, pencil on its card) has a read-only **Unique ID (UID)** field with a copy button (backend 2.56.0 and frontend 3.70.0 or later). It shows the ID the TeamSpeak server lists for that bot as its unique ID, so you can recognise the bot on the server side, for example with the search by unique ID on the **Client Database** page.
+
+- It belongs to the identity the app created for the bot, so it is there while the bot is stopped as well, and it stays the same for as long as the bot exists.
+- The dialog for a **new** bot has no such field, because the ID only exists once the bot has been created: open **Edit** afterwards.
+- The server only has an entry for the bot after its first connection, so anything that needs that entry (a server group, for instance) comes after the first start - see below.
+- An empty field with a notice means the bot has no stored identity and connects with a new random one each time, so there is no fixed ID to show. Bots are created with an identity, so this should only affect a damaged or very old record.
+
 ## Flood protection on the TeamSpeak server
 
 The server's anti-flood protection treats a bot like any other client. A bot that sends many commands in a short time is throttled: the server refuses most of them with `client is flooding` (error 524) instead of carrying them out. Keep that off your bots:
@@ -142,4 +151,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.12, last edited 07.10.2026
+v0.13, last edited 08.10.2026
