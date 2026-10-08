@@ -17,6 +17,7 @@ Use [`docker-compose.coolify.yml`](https://github.com/DomeNinchen/ts6forkmanager
 * No `ports` section on backend and frontend — the reverse proxy handles routing
 * The sidecar's UDP media ports stay published directly, as above
 * Set the domain on the **frontend** service (port 80)
+* Coolify's own proxy in front of the frontend container counts for [`TRUST_PROXY`](#the-visitors-address-behind-a-reverse-proxy) like any other; **Settings → Network** shows the number that fits
 
 ## Reaching a TeamSpeak server in another Docker network
 
@@ -42,6 +43,17 @@ Then use the TeamSpeak container's name as the host when adding the connection. 
 The frontend is a plain static site served by nginx on port 80; the backend is an HTTP API on port 3001. Proxy the frontend as your public entry point and set `FRONTEND_URL` on the backend to your public origin, so CORS and any OAuth redirect URIs match.
 
 Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a redirect-URI mismatch, while everything else appears to work.
+
+## The visitor's address behind a reverse proxy
+
+The backend learns who is connecting from the `X-Forwarded-For` header, and it only believes that header as far as it is told how many proxies stand between it and the internet. That number is `TRUST_PROXY` (see [Configuration](Configuration)); the address it produces is what the sign-in rate limit counts per visitor.
+
+* **The default is `1`:** the frontend container's own nginx, and nothing in front of it. That fits a plain Docker setup where you open port 3000 directly.
+* **A proxy of your own in front of that container counts as one more** (a host nginx, Traefik, Caddy, Coolify's proxy). Set `TRUST_PROXY=2` for one of them, and so on. Measured with two nginx in a row and the default: the backend took the proxy for the visitor, so a second visitor was refused ("Too many attempts") after the first one's failed logins; with `2` each visitor had their own limit.
+* **Too high is worse than too low.** One proxy more than there really is, and an address the visitor wrote into the header himself is believed. Instead of a number, `TRUST_PROXY` also takes a comma-separated list of the proxies' addresses or networks (for example your Docker network), which cannot be fooled this way.
+* **Your proxy has to send the header.** In nginx that is `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` (adapt it to whatever proxy you run).
+* **Check it instead of counting:** **Settings → Network** shows how your own request arrived (every address in the chain, nearest to the backend first), which one the backend takes for you, and the number that would make the first public address the visitor. Compare it with an address you know is yours; if it is not, a CDN or another proxy sits in between.
+* **The backend port (3001) is published on `127.0.0.1` only** in the compose file. The frontend container reaches the backend over the Docker network, so it does not need the host's network. If you open that port to the outside anyway, anybody can write their own `X-Forwarded-For` and be believed, whatever `TRUST_PROXY` says.
 
 ## File uploads and downloads behind a reverse proxy
 
@@ -97,4 +109,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.6, last edited 04.10.2026
+v0.7, last edited 08.10.2026

@@ -25,6 +25,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `JWT_ACCESS_EXPIRY` | `15m` | Access token lifetime |
 | `JWT_REFRESH_EXPIRY` | `7d` | Refresh token lifetime |
 | `FRONTEND_URL` | `http://localhost:3000` | CORS origin |
+| `TRUST_PROXY` | `1` | How many reverse proxies stand between a visitor and the backend, so it knows which entry of `X-Forwarded-For` is the visitor (the sign-in rate limit counts per visitor address). `1` is the frontend container's nginx alone; a proxy of your own in front of it makes `2`. A number from `0` to `10` (`false` = none) or a comma-separated list of proxy addresses, networks and the names `loopback`, `linklocal`, `uniquelocal`. `true` and anything unusable are refused with a warning in the log and the default applies. Too low shows your proxy instead of the visitor, too high believes an address the visitor wrote himself. **Settings → Network** shows what fits; details in [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy). |
 | `MUSIC_DIR` | `/data/music` | Root for the media library. New uploads and downloads are organized into `music/` and `video/` subfolders underneath it; files sitting directly in the root (from before that split, or a volume shared with another app) are still picked up by the library scan and the stream-source picker |
 | `SIDECAR_URL` | — | Optional. Full URL of the WebRTC sidecar service (e.g. `http://ts6-sidecar:9800`). Set in Docker when the sidecar runs as a separate container. |
 | `SIDECAR_BINARY_PATH` | `sidecar` | Path to the sidecar binary, used only in local mode (running the sidecar as a subprocess instead of a separate container). |
@@ -81,4 +82,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.10, last edited 05.10.2026
+v0.11, last edited 08.10.2026

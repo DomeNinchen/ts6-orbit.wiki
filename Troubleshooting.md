@@ -63,6 +63,10 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 - **The stream starts but the player stays black, or nobody sees video.** Almost always the sidecar's **UDP ports aren't reachable**, or the **shared volume between backend and sidecar is missing** so the sidecar can't read the downloaded file. Both are covered as the single most common streaming failure in [Deployment](Deployment).
 - **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the duration limit) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
 
+## Sign-in says "Too many attempts" for everybody
+
+The sign-in is limited to 15 attempts per 15 minutes **per visitor address**. Behind a reverse proxy of your own the backend may take your proxy's address for every visitor, and then all of them share one limit: a few failed logins by one person lock out the rest. **Settings → Network** shows which address the backend takes for you (it should be your own, not the proxy's); if it is the proxy's, raise `TRUST_PROXY` to the number of proxies in front of the backend. [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains the number and the risk of setting it too high. The limit counts in memory, so restarting the backend clears it.
+
 ## The Files page: uploads and downloads
 
 - **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
@@ -126,4 +130,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.13, last edited 07.10.2026
+v1.14, last edited 08.10.2026
