@@ -22,6 +22,10 @@ User accounts, roles, per-server access and active-session revocation are on the
 
 **Settings → Network** shows how the request that opened the page reached the backend: every address in the chain (the connection itself, then the `X-Forwarded-For` entries, nearest to the backend first), which of them the backend takes for you, the `TRUST_PROXY` setting in effect, and the number of proxies that would make the first public address the visitor. Use it behind a reverse proxy to check that the backend sees the real visitor and not your proxy; what to set and why is in [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy).
 
+## Connection journal
+
+**Connection Journal** (sidebar, *Security*) lists every sign-in event at the web interface - successful or not, with the address it came from - and lets you sort, filter, see it by address, set how long it is kept and empty it. It is described on its own page: [Connection Journal](Connection-Journal).
+
 ## yt-dlp cookies
 
 Age-restricted and members-only video needs YouTube cookies, managed under **Settings → YouTube** — see [Music Bots](Music-Bots#age-restricted-and-members-only-content).
@@ -31,4 +35,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.3, last edited 08.10.2026
+v0.4, last edited 08.10.2026

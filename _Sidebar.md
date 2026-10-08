@@ -75,6 +75,11 @@
   * [Dangerous commands](Query-Console#dangerous-commands)
   * [The audit trail](Query-Console#the-audit-trail)
   * [Live events](Query-Console#live-events)
+* [Connection Journal](Connection-Journal)
+  * [What is recorded](Connection-Journal#what-is-recorded)
+  * [Reading it](Connection-Journal#reading-it)
+  * [The address](Connection-Journal#the-address)
+  * [Keeping it](Connection-Journal#keeping-it)
 * [Themes and Appearance](Themes-and-Appearance)
 
 **Running it**
