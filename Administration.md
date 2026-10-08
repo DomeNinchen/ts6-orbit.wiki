@@ -24,7 +24,7 @@ User accounts, roles, per-server access and active-session revocation are on the
 
 ## Connection journal
 
-**Connection Journal** (sidebar, *Security*) lists every sign-in event at the web interface - successful or not, with the address it came from - and lets you sort, filter, see it by address, set how long it is kept and empty it. It is described on its own page: [Connection Journal](Connection-Journal).
+**Connection Journal** (sidebar, *Security*) lists every sign-in event at the web interface and every client that joins a TeamSpeak server - successful or not, with the address it came from - and lets you sort, filter, see it by address, set how long it is kept and empty it. It is described on its own page: [Connection Journal](Connection-Journal).
 
 ## yt-dlp cookies
 
@@ -35,4 +35,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.4, last edited 08.10.2026
+v0.5, last edited 08.10.2026

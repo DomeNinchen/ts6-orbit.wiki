@@ -36,6 +36,8 @@ Whether to show it at all, and whether it is enough for your installation, is yo
 
 Separate from the browser: the backend writes a row to its own database for every sign-in event at the web interface - the password step, the second factor, single sign-on, and requests the sign-in limit turned away. A row holds the time, the event and its result, a short reason, the **IP address** the backend takes for the visitor, the account name, and the browser's `User-Agent`. For a name that no account has, the name is stored **as it was typed**, which can be a password entered in the wrong field.
 
+The same journal also keeps one row per **client that joins a TeamSpeak server** this app is connected to: the nickname, unique ID and **IP address** TeamSpeak reports for it, the client version and platform, which server, and when it joined and left. That is on by default for every connection and switched off per connection (Settings → Connections) or for the whole journal. ServerQuery clients and this app's own music bots are left out unless you ask for them.
+
 * **Only admins can read it**, on the [Connection Journal](Connection-Journal) page. Nothing is sent anywhere.
 * **It is kept 30 days and at most 100 000 entries by default.** Both are set on that page, which also switches the recording off and empties the journal.
 * **The address is only as good as your proxy setup.** Behind a reverse proxy it is what the backend reads from `X-Forwarded-For` ([Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy)).
@@ -63,4 +65,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.2, last edited 08.10.2026
+v0.3, last edited 08.10.2026

@@ -40,6 +40,8 @@ The reason is structural rather than arbitrary. WebQuery is request/response: th
 
 So if you never want event-driven automation, a live event feed or a file browser, you can skip SSH entirely and nothing else is diminished.
 
+One thing works without SSH but is better with it: the [Connection Journal](Connection-Journal#teamspeak). With an SSH login it listens to the server's live events and misses no join, however short, and every leave comes with the reason TeamSpeak gave. Without one it asks the server who is there every 15 seconds, so a visit shorter than that is not seen and a leave has no reason.
+
 ## What the API key actually is
 
 WebQuery does not use a password. It uses an **API key**, and that key carries full server administration rights.
@@ -58,4 +60,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.7, last edited 07.10.2026
+v0.8, last edited 08.10.2026

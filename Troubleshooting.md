@@ -124,6 +124,18 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 - **"You already have the most live event streams open", or too many listeners.** Every browser tab that listens is a stream: an admin may have four open at once, and a server connection has at most three listener sessions (one per virtual server), because TeamSpeak only lets one address open so many query connections. Stop one you no longer need.
 - **Events arrive in bursts, or not at all, behind my own reverse proxy.** See [Deployment](Deployment#live-events-behind-a-reverse-proxy).
 
+## The Connection Journal shows no TeamSpeak clients
+
+Open the [Connection Journal](Connection-Journal)'s **Settings** tab and look at **TeamSpeak servers watched**: it lists each virtual server that is being watched, how (live events or every 15 seconds) and how many clients it has right now. What it says tells you where to look:
+
+- **The connection is not listed.** Recording is off (the master switch on that tab, or *Record who joins* in **Settings → Connections** for this connection), or the connection is disabled.
+- **It is listed as "not watched".** It has neither an API key nor an SSH login (a connection that only runs music bots), so there is nothing to ask the server with.
+- **"The SSH login does not work".** The connection has no API key and its SSH login is refused or not reachable. See [Event triggers and chat commands don't fire](#event-triggers-and-chat-commands-dont-fire) for the usual causes. The journal does not retry a refused SSH login for 15 minutes unless the credentials change, because repeated failed logins can trip the server's own query ban.
+- **"The server did not answer".** The WebQuery connection to it failed the last time it was asked. Nothing is closed because of that: a failure to look is not an end.
+- **Rows with the address "unknown".** TeamSpeak sent no client addresses; the account the app uses may not hold the permission `b_client_remoteaddress_view`. The default server admin has it.
+- **A client you expected is missing.** Without an SSH login the server is asked every 15 seconds; a client that joined and left between two questions is not seen. A client the server **refused** (banned, flood protection) leaves nothing to see at all. ServerQuery clients and this app's own music bots are not recorded unless the switches on the page's Settings tab say so.
+- **Far too many rows named `serveradmin`.** The *ServerQuery clients* switch is on: every request this app makes to a server is a query client. Turn it off.
+
 ## Reading the server log viewer
 
 **Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
@@ -131,4 +143,4 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.15, last edited 08.10.2026
+v1.16, last edited 08.10.2026
