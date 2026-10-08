@@ -69,6 +69,20 @@ The **Edit** dialog of a bot (**Bots** tab, pencil on its card) has a read-only 
 - The server only has an entry for the bot after its first connection, so anything that needs that entry (a server group, for instance) comes after the first start - see below.
 - An empty field with a notice means the bot has no stored identity and connects with a new random one each time, so there is no fixed ID to show. Bots are created with an identity, so this should only affect a damaged or very old record.
 
+## Pausing when nobody is there
+
+A radio bot that plays to an empty channel all day still uses bandwidth and CPU. The **Create/Edit** dialog has a field **Pause when alone (minutes)**, below Autoplay (backend 2.60.0 and frontend 3.74.0 or later). **0**, the default, means never.
+
+- **What it does.** With a number set, the bot pauses once it has been playing and no person has been in its channel for that long, and carries on with the same thing as soon as somebody comes in: a **radio station is tuned in again** (a live stream has no position to keep, so it simply carries on live), a **track continues where it stopped**.
+- **Who counts as company.** Every voice client in the bot's channel except the bot itself and your other bots on the same server. ServerQuery clients (a query login, this app's own connection) don't count. To the bot, bots of other software and people who are muted or away are ordinary clients, so they do count.
+- **Only its own pause is undone.** A pause you made yourself (the Pause button, `!pause`) stays until you resume it. Starting something else or pressing Stop ends the rule's claim on a pause, and setting the field to 0 continues a pause the rule had made. A stop of more than half a minute starts the time over, so pressing Play in an empty channel isn't paused again within seconds.
+- **Autoplay is unchanged.** A bot with a radio station as its autoplay starts it even into an empty channel and pauses after the time you set.
+- **Where it gets the information.** The bot learns who is in the channel from its own connection to the server, so this also works on a [connection without WebQuery](#on-a-connection-without-webquery), and a bot that is moved to another channel (by a bot flow, for instance) follows the new channel's occupants.
+
+Pause and Resume also work on a radio station now: Pause stops the stream and Resume tunes it in again. Before, a paused station kept buffering in the background and Resume ended it.
+
+Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the bot paused a minute after the last person left and carried on the moment somebody entered.
+
 ## Flood protection on the TeamSpeak server
 
 The server's anti-flood protection treats a bot like any other client. A bot that sends many commands in a short time is throttled: the server refuses most of them with `client is flooding` (error 524) instead of carrying them out. Keep that off your bots:
@@ -112,7 +126,18 @@ A queued link is only fetched when its turn comes, so queueing ten videos does n
 
 Presets are 480p (1500k, 30fps), 720p (4000k, 60fps) and 1080p (6000k, 60fps). A preset sets resolution, frame rate and bitrate together.
 
-What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. The same tab sets when a stream nobody watches ends, see [below](#ending-a-stream-nobody-is-watching). Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+
+### Ending a stream nobody is watching
+
+**Settings → Streaming** has a field **End the stream when nobody is watching (minutes)** (backend 2.58.0 and frontend 3.72.0 or later). A stream with no viewer for that long is ended by the bot, so a forgotten stream doesn't keep using upload bandwidth and CPU. **0**, the default, means never; the field takes whole minutes up to 1440.
+
+- **When the clock runs.** It starts when the last viewer leaves, or when the stream starts if nobody ever joined, and a viewer joining resets it.
+- **Who counts.** The viewers listed in the web interface. The preview player there does not count. While someone is in the list the clock doesn't run, so remove a stale entry with its remove button if one stays after the person has gone.
+- **What happens at the end.** The bot ends the stream exactly as `!stopstream` does, which also discards anything still queued.
+- **Changing the value** applies to a stream that is already running and has been empty for a while as well: a value below the time already waited ends it at once, and 0 lets it run on.
+
+Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real bot and sidecar: with 1 minute set and nobody watching, the stream ended 60 seconds after it started, and a viewer joining kept it running past that point.
 
 ### Volume
 
@@ -151,4 +176,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.13, last edited 08.10.2026
+v0.14, last edited 08.10.2026
