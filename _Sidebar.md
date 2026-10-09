@@ -192,7 +192,16 @@
 
 </details>
 
-[Server Widgets](Widgets)
+<details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Widgets">Server Widgets</a></summary>
+
+* [Creating one](Widgets#creating-one)
+* [Embedding and the token](Widgets#how-its-embedded--and-the-token)
+* [Embedded widget stays blank](Widgets#if-the-embedded-widget-stays-blank)
+* [Image stays blank](Widgets#if-an-svg-or-png-image-stays-blank-on-another-site)
+* [What it exposes](Widgets#what-it-does-and-doesnt-expose)
+
+</details>
 
 <details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-Maintenance">Server Maintenance</a></summary>
