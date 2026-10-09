@@ -39,6 +39,7 @@ Separate from the browser: the backend writes a row to its own database for ever
 The same journal also keeps one row per **client that joins a TeamSpeak server** this app is connected to: the nickname, unique ID and **IP address** TeamSpeak reports for it, the client version and platform, which server, and when it joined and left. That is on by default for every connection and switched off per connection (Settings → Connections) or for the whole journal. ServerQuery clients and this app's own music bots are left out unless you ask for them.
 
 * **Only admins can read it**, on the [Connection Journal](Connection-Journal) page. No address is sent anywhere. Each row also stores the **country** (with the City database the region and city) of its address, looked up in a database file on your own server ([how](Connection-Journal#the-country-of-an-address)); the one outbound request is the download of that file from `download.db-ip.com`, which an admin starts with a click or, if switched on, the monthly update, and which carries nothing about your installation.
+* **Bans are kept as well.** An address banned from the journal is stored with who set it, when, why and until when, and how many requests it has turned away; it is removed when the ban ends or is lifted ([how](Connection-Journal#banning-an-address)). A TeamSpeak ban lives in the TeamSpeak server's own ban list, not in this app.
 * **It is kept 30 days and at most 100 000 entries by default.** Both are set on that page, which also switches the recording off and empties the journal.
 * **The address is only as good as your proxy setup.** Behind a reverse proxy it is what the backend reads from `X-Forwarded-For` ([Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy)).
 
@@ -65,4 +66,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.4, last edited 08.10.2026
+v0.5, last edited 09.10.2026

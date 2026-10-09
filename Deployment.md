@@ -46,7 +46,7 @@ Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a 
 
 ## The visitor's address behind a reverse proxy
 
-The backend learns who is connecting from the `X-Forwarded-For` header, and it only believes that header as far as it is told how many proxies stand between it and the internet. That number is `TRUST_PROXY` (see [Configuration](Configuration)); the address it produces is what the sign-in rate limit counts per visitor.
+The backend learns who is connecting from the `X-Forwarded-For` header, and it only believes that header as far as it is told how many proxies stand between it and the internet. That number is `TRUST_PROXY` (see [Configuration](Configuration)); the address it produces is what the sign-in rate limit counts per visitor, what the [Connection Journal](Connection-Journal) records, and whom an [IP ban](Connection-Journal#banning-an-address) turns away - with the wrong number a ban hits your proxy (which is why private addresses cannot be banned) or misses the visitor.
 
 * **The default is `1`:** the frontend container's own nginx, and nothing in front of it. That fits a plain Docker setup where you open port 3000 directly.
 * **A proxy of your own in front of that container counts as one more** (a host nginx, Traefik, Caddy, Coolify's proxy). Set `TRUST_PROXY=2` for one of them, and so on. Measured with two nginx in a row and the default: the backend took the proxy for the visitor, so a second visitor was refused ("Too many attempts") after the first one's failed logins; with `2` each visitor had their own limit.
@@ -109,4 +109,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.7, last edited 08.10.2026
+v0.8, last edited 09.10.2026

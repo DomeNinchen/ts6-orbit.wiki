@@ -68,6 +68,16 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 
 The sign-in is limited to 15 attempts per 15 minutes **per visitor address**. Behind a reverse proxy of your own the backend may take your proxy's address for every visitor, and then all of them share one limit: a few failed logins by one person lock out the rest. **Settings → Network** shows which address the backend takes for you (it should be your own, not the proxy's); if it is the proxy's, raise `TRUST_PROXY` to the number of proxies in front of the backend. [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains the number and the risk of setting it too high. The limit counts in memory, so restarting the backend clears it.
 
+## An IP ban locked me out, or does not catch the visitor
+
+The [IP bans](Connection-Journal#banning-an-address) of the Connection Journal turn an address away from the web interface with a 403 ("Your address is blocked").
+
+- **You banned the address you come in from.** The app refuses that on purpose (your own address, this machine and private networks cannot be banned), but it can still happen if your address changed since, or the backend sees another address for you than your browser has. Set `IP_BANS_DISABLED=true` in the backend's environment and restart it: nothing is turned away then, and you can lift the ban under the journal's *Bans* tab. Remove the setting again afterwards ([Configuration](Configuration)).
+- **A banned address still gets in.** The backend works out the visitor's address from the proxy in front of it ([`TRUST_PROXY`](Deployment#the-visitors-address-behind-a-reverse-proxy)). If that number is too low, the backend sees your proxy instead of the visitor, and a ban never matches; **Settings → Network** shows which address it takes for you. Also note that a ban answers *new* requests: an event stream (the Query Console's live events) that was open before keeps running until its connection ends.
+- **"Banned" on a TeamSpeak row, but the client can still join.** The badge says a ban on that virtual server covers the client. A ban on one virtual server does not cover the others; ban on all of a connection's in the dialog, or on the Bans page.
+- **A TeamSpeak ban is refused.** TeamSpeak's own answer is shown in the message - usually a missing permission to create bans for the account the app uses on that server, or a virtual server that is not running.
+- **Banning is refused for a private address.** Behind a proxy that is not set up right every visitor looks like a private address, and a TeamSpeak server in a container sees the Docker gateway as the address of every client - banning it would shut everybody out. Fix the proxy setting first.
+
 ## The Files page: uploads and downloads
 
 - **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
@@ -153,4 +163,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.17, last edited 08.10.2026
+v1.18, last edited 09.10.2026

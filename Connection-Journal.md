@@ -2,7 +2,7 @@
 
 The **Connection Journal** (sidebar, *Security*) lists who signed in to this web interface and who joined a TeamSpeak server, from which address, and whether it worked. It is for admins only and records on its own - the web side needs nothing switched on, the TeamSpeak side works for every connection unless you turn it off for it. It is also the place to see who is trying passwords against your installation.
 
-Every address also gets a country, looked up offline. Blocking an address is not part of it yet.
+Every address also gets a country, looked up offline, and any address can be banned from the list with one click.
 
 ## What is recorded
 
@@ -81,6 +81,27 @@ Every address gets a country - with the City database also a region and a city -
 
 A country worked out from an address is an estimate: mobile, VPN and company networks often show where the provider is, and a city is less reliable than a country. The page credits DB-IP at its foot ("IP Geolocation by DB-IP", licensed CC BY 4.0) when its data is in use; with a MaxMind file it carries MaxMind's own line instead.
 
+## Banning an address
+
+The small ban button next to an address (in the *Journal* and in the *By address* tab) opens a dialog with two ways to turn the address away. Either one, or both:
+
+* **Block it on this web interface.** Every request from the address is answered with a 403 and the sentence "Your address is blocked" - the whole API, the sign-in, public routes and the images of a widget included, and the WebSocket. Only `/api/health` stays open, so a monitor behind the same address still sees the backend alive. Sockets the address has open are closed when the ban is set.
+* **Ban it on a TeamSpeak server.** A ban rule for exactly that address in the server's own ban list: on the virtual server the row comes from, or on all virtual servers of the connection. For a row from the web side you choose the connection and the virtual server yourself. This ban is TeamSpeak's: it shows on the Bans page, and it is lifted there.
+
+Both take **how long** - an hour, a day, a week (preselected), 30 days or until lifted - and an optional reason. A web ban ends by itself when its time is up; banning an address that is banned already renews the ban.
+
+**What is banned.** Always the single address, also for IPv6, never a range: somebody with a whole IPv6 network can come back from another address. Addresses written differently (`::ffff:1.2.3.4` and `1.2.3.4`, or a long and a short form of an IPv6 address) are the same address.
+
+**What cannot be banned, and what asks twice.** To keep an admin from locking themselves out:
+
+* the address the dialog is opened from, this machine and private networks **cannot** be banned - behind a proxy that is not set up right every visitor looks like a private address, and a TeamSpeak server in a container sees the Docker gateway as the address of every client,
+* an address an admin **signed in from in the last 7 days** needs a second confirmation in the dialog,
+* and if it happens anyway, the environment variable `IP_BANS_DISABLED=true` ([Configuration](Configuration)) switches the web bans off from outside the interface - set it, restart the backend, lift the ban, unset it ([Troubleshooting](Troubleshooting#an-ip-ban-locked-me-out-or-does-not-catch-the-visitor)). While it is on, nothing is turned away and a new web ban is refused; the list stays readable.
+
+**Seeing the bans.** A red *Blocked* sits under an address the web interface turns away, and a *Banned (TeamSpeak)* under a TeamSpeak row whose client a ban on that virtual server covers - by address, unique ID or nickname, so a ban set on the Bans page shows too (the ban lists are read at most every 30 seconds). The **Bans** tab lists the web bans in force: the address and its country, the reason, who set it and when, when it ends, how many requests it has turned away and when the last one came, and *Lift*. Requests a ban turns away are only counted there; they do not fill the journal.
+
+A ban only works as well as the address the backend sees: with the wrong [`TRUST_PROXY`](Deployment#the-visitors-address-behind-a-reverse-proxy) it hits your proxy or misses the visitor. A ban answers new requests - an event stream (the Query Console's live events) that was open already runs until its connection ends.
+
 ## Keeping it
 
 The **Settings** tab of the page:
@@ -97,4 +118,4 @@ The **Settings** tab of the page:
 Addresses are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-sign-ins) lists everything the app stores.
 
 ***
-v0.3, last edited 08.10.2026
+v0.4, last edited 09.10.2026
