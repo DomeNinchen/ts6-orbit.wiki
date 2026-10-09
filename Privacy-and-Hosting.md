@@ -12,7 +12,23 @@ The *server* side is separate. The backend contacts what you configure or use: y
 
 ## What the app keeps in the browser
 
-The application sets **no HTTP cookies**. What it keeps is in the browser's `localStorage`, and all of it is there to make the interface work: the login session, the selected server, display choices such as theme and sidebar, the language, which notices were dismissed, and a few page preferences. Nothing is kept in `sessionStorage` or IndexedDB. The exact list is in the [README](https://github.com/DomeNinchen/ts6forkmanager#privacy-what-the-app-stores-and-loads).
+The application sets **no HTTP cookies**. What it keeps is in the browser's `localStorage`, and all of it is there to make the interface work: the login session, the selected server, display choices such as theme and sidebar, the language, which notices were dismissed, and a few page preferences. Nothing is kept in `sessionStorage` or IndexedDB. The exact list:
+
+| Key | Holds |
+|---|---|
+| `ts6-auth` | the login session: access and refresh token and the user's profile |
+| `ts6-server` | the selected server and virtual server |
+| `ts6-ui` | display state: personal theme and accent, sidebar and collapsed sections |
+| `ts6-language` | the interface language (also the fallback before logging in) |
+| `ts6-privacy-notice` | whether the storage notice was dismissed |
+| `ts6-update-banner`, `ts6-yt-cookie-banner` | which update and YouTube-cookie notices were dismissed |
+| `ts6-client-database` | the [Client Database](Client-Database) page's columns and hidden groups |
+| `ts6-flow-editor-help-seen` | that the Bot Flow editor's usage dialog is not to be shown again |
+| `ts6-history-timezone`, `ts6-history-show-slots`, `ts6-history-metric` | display choices of the statistics History tab |
+| `ts6-2fa-device-<username>` | the "remember this device" token for two-factor login |
+| `ts6-console-events-<id>`, `ts6-console-history-<id>` | the Query console's chosen event categories and its command history, one pair per user account (a command carrying a password is never kept) |
+
+The public widget page (`/widget/<token>`), which is meant to sit in an iframe on other sites, stores nothing at all and does not show the storage notice.
 
 Two consequences worth knowing:
 
@@ -66,4 +82,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.6, last edited 09.10.2026
+v0.7, last edited 09.10.2026
