@@ -32,6 +32,7 @@ The **Instance** page is the view from above:
 * **Guest ServerQuery Group** and the four **Template … Group** fields — which groups TeamSpeak uses as the blueprint when it creates a new virtual server, and as the guest group of ServerQuery logins.
 * **File Transfer Port** — the port that file transfers use. If you change it, the new port has to be open to the manager's backend too, or the [Files](Files#what-it-needs) page stops transferring.
 * **Flood Commands**, **Flood Time (sec)** and **Flood Ban Time (sec)** — the query flood limit: how many commands an address may send within that time before TeamSpeak bans it for the ban time. Every request the manager makes comes from the same address, so a limit that is too low can lock the whole app out; the [Query Console](Query-Console#flood-protection) keeps to half of it.
+
 ## Advanced Settings
 
 **Advanced Settings** edits the virtual server selected in the header, in four tabs. **Every card has a Save button of its own** and saves only the fields on that card. The values are read when the page opens; if someone changes them elsewhere meanwhile, reopen the page before you save.
