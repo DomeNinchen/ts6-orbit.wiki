@@ -17,7 +17,7 @@ Assign which servers a non-admin may see per user, in **Settings → Users → S
 
 ## What each role sees
 
-The navigation only offers what a role may use.
+The navigation only offers what a role may use, and the backend enforces the same limits itself: a page that is hidden from a role is refused to it on the API as well - reads included, not only changes - so a Viewer or an operator cannot get at it by calling the address directly.
 
 * **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
 * **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
@@ -60,4 +60,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.4, last edited 09.10.2026
+v0.5, last edited 10.10.2026
