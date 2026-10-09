@@ -1,6 +1,6 @@
 # Server Maintenance
 
-This is the **Miscellaneous** page in the navigation — a few whole-server operations that don't belong to any one feature. Some are routine, one section can wipe your permission setup, so it's worth knowing what each does.
+This is the **Miscellaneous** page in the navigation — a few whole-server operations that don't belong to any one feature. Some are routine, one section can wipe your permission setup, so it's worth knowing what each does. Starting, stopping and creating virtual servers, and the instance-wide and per-server settings, are on [Virtual Servers and Instance](Virtual-Servers-and-Instance).
 
 ## Global message
 
@@ -24,4 +24,4 @@ Restoring is a heavy operation that reshapes the target server to match the file
 **Reset all permissions** returns the virtual server's permissions to TeamSpeak's defaults. It asks for confirmation because it is exactly as destructive as it sounds — every custom permission you've set across every group and channel is gone. Take a snapshot first. There is no undo beyond restoring one.
 
 ***
-v0.1, last edited 26.09.2026
+v0.2, last edited 09.10.2026

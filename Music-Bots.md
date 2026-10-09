@@ -17,9 +17,9 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!pause` | Toggle pause and resume |
 | `!skip` / `!next` | Next track in the queue |
 | `!prev` | Previous track |
-| `!vol` | Show the current volume |
+| `!vol` (alias `!volume`) | Show the current volume |
 | `!vol <0-100>` | Set the volume |
-| `!np` | Show the current track |
+| `!np` (alias `!nowplaying`) | Show the current track |
 | `!stream <url, search terms, or Spotify link> [preset]` | Start a video stream, or **queue behind one that is already running**; optional trailing `480p`, `720p` or `1080p` |
 | `!streamqueue` | Show what is streaming and what follows, with who asked for each |
 | `!streamskip` | Move on to the next queued video early |
@@ -171,9 +171,18 @@ The description refreshes whenever something actually changes, plus roughly ever
 
 > ⚠️ **The avatar is currently broken by a TeamSpeak 6 server bug**, not by this app: it displays correctly to TS6 clients but hangs on "Loading Image" in TS3. This was isolated to the server software and [reported upstream](https://github.com/teamspeak/teamspeak6-server/issues/122). The description template is unaffected.
 
+## Request history
+
+**Music Request History** (*System* in the navigation, admins only) lists the songs people have asked the bots for, newest first, as a log you can scan at a glance: the title, how long ago it was requested, and a link that opens the source (the YouTube page, say) in a new tab.
+
+* **What is recorded:** a song that is fetched from a link or a search — through `!play` and `!queue` in the chat, or the same actions in the web interface. Radio stations, tracks that are already in the library and video streams (`!stream`) are not.
+* **One row per link.** Asking for the same song again does not add a second row; it moves the existing one to the top with the new time.
+* **Per server connection, newest 100.** The list belongs to the selected connection (all its virtual servers and bots together), and shows the latest 100 entries. It records the song, not who asked.
+* There is nothing to delete or clear on the page, and it does not need WebQuery, so it is also there on a connection added [without an API key](#on-a-connection-without-webquery).
+
 ## Age-restricted and members-only content
 
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.15, last edited 08.10.2026
+v0.16, last edited 09.10.2026

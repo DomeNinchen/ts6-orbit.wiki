@@ -32,7 +32,7 @@ There is one exception: the **music bots** need no WebQuery. They connect as ord
 
 * **bot flows triggered by server events or by a chat command** — a client joining, leaving or moving between channels, or a message written in a channel;
 * **live events in the [Query Console](Query-Console#live-events)**;
-* **the Files page and the icon picker**, because WebQuery has no file-transfer commands.
+* **the [Files](Files) page, the [Icons](Icons) page and the icon picker**, because WebQuery has no file-transfer commands.
 
 Everything else runs over WebQuery alone: the permission editor, groups, clients, channels, bans, the rest of the Query Console, music bots (including their own `!play`-style chat commands), video streaming, and bot flows triggered by schedules or webhooks.
 
@@ -60,4 +60,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.8, last edited 08.10.2026
+v0.9, last edited 09.10.2026

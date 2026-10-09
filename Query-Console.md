@@ -51,7 +51,7 @@ The **Audit log** tab lists every command the console has sent: when, who, on wh
 
 * **Secrets are masked** (`***`) in the trail and are never stored anywhere in the clear.
 * A row is written *before* the command is sent. If it cannot be written, nothing is sent. A row that stays *pending* means the backend stopped before TeamSpeak's answer came back.
-* A command that **changes something** also leaves a line in the TeamSpeak server log (`[TS6 Manager] <user>: <command>`), which you can read under **Server Logs**. Commands that only read leave none.
+* A command that **changes something** also leaves a line in the TeamSpeak server log (`[TS6 Manager] <user>: <command>`), which you can read under [Server Logs](Server-Logs). Commands that only read leave none.
 * The **Settings** tab sets how long the trail is kept (90 days by default) and switches the flood protection below on or off.
 
 ## Flood protection
@@ -96,4 +96,4 @@ TeamSpeak delivers the chat of the channel the listener is **in**; it does not t
 * If TeamSpeak restarts while you are listening, the panel says it is reconnecting and carries on by itself.
 
 ***
-v0.1, last edited 04.10.2026
+v0.2, last edited 09.10.2026

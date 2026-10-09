@@ -58,7 +58,7 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 * **Access logs.** A web server or reverse proxy in front of the app usually records the visitor's IP address and browser with every request. Check what yours logs, where, and for how long it keeps it. The proxy in front of the app is yours; see [Deployment](Deployment).
 * **Anything your proxy or CDN adds.** A CDN, a bot filter or a login gateway may set its own cookies or load its own resources. That happens outside this app and is not covered by the statements above.
 * **Anything you inject yourself.** An analytics snippet or a chat widget added at the proxy would be blocked by the frontend container's Content-Security-Policy as shipped, unless you loosen it, and it would then make the notice's wording untrue for your installation.
-* **What the app shows to your admins.** The manager presents what your TeamSpeak server reports, for example the Client Database page's last IP address column. That is data from your TeamSpeak server, visible to your admins, and subject to how you run that server. A widget with the client list enabled makes the nicknames of who is online public; see [Widgets](Widgets).
+* **What the app shows to your admins.** The manager presents what your TeamSpeak server reports, for example the [Client Database](Client-Database) page's last IP address column. That is data from your TeamSpeak server, visible to your admins, and subject to how you run that server. A widget with the client list enabled makes the nicknames of who is online public; see [Widgets](Widgets).
 * **Backups.** `data/` holds every setting, user and connection, with credentials encrypted. See [Deployment → What to back up](Deployment#what-to-back-up).
 
 ## After an update
@@ -66,4 +66,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.5, last edited 09.10.2026
+v0.6, last edited 09.10.2026

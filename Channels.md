@@ -38,7 +38,7 @@ Tick the boxes in front of the channels and press **Edit Selected**. You choose 
 
 A channel can show an icon from the virtual server's **icon pool**.
 
-- In the **General** tab, **Choose icon...** opens a picker with the icons already in the pool, and the **×** next to the icon removes it. The picker only chooses: to add an icon, upload it on the **Icons** page first.
+- In the **General** tab, **Choose icon...** opens a picker with the icons already in the pool, and the **×** next to the icon removes it. The picker only chooses: to add an icon, upload it on the [Icons](Icons) page first.
 - **Choosing needs the SSH credentials of the server connection.** TeamSpeak's WebQuery has no file-transfer commands, so the picker and the Icons page read the pool over SSH ServerQuery. Without them the picker says so — see [Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it).
 - **The icon is a channel permission.** On TeamSpeak 6 a channel's icon is the channel permission `i_icon_id`; Save sets or removes that permission. So it also shows up on the *Channel* layer on the [Permissions](Permissions) page, and changing it there changes the same thing. Sub-channels do not inherit it.
 - **The other settings are saved first, then the icon**, and only if you changed it. If the icon is refused, the dialog stays open, the message says that the other settings were saved, and the icon stays selected so you can try again.
@@ -59,4 +59,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation, and there is no undo.
 
 ***
-v0.1, last edited 06.10.2026
+v0.2, last edited 09.10.2026

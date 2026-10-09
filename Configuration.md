@@ -24,7 +24,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `DATABASE_URL` | `file:./data/ts6webui.db` | SQLite database path |
 | `JWT_ACCESS_EXPIRY` | `15m` | Access token lifetime |
 | `JWT_REFRESH_EXPIRY` | `7d` | Refresh token lifetime |
-| `FRONTEND_URL` | `http://localhost:3000` | CORS origin |
+| `FRONTEND_URL` | `http://localhost:5173` (`http://localhost:3000` in `docker-compose.yml`, `https://ts6.example.com` in the Coolify one) | The address the web interface is opened at. CORS and the Single Sign-On redirect address are built from it, so behind a domain set it to your public origin — see [Deployment](Deployment#behind-nginx-traefik-or-caddy). |
 | `TRUST_PROXY` | `1` | How many reverse proxies stand between a visitor and the backend, so it knows which entry of `X-Forwarded-For` is the visitor (the sign-in rate limit counts per visitor address). `1` is the frontend container's nginx alone; a proxy of your own in front of it makes `2`. A number from `0` to `10` (`false` = none) or a comma-separated list of proxy addresses, networks and the names `loopback`, `linklocal`, `uniquelocal`. `true` and anything unusable are refused with a warning in the log and the default applies. Too low shows your proxy instead of the visitor, too high believes an address the visitor wrote himself. **Settings → Network** shows what fits; details in [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy). |
 | `IP_BANS_DISABLED` | `false` | Emergency switch for the IP bans of the [Connection Journal](Connection-Journal#banning-an-address): with `true` no address is turned away, whatever the ban list says, and a new web ban is refused. For the day you banned the address you come in from - set it, restart the backend, lift the ban, and unset it again. |
 | `MUSIC_DIR` | `/data/music` | Root for the media library. New uploads and downloads are organized into `music/` and `video/` subfolders underneath it; files sitting directly in the root (from before that split, or a volume shared with another app) are still picked up by the library scan and the stream-source picker |
@@ -35,6 +35,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `TS_ALLOW_SELF_SIGNED` | `false` | Set to `true`/`1` to accept self-signed TLS certificates when connecting to the TeamSpeak WebQuery API. |
 | `VOICE_DEBUG` | unset (off) | Legacy. Verbose voice-bot/audio-pipeline logging. Only read once, on first boot, to seed the database-backed setting if it has never been saved — after that **Settings → Debug** is authoritative and this variable is ignored. |
 | `RANK_CHECK_DEBUG` | unset (off) | Legacy. As above, for per-client Rank Check detail. Promotions, errors and the per-run summary always log regardless. Prefer **Settings → Debug**, which toggles at runtime without a restart. |
+| `QUERY_DEBUG` | unset (off) | Legacy. As above, for logging every ServerQuery command and its answer. Set to `1` to seed the switch; **Settings → Debug → ServerQuery Debug** is authoritative after that. |
 | `NODE_ENV` | `development` | Set to `production` in Docker; enables the startup guard that refuses a default `JWT_SECRET`. |
 
 ## Sidecar (video streaming)
@@ -83,4 +84,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.13, last edited 09.10.2026
+v0.14, last edited 09.10.2026

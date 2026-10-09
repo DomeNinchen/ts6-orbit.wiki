@@ -80,6 +80,8 @@ The [IP bans](Connection-Journal#banning-an-address) of the Connection Journal t
 
 ## The Files page: uploads and downloads
 
+How the page works is described on [Files](Files); this section is for when it doesn't.
+
 - **"Could not reach the file-transfer port".** Listing works over the SSH query connection, but the bytes travel over a separate TCP port on the TeamSpeak server (`30033` by default). It has to be open to the backend - published in Docker, allowed through the firewall ([Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)).
 - **"The upload was rejected by a reverse proxy in front of the app (HTTP 413)", or a larger upload fails while smaller ones work.** A proxy in front of the app refuses the request body for being too large. The fix is in that proxy: [HTTP 413: upload rejected by a reverse proxy](#http-413-upload-rejected-by-a-reverse-proxy).
 - **A file name with umlauts or other non-ASCII characters is refused.** Seen on a TS6 server (`6.0.0-beta13.1`, Docker, Linux): the server answers `file input/output error` for such names, in both directions, and its log says `Invalid or incomplete multibyte or wide character`; files with such names that were put on its disk directly do not show up in its listing at all. A server started with a UTF-8 locale (`LANG=C.UTF-8`) accepted them. That is the TeamSpeak server, not this app.
@@ -158,9 +160,9 @@ The country comes from a database file on your server ([how](Connection-Journal#
 
 ## Reading the server log viewer
 
-**Server Logs** shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
+**Server Logs** ([the page in full](Server-Logs)) shows the TeamSpeak server's own log, not this app's. You can switch between the **virtual server** log and the **instance** log, filter by level and by text, and choose how many lines to load. It's the place to confirm what the server actually saw — for example whether a query client's disconnect was logged as `connection lost` (an abrupt drop) versus `disconnecting` (a clean logout), or whether an action the manager sent was accepted. You can also append your own entry at a chosen level, useful for marking a point in time before reproducing something.
 
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.18, last edited 09.10.2026
+v1.19, last edited 09.10.2026

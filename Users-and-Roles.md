@@ -15,7 +15,38 @@ Assign which servers a non-admin may see per user, in **Settings → Users → S
 
 **Sign-in options:** local accounts, two-factor authentication (TOTP with one-time recovery codes, optional for every role, with a 15-day trusted-device option), and Single Sign-On through any standard OpenID Connect provider — Authentik, Keycloak, Authelia, Zitadel and others — configured under Settings → SSO. A first-time SSO login is always created as a Viewer; promote manually.
 
-Each user's active sessions are listed under Settings → Users, and can be revoked individually or all at once to force a re-login.
+## What each role sees
+
+The navigation only offers what a role may use.
+
+* **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
+* **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
+* **Bot Operator** — the same, plus **Bot Flows** ([Bot Flows](Bot-Flows)).
+* **Admin** — everything else: Virtual Servers, Statistics, the Client Database, groups, [Permissions](Permissions), bans, tokens, the [Connection Journal](Connection-Journal), Files, Complaints, Offline Messages, Server Logs, the [Query Console](Query-Console), Instance, Advanced Settings and the music request history, and all of Settings.
+
+A server connection added **without an API key** offers only the music bots and what runs over the voice connection, whatever the role — see [Getting Started](Getting-Started#what-webquery-is-and-why-it-has-to-be-on).
+
+## Managing users
+
+**Settings → Users** (admins only) lists every account with its role, whether it is enabled, and when it last signed in. Accounts that come from single sign-on carry an *SSO* badge.
+
+* **Add User** asks for a username, a display name, a password and a role (Viewer by default).
+* **The role** is a menu in the row, **Enabled** a switch: a disabled account cannot sign in. On your own row both are locked.
+* The row's buttons: **Edit** (username and display name), **Server access** (only for non-admins — an admin sees every server), **Sessions**, **Reset password** (at least 6 characters; it replaces the password at once) and **Delete**, which asks first and is permanent.
+* **Sessions** lists one entry per device or browser the account is signed in on. **Revoke** forces that device to sign in again; **Revoke All** does it for all of them. Revoking your own current session signs you out too.
+
+## Your own account
+
+**Settings → Account**, for every role:
+
+* **Change Password:** the current password, then the new one twice (at least 6 characters).
+* **Two-Factor Authentication:** a one-time code from an authenticator app (Google Authenticator, Authy and similar) on top of the password.
+  1. **Enable 2FA** shows a QR code to scan — or a key to type in by hand — and asks for the 6-digit code the app then shows.
+  2. After that you get **ten recovery codes**, shown **once**. Each can be used one time instead of the 6-digit code, if the authenticator app is lost. Save them somewhere safe before you close the dialog.
+  3. At sign-in the code is asked for after the password. Ticking **Remember this device for 15 days** skips the code on that browser until then.
+  4. **Disable 2FA** asks for your current password and removes the recovery codes and the remembered devices too.
+
+The interface language is also personal: see [Themes and Appearance](Themes-and-Appearance#language).
 
 ## Setting up Single Sign-On
 
@@ -24,9 +55,9 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 1. **Issuer URL** — the provider's base URL. Its discovery document must be reachable at `{issuer}/.well-known/openid-configuration`; everything else is read from there, so you don't configure individual endpoints.
 2. **Client ID** and **Client Secret** — from an OIDC client you register at the provider. Leave the secret blank when editing later to keep the stored one.
 3. **Button label** — the text on the sign-in button (e.g. "Sign in with Keycloak").
-4. **Redirect URI** — register the value the page shows, `{your-origin}/api/auth/oidc/callback`, at your provider. It must match exactly, including scheme and port.
+4. **Redirect URI** — register the value the page shows, `{your-origin}/api/auth/oidc/callback`, at your provider. It must match exactly, including scheme and port. The page shows the address of the tab you are looking at, but the backend builds the address it really sends from its `FRONTEND_URL` setting, so that setting has to be your public origin too ([Configuration](Configuration#backend), [Deployment](Deployment#behind-nginx-traefik-or-caddy)).
 
-Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own.
+Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.3, last edited 26.09.2026
+v0.4, last edited 09.10.2026

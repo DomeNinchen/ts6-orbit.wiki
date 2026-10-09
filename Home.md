@@ -12,19 +12,26 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 |---|---|
 | Install it and connect my TeamSpeak server | [Getting Started](Getting-Started) — then [same machine](Setup-Same-Machine) or [elsewhere / rented](Setup-Remote-or-Hosted) |
 | See my server's live stats, bandwidth and ping at a glance | [Dashboard](Dashboard) |
-| Give someone access without making them an admin | [Users and Roles](Users-and-Roles) |
+| See who is connected right now, and kick, ban, move or poke them | [Clients](Clients) |
+| Look up every client the server has ever seen, ban or delete a profile, change group memberships in bulk, export the list | [Client Database](Client-Database) |
+| Give someone access without making them an admin, or turn on two-factor authentication | [Users and Roles](Users-and-Roles) |
 | Understand why a permission isn't doing what I expect | [Permissions](Permissions) |
 | Create, copy, edit, move or delete channels, or give one an icon | [Channels](Channels) |
 | Work on server or channel groups, copy them between servers | [Server and Channel Groups](Server-and-Channel-Groups) |
 | Automate something (welcome messages, temp channels, cleanup) | [Bot Flows](Bot-Flows) |
 | Play music or stream video into a channel | [Music Bots](Music-Bots) |
 | Put a live server status banner on my website or forum | [Server Widgets](Widgets) |
+| Manage bans, read complaints, send an offline message | [Moderation](Moderation) |
+| Browse, upload and download the files of a channel | [Files](Files) |
+| Manage the server's icon pool | [Icons](Icons) |
 | Hand someone admin rights, or set up a temporary server password | [Tokens and Passwords](Tokens-and-Passwords) |
+| Start, stop or create virtual servers, or change instance and server-wide settings | [Virtual Servers and Instance](Virtual-Servers-and-Instance) |
 | Back up, restore or reset a virtual server | [Server Maintenance](Server-Maintenance) |
 | Run any ServerQuery command, or watch what happens on a server live | [Query Console](Query-Console) |
+| Read the TeamSpeak server's own log | [Server Logs](Server-Logs) |
 | See who signed in to the web interface and who joined a TeamSpeak server, from which address and country, who is trying passwords, and ban an address | [Connection Journal](Connection-Journal) |
-| Change the theme or accent colour | [Themes and Appearance](Themes-and-Appearance) |
-| Schedule restarts, or check whether an update is out | [Administration](Administration) |
+| Change the theme, the accent colour or the language | [Themes and Appearance](Themes-and-Appearance) |
+| Find a setting, schedule restarts, or check whether an update is out | [Administration](Administration) |
 | Find out why something silently isn't happening | [Troubleshooting](Troubleshooting) |
 | Look up an environment variable | [Configuration](Configuration) |
 | Put it behind a reverse proxy | [Deployment](Deployment) |
@@ -54,4 +61,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.14, last edited 09.10.2026
+v0.15, last edited 09.10.2026

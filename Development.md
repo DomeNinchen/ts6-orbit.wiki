@@ -27,18 +27,20 @@ Four packages in a pnpm monorepo:
 
 | Package | Description |
 |---------|-------------|
-| `@ts6/common` | Shared types, constants, utilities |
+| `@ts6/common` | Shared types, constants, utilities — built to `dist/` and imported by the backend and the frontend as a real package |
 | `@ts6/backend` | Express API, WebQuery client, bot engine, voice bots, widgets |
-| `@ts6/frontend` | React SPA with Vite, TailwindCSS, shadcn/ui |
-| `sidecar` | Go WebRTC media relay (Pion) for video streaming |
+| `@ts6/frontend` | React SPA with Vite, TailwindCSS, Radix UI primitives (shadcn-style) |
+| `sidecar` | Go WebRTC media relay (Pion) for video streaming; not part of the pnpm workspace |
 
 **The backend proxies every TeamSpeak API call.** The frontend never has direct access to API keys or server credentials — they are stored encrypted and never sent to the browser, which is also why credential fields in the UI appear blank when editing.
 
+A server connection can use up to three independent links to a TeamSpeak server, and they are not all required: **WebQuery** (HTTP, for essentially every management operation), **SSH ServerQuery** (only for live events and the file transfer commands — see [Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)) and the **native TeamSpeak client protocol** (only for the music bots, which join a channel as ordinary clients).
+
 ## Tech stack
 
-**Frontend** — React 19, Vite, TailwindCSS, shadcn/ui, TanStack Query + Table, React Flow, Recharts, Zustand
+**Frontend** — React 19, Vite, TailwindCSS 4, Radix UI (shadcn-style components), TanStack Query + Table, Recharts, Zustand, i18next. The bot flow editor is built into the app and does not use a diagramming library.
 
-**Backend** — Node.js, Express, Prisma (SQLite), JWT authentication, WebQuery HTTP client, SSH event listener
+**Backend** — Node.js, Express 5, Prisma 7 (SQLite through the better-sqlite3 adapter), JWT authentication, WebQuery HTTP client, SSH event listener
 
 **Voice/audio** — a custom TS3 voice protocol client over UDP, Opus encoding, FFmpeg, yt-dlp
 
@@ -46,18 +48,29 @@ Four packages in a pnpm monorepo:
 
 ## Running it locally
 
-Requires Node.js 24+ and pnpm 9+.
+Requires Node.js 22.22 or newer (the Docker images use Node 24) and pnpm 9 or newer.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-That starts backend and frontend in parallel — backend on `:3001`, frontend on `:5173` via the Vite dev server.
+That starts backend and frontend in parallel — backend on `:3001`, frontend on `:5173` via the Vite dev server, which forwards `/api` and `/ws` to the backend. It also runs `@ts6/common` in watch mode, which matters: the backend and the frontend read its compiled `dist/`, not its source, so a change to `common` only shows up once it has been built.
+
+Copy `.env.example` to `.env` first; `JWT_SECRET` is the one that has to be set in production (see [Configuration](Configuration)).
+
+The checks that exist:
+
+```bash
+pnpm typecheck                     # tsc --noEmit across the TypeScript packages
+cd packages/sidecar && go test ./...   # the Go sidecar's tests
+```
+
+There is no JavaScript/TypeScript test suite; `pnpm typecheck` is the automated check for the backend, the frontend and `common`. Everything else is tried against a real TeamSpeak server.
 
 ## Database
 
-Prisma with SQLite. On first run:
+Prisma with SQLite. The schema in `packages/backend/prisma/schema.prisma` is the single source of truth; there are no migration files, schema changes are pushed. On first run:
 
 ```bash
 cd packages/backend
@@ -73,4 +86,4 @@ Every user-visible change is recorded in the [Changelog](https://github.com/Dome
 Backend, frontend and sidecar each carry their own independent version number, bumped whenever that component changes.
 
 ***
-v0.3, last edited 17.09.2026
+v0.4, last edited 09.10.2026
