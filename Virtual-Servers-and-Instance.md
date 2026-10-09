@@ -27,12 +27,11 @@ The **Instance** page is the view from above:
 | **Database** | The database plugin's version, the file-transfer port and the permissions version. |
 | **IP Bindings** | The addresses the instance listens on for voice, query and file transfer. |
 
-**Instance Settings** edits nine numbers; **Save Changes** writes only the ones you touched, and it does not ask. They affect **every** virtual server:
+**Instance Settings** edits nine numbers; **Save Changes** writes only the ones you touched (a field you empty is left out, not cleared), and it does not ask; it stays disabled until a field holds a new number. They affect **every** virtual server:
 
 * **Guest ServerQuery Group** and the four **Template … Group** fields — which groups TeamSpeak uses as the blueprint when it creates a new virtual server, and as the guest group of ServerQuery logins.
 * **File Transfer Port** — the port that file transfers use. If you change it, the new port has to be open to the manager's backend too, or the [Files](Files#what-it-needs) page stops transferring.
-* **Flood Commands**, **Flood Time (sec)** and **Flood Ban Time (sec)** — the query flood limit: how many commands an address may send within that time before TeamSpeak bans it for the ban time. Every request the manager makes comes from the same address, so a limit that is too low can lock the whole app out; the [Query Console](Query-Console#flood-protection) keeps to half of it. **Known limitation (frontend 3.77.1):** the *Flood Ban Time* field looks for a property that TeamSpeak does not have (it is `serverinstance_serverquery_ban_time`), so it always shows empty and a value typed there is not saved. The other two fields work; to change the ban time now, use the [Query Console](Query-Console) (`instanceedit serverinstance_serverquery_ban_time=…`).
-
+* **Flood Commands**, **Flood Time (sec)** and **Flood Ban Time (sec)** — the query flood limit: how many commands an address may send within that time before TeamSpeak bans it for the ban time. Every request the manager makes comes from the same address, so a limit that is too low can lock the whole app out; the [Query Console](Query-Console#flood-protection) keeps to half of it.
 ## Advanced Settings
 
 **Advanced Settings** edits the virtual server selected in the header, in four tabs. **Every card has a Save button of its own** and saves only the fields on that card. The values are read when the page opens; if someone changes them elsewhere meanwhile, reopen the page before you save.
@@ -60,4 +59,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 09.10.2026
