@@ -25,10 +25,13 @@ The page is read-only. Listing complaints needs the permission `b_client_complai
 
 TeamSpeak lets a client leave an **offline message** for another client's unique ID, to be read the next time that client is online. The **Offline Messages** page is the manager's window onto this:
 
-* **The list** is TeamSpeak's `messagelist`: the offline messages in the inbox of the account the manager connects with — not a server-wide list. It shows subject, date and whether a message was read; the eye opens one, the bin deletes it (without asking).
+* **The list** is TeamSpeak's `messagelist`: the offline messages in the inbox of the account the manager connects with — not a server-wide list. It shows who a message is from, its subject, its date and whether it was read; the bin deletes one (without asking). TeamSpeak names the sender only by unique ID, so the manager looks the nickname up in the client database: **From** shows the nickname (the unique ID appears when you hover it), or the bare unique ID when the database no longer knows that client, for instance because the profile was deleted.
+* **Opening** a message (the eye) fetches its text from TeamSpeak, which the list does not carry; the sender's nickname and unique ID, and the date, are shown above it. A message that was deleted in the meantime says so instead of showing text. Opening does **not** mark a message as read, TeamSpeak keeps the *Unread* flag until something sets it.
 * **Compose** sends an offline message: the recipient's **unique ID**, a subject, and the text. Copy the unique ID from the [Client Database](Client-Database#one-profile) (the copy button in a profile).
 
-**Known limitation (frontend 3.77.1):** the page looks for a sender name and a message text in the list, which TeamSpeak's `messagelist` does not contain — it returns the sender's unique ID, the subject, the date and the read flag. So the **From** column shows a dash and a message opens with its subject only. Composing and deleting use TeamSpeak's `messageadd` and `messagedel`.
+**Why the list can stay empty.** A message can only be left for a **client's** unique ID, and TeamSpeak refuses one it does not know. The built-in `serveradmin` query login is not a client, so nobody can leave a message for it: with an API key of that login the list is always empty. It only fills when the manager's API key belongs to a real client (a key can be created for another client, which needs the permission `b_virtualserver_apikey_manage`). A client who writes a message needs the permission `b_client_offline_textmessage_send`.
+
+Listing, opening, composing and deleting use TeamSpeak's `messagelist`, `messageget`, `messageadd` and `messagedel`; the nickname comes from `clientgetnamefromuid`, which needs no permission.
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 09.10.2026
