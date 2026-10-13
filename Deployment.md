@@ -99,6 +99,15 @@ The [Query Console's live events](Query-Console#live-events) arrive as one long-
 
 Updating itself is a rebuild and restart of the stack — the app never updates itself, deliberately: doing so would require giving the backend access to the Docker socket, which is effectively root on the host.
 
+## The images, and how they stay patched
+
+The backend and the sidecar are built on Debian 13 and the frontend on Alpine with nginx; the Dockerfiles in the repository are the whole recipe.
+
+* **Health.** Each image reports whether it answers (the backend on `/api/health`, the sidecar on `/health`, the frontend through nginx). The status column of `docker ps` or `docker compose ps` says `healthy` once it does; the backend takes up to a minute after a start, because it updates yt-dlp and syncs the database first. Docker does not restart a container for being unhealthy - it is information, for you and for monitoring.
+* **Operating-system patches arrive with a rebuild.** Every build installs the updates that are published at that moment (on top of whatever the base image already had), and a running container never patches itself. An update of the app is a rebuild, so it patches the images too; if you leave the app alone for a long time, rebuild now and then anyway, with a fresh pull of the base images.
+* **Nothing is installed that nothing runs.** The backend image has no `curl`, `npm` or `pnpm` (and no TypeScript compiler); to try a URL from inside the Docker network, use `node` - it has `fetch` built in.
+* **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect two kinds of findings to remain in any scanner: Debian packages for which Debian has not published a fix yet (mostly ffmpeg's libraries; they disappear with a rebuild once Debian ships one), and the note that the containers run as root, which is a known open item. A finding with a fixed version listed is the signal to rebuild.
+
 ## What to back up
 
 The database and the media library:
@@ -109,4 +118,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
 
 ***
-v0.9, last edited 10.10.2026
+v0.10, last edited 13.10.2026
