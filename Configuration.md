@@ -46,7 +46,7 @@ These are tuning knobs — none are required for a working setup. Defaults below
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SIDECAR_PORT` | `9800` | HTTP API port. It has no sign-in, so the shipped compose files do not publish it on the host: only the other containers reach it (see [Deployment](Deployment)) |
+| `SIDECAR_PORT` | `9800` | HTTP API port. An internal interface of the stack: the shipped compose files do not publish it on the host (see [Deployment](Deployment)) |
 | `FFMPEG_PATH` | `ffmpeg` | Path to the ffmpeg binary |
 | `SIDECAR_DEBUG_LOGS` | unset (off) | Set to `1` for verbose per-packet debug logging |
 | `STUN_SERVERS` | built-in public list | Comma-separated STUN server URLs, overriding the default list |
@@ -84,4 +84,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.16, last edited 13.10.2026
+v0.17, last edited 13.10.2026

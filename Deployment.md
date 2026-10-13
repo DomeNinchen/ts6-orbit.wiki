@@ -8,7 +8,7 @@ The [README's Quick Start](https://github.com/DomeNinchen/ts6forkmanager#quick-s
 
 That is UDP traffic and cannot pass through an HTTP reverse proxy. It needs its own firewall rule on the host. If you forget, everything else works perfectly and only video streaming fails — usually with no obvious error, which makes it an unpleasant one to debug.
 
-The port range is configurable via `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` (see [Configuration](Configuration)), but the published Docker ports and those variables must always agree. Nothing else of the sidecar is published: its HTTP API (port `9800`) has no sign-in, so the compose file leaves it inside the Docker network, where only the backend reaches it - do not add a `9800` mapping to your own copy. After an update, `docker port ts6-sidecar` should list only `udp` lines.
+The port range is configurable via `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` (see [Configuration](Configuration)), but the published Docker ports and those variables must always agree. Nothing else of the sidecar is published: its HTTP API (port `9800`) is an internal interface of the stack, so the compose file leaves it inside the Docker network - do not add a `9800` mapping to your own copy. After an update, `docker port ts6-sidecar` should list only `udp` lines.
 
 ## Coolify
 
@@ -117,7 +117,7 @@ The backend and the sidecar are built on Debian 13 and the frontend on Alpine wi
 * **Health.** Each image reports whether it answers (the backend on `/api/health`, the sidecar on `/health`, the frontend through nginx). The status column of `docker ps` or `docker compose ps` says `healthy` once it does; the backend takes up to a minute after a start, because it updates yt-dlp and syncs the database first. Docker does not restart a container for being unhealthy - it is information, for you and for monitoring.
 * **Operating-system patches arrive with a rebuild.** Every build installs the updates that are published at that moment (on top of whatever the base image already had), and a running container never patches itself. An update of the app is a rebuild, so it patches the images too; if you leave the app alone for a long time, rebuild now and then anyway, with a fresh pull of the base images.
 * **Nothing is installed that nothing runs.** The backend image has no `curl`, `npm` or `pnpm` (and no TypeScript compiler); to try a URL from inside the Docker network, use `node` - it has `fetch` built in.
-* **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect one kind of finding to remain in any scanner: Debian packages for which Debian has not published a fix yet (mostly ffmpeg's libraries; they disappear with a rebuild once Debian ships one). The containers [run unprivileged](#running-unprivileged), so the scanner's "image user should not be root" note is gone. A finding with a fixed version listed is the signal to rebuild.
+* **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect one kind of finding to remain in any scanner: Debian packages for which Debian has not published a fix yet (they disappear with a rebuild once Debian ships one). The containers [run unprivileged](#running-unprivileged), so the scanner's "image user should not be root" note is gone. A finding with a fixed version listed is the signal to rebuild.
 
 ## What to back up
 
@@ -129,4 +129,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.11, last edited 13.10.2026
+v0.12, last edited 13.10.2026
