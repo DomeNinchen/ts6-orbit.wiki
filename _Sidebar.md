@@ -52,6 +52,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Dashboard">Dashboard</a></summary>
 
 * [What it shows](Dashboard#what-it-shows)
+* [Arranging the tiles](Dashboard#arranging-the-tiles)
 * [The 20-minute history](Dashboard#the-20-minute-history)
 * [What "ping" measures](Dashboard#what-ping-actually-measures)
 * [Statistics vs. the Dashboard](Dashboard#statistics-vs-the-dashboard)

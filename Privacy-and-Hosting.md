@@ -32,7 +32,7 @@ The public widget page (`/widget/<token>`), which is meant to sit in an iframe o
 
 Two consequences worth knowing:
 
-* Clearing a browser's site data removes all of it. A user is logged out and any personal choice is back to the installation default.
+* Clearing a browser's site data removes all of it. A user is logged out and any personal choice is back to the installation default. The [dashboard layout](Dashboard#arranging-the-tiles) is the exception: it is stored with the user's account on the server, not in the browser, so it survives this and follows the user to other browsers.
 * The login session lives in `localStorage`, not in a cookie, so signing out on a shared computer matters.
 
 The same check works here: the developer tools' *Application* tab lists the cookies and the local storage of the site.
@@ -82,4 +82,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.7, last edited 09.10.2026
+v0.8, last edited 13.10.2026

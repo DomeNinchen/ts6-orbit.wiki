@@ -1,6 +1,6 @@
 # Server Widgets
 
-A widget is an embeddable, public snapshot of a server — the kind of live status banner you put on a website or forum so visitors can see who's online without opening TeamSpeak. You manage them from the **Widgets** button on the Dashboard.
+A widget is an embeddable, public snapshot of a server — the kind of live status banner you put on a website or forum so visitors can see who's online without opening TeamSpeak. You manage them from the **Embed widgets** button on the Dashboard (admins only) — not to be confused with the dashboard's own [tiles](Dashboard#arranging-the-tiles), which every user arranges for themselves.
 
 ## Creating one
 
@@ -65,4 +65,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page stores nothing in the visitor's browser and shows no storage notice, because it sits on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.4, last edited 05.10.2026
+v0.5, last edited 13.10.2026

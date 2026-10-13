@@ -4,11 +4,27 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 ## What it shows
 
-- **Online users** against the server's slot limit, and **channel count**, **uptime**, and **server version / platform** — the same figures `serverinfo` reports, refreshed every 10 seconds.
-- **Users, last 24 hours** — a card right under the live user count that charts how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
+The dashboard is made of eight **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
+
+- **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles.
 - **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
+- **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
-- **Server capacity**, the enabled **bot flows** for this server, and a shortcut to manage embeddable **widgets**.
+- **Server capacity**, and the **bot flows** of this server (that tile only appears when the server has any).
+
+Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
+
+## Arranging the tiles
+
+**Customise** in the dashboard's header opens a customise mode that lists every tile, hidden ones included, at its own width. For each tile you can:
+
+- **change its place** — drag it by its handle (mouse or touch) or use the arrow buttons. It works from the keyboard too: focus the handle, press space or enter to pick the tile up, move it with the arrow keys, drop it with space or enter, or cancel with escape;
+- **show or hide it** with the eye button;
+- **set its width** to a third, two thirds or the whole row. On a narrow screen such as a phone every tile takes the whole width anyway, in the same order.
+
+Nothing changes until you press **Save**; **Cancel** throws the changes away. **Reset** puts the built-in layout back into the customise mode, and saving that removes your own layout, so from then on you simply follow the default again.
+
+The layout belongs to your **user account**, not to the browser: it is the same on every device you sign in with, it survives clearing the browser's data, and every user has their own. It is one layout for all servers, not one per server. Every role can arrange its own dashboard — it only decides which tiles that user sees and where, never what a role is allowed to see. A tile that a later version adds shows up at the end of a saved layout, visible, so it doesn't go unnoticed; hide it if you don't want it.
 
 ## The 20-minute history
 
@@ -20,7 +36,7 @@ The window is exactly 20 minutes: older samples are pruned as new ones arrive, s
 
 ## History over days and weeks
 
-The dashboard's bandwidth and ping charts only look 20 minutes back. For anything longer, the backend keeps three things per virtual server: the **number of users**, the **bandwidth** and the **ping**. The **Users, last 24 hours** card on the dashboard shows the past day of the user count (every role that can see the server sees it; admins also get a **More in History** link); **Statistics → History** shows all three for a day up to a month (admins only, like the rest of the Statistics page), picked with the **Users | Bandwidth | Ping** buttons at the top (your last choice is remembered in your browser). Both follow the server and virtual server you've selected at the top of the page, and the card is drawn exactly like the tab's user chart — just compact, without legend or controls, and with the time zone you last chose on the tab.
+The dashboard's bandwidth and ping charts only look 20 minutes back. For anything longer, the backend keeps three things per virtual server: the **number of users**, the **bandwidth** and the **ping**. The **Users, last 24 hours** tile on the dashboard shows the past day of the user count (every role that can see the server sees it; admins also get a **More in History** link); **Statistics → History** shows all three for a day up to a month (admins only, like the rest of the Statistics page), picked with the **Users | Bandwidth | Ping** buttons at the top (your last choice is remembered in your browser). Both follow the server and virtual server you've selected at the top of the page, and the tile is drawn exactly like the tab's user chart — just compact, without legend or controls, and with the time zone you last chose on the tab.
 
 - **Range:** the last 24 hours, 3, 7, 14 or 31 days. The line is the average per time slot, with the peak as a faint area behind it and a dashed 24-hour average on top; hover to see the average, peak and minimum for a slot. Saturdays are shaded grey and Sundays red. A bar above the chart shows the current user count, the peak and when it happened (as "13 of 32 slots" when the slot limit at that moment is known), the average, availability, and when the last measurement was taken.
 - **Slot limit:** the **Slot limit** switch on the History tab (off by default, remembered in your browser) draws the server's slot limit as a dashed step line and lets the axis reach up to it, so you can see how close the users came. The limit is stored with every measurement, so a change you made shows up as a step. Measurements from before the limit was stored have none, and the switch is disabled, with an explanation, for a time range that has no limit at all.
@@ -46,4 +62,4 @@ By default it times a connection to the same host the manager already uses to re
 There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth and ping described [above](#history-over-days-and-weeks).
 
 ***
-v0.6, last edited 09.10.2026
+v0.7, last edited 13.10.2026
