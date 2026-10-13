@@ -6,7 +6,7 @@
 ┌──────────────┐     ┌──────────────┐     ┌─────────────────┐
 │   Frontend   │────▶│   Backend    │────▶│  TS Server      │
 │  React SPA   │     │  Express API │     │  WebQuery HTTP  │
-│  nginx :80   │     │  Node :3001  │     │  SSH (events)   │
+│  nginx :8080 │     │  Node :3001  │     │  SSH (events)   │
 └──────────────┘     └──────┬───────┘     └─────────────────┘
                             │
                      ┌──────┴───────┐
@@ -86,4 +86,4 @@ Every user-visible change is recorded in the [Changelog](https://github.com/Dome
 Backend, frontend and sidecar each carry their own independent version number, bumped whenever that component changes.
 
 ***
-v0.4, last edited 09.10.2026
+v0.5, last edited 13.10.2026

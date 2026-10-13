@@ -64,6 +64,16 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 - **The stream starts but the player stays black, or nobody sees video.** Almost always the sidecar's **UDP ports aren't reachable**, or the **shared volume between backend and sidecar is missing** so the sidecar can't read the downloaded file. Both are covered as the single most common streaming failure in [Deployment](Deployment).
 - **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the duration limit) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
 
+## Something broke after the containers started running unprivileged
+
+The containers run as unprivileged users ([Deployment](Deployment#running-unprivileged)); what used to work because everything ran as root can show up like this:
+
+- **The backend stops right at the start with `unable to open database file`** (or `permission denied` / `EACCES` in its log). The data directory is not writable for uid `1000`: a bind mount, a compose file of your own without the `volume-init` service, or a backup that was copied back in as root. Give the directory to `1000:1000` once. The named volumes of the compose files in the repository are handled by `docker compose up` itself.
+- **`docker compose up` fails with a YAML error (`could not find expected ':'`) right after the update's `git pull`.** You had changed the frontend's port mapping (or another line the update touched) in `docker-compose.yml`. `git pull --autostash` reports the conflict but ends without an error and leaves conflict markers in the file; nothing was stopped or changed. [Deployment](Deployment#running-unprivileged) says how to resolve it.
+- **A reverse proxy or Coolify answers 502 after the update.** It still talks to the frontend container on port 80; nginx there listens on 8080 now. Change the port in the proxy's target or in Coolify's domain setting for the frontend. A proxy that talks to the published port 3000 is not affected.
+- **The "cookies stopped working" banner appears, or YouTube downloads fail, right after the update, and the cookies come from a file mounted through `YT_COOKIE_FILE`.** yt-dlp ends such a run with a `PermissionError` on that file when uid `1000` cannot write it (it rewrites the file after every run), even though the download itself worked. Make the file writable for uid `1000`, or upload the cookies under **Settings → YouTube** instead.
+- **`volume-init` shows as `Exited (0)`** in `docker compose ps -a` or in Coolify. That is expected: it hands the volumes over and ends.
+
 ## Sign-in says "Too many attempts" for everybody
 
 The sign-in is limited to 15 attempts per 15 minutes **per visitor address**. Behind a reverse proxy of your own the backend may take your proxy's address for every visitor, and then all of them share one limit: a few failed logins by one person lock out the rest. **Settings → Network** shows which address the backend takes for you (it should be your own, not the proxy's); if it is the proxy's, raise `TRUST_PROXY` to the number of proxies in front of the backend. [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains the number and the risk of setting it too high. The limit counts in memory, so restarting the backend clears it.
@@ -165,4 +175,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.19, last edited 09.10.2026
+v1.20, last edited 13.10.2026

@@ -16,7 +16,8 @@ Use [`docker-compose.coolify.yml`](https://github.com/DomeNinchen/ts6forkmanager
 
 * No `ports` section on backend and frontend — the reverse proxy handles routing
 * The sidecar's UDP media ports stay published directly, as above
-* Set the domain on the **frontend** service (port 80)
+* Set the domain on the **frontend** service, port **8080**. It was 80 before the containers ran [unprivileged](#running-unprivileged): a Coolify setup from before keeps pointing at 80 and answers 502 until that port is changed
+* The file has the same one-shot `volume-init` service as the standard compose file; it is expected to end up `exited`. It was tried under plain Docker Compose, not inside Coolify itself. If Coolify reports the deployment as unhealthy because of it, exclude that service from the health check (Coolify's documentation describes `exclude_from_hc` for a one-time service like this)
 * Coolify's own proxy in front of the frontend container counts for [`TRUST_PROXY`](#the-visitors-address-behind-a-reverse-proxy) like any other; **Settings → Network** shows the number that fits
 
 ## Reaching a TeamSpeak server in another Docker network
@@ -40,7 +41,7 @@ Then use the TeamSpeak container's name as the host when adding the connection. 
 
 ## Behind nginx, Traefik or Caddy
 
-The frontend is a plain static site served by nginx on port 80; the backend is an HTTP API on port 3001. Proxy the frontend as your public entry point and set `FRONTEND_URL` on the backend to your public origin, so CORS and any OAuth redirect URIs match.
+The frontend is a plain static site served by nginx on port 8080 inside its container (the compose file publishes it as 3000); the backend is an HTTP API on port 3001. Proxy the frontend as your public entry point and set `FRONTEND_URL` on the backend to your public origin, so CORS and any OAuth redirect URIs match.
 
 Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a redirect-URI mismatch, while everything else appears to work.
 
@@ -93,6 +94,16 @@ The [Query Console's live events](Query-Console#live-events) arrive as one long-
 * **A proxy of your own in front of that** has to do the same. Traefik, Caddy and CDNs have not been tested here; if events arrive in bursts or not at all while everything else works, check response buffering and idle timeouts for that path first.
 * The page treats a stream that has been silent for 45 seconds as dead and opens a new one, so a proxy that drops idle connections only costs a short gap.
 
+## Running unprivileged
+
+None of the three containers runs as root. The backend and the sidecar run as uid/gid `1000` (they share the music volume, so they have to agree), the frontend's nginx as uid `101`.
+
+* **The data volumes.** `backend-data` and `music-data` have to belong to uid `1000`. A new installation gets that by itself. An installation from before the change has root-owned volumes, so the compose files have a one-shot service, `volume-init`: it runs as root on every `docker compose up`, hands both volumes to `1000:1000`, and exits before the sidecar and the backend start. `Exited (0)` next to it in `docker compose ps -a` is how it should look (`docker compose ps` does not list it). The update itself is the usual one, nothing extra. The service changes the owner of everything inside both volumes: if you have pointed `music-data` at a folder that another application writes to as well, take the service out of your compose file (or adapt its command) and manage that folder's ownership yourself.
+* **Bind mounts and compose files of your own.** The service only knows the two named volumes. If you replaced them with directories on the host, or run the images without these compose files, give the directories to uid `1000` once (`chown -R 1000:1000 <directory>`). Forget it and the backend stops right at the start with `unable to open database file`.
+* **Files that come from outside.** Whatever the containers have to *write* must be writable for uid `1000`. That includes a `cookies.txt` mounted through `YT_COOKIE_FILE`: yt-dlp rewrites it after a run and ends with a `PermissionError` if it cannot, so make it writable for uid `1000` or upload the cookies under **Settings → YouTube** instead (they then live in the data volume). A media folder you share with another application only has to be readable for the sidecar; the backend needs to write into it to add or delete files.
+* **The frontend listens on 8080 inside its container.** An unprivileged nginx may not bind a port below 1024 on every container runtime. The compose file publishes it as `3000:8080`, so whoever uses port 3000 notices nothing: a host nginx in front of it keeps pointing at `127.0.0.1:3000`. Whoever reaches the container directly (Coolify's domain setting, a proxy on the Docker network) has to use `8080` now.
+* **If you had changed the port mapping in your `docker-compose.yml`** (to `127.0.0.1:3000:80`, say, or another host port), the update changes the same line. `git pull --autostash` then reports a conflict in that file, but ends without an error and leaves conflict markers (`<<<<<<<`) in it; the `docker compose up` after it refuses the file with a YAML error and changes nothing, so the old stack keeps running. Resolve the conflict in the file (keep your host side, write `8080` as the container side), mark it resolved with `git add`, drop the leftover entry of `git stash list`, and run the update command again. The same applies to any other line of that file that you changed and the update changed too.
+
 ## Updating
 
 **Settings → Update Status** shows the current and latest version for backend, sidecar and frontend, when it last checked, and a button to check again. It also rechecks on every login, so what you see straight after signing in is fresh rather than whatever the six-hourly background check last cached.
@@ -106,7 +117,7 @@ The backend and the sidecar are built on Debian 13 and the frontend on Alpine wi
 * **Health.** Each image reports whether it answers (the backend on `/api/health`, the sidecar on `/health`, the frontend through nginx). The status column of `docker ps` or `docker compose ps` says `healthy` once it does; the backend takes up to a minute after a start, because it updates yt-dlp and syncs the database first. Docker does not restart a container for being unhealthy - it is information, for you and for monitoring.
 * **Operating-system patches arrive with a rebuild.** Every build installs the updates that are published at that moment (on top of whatever the base image already had), and a running container never patches itself. An update of the app is a rebuild, so it patches the images too; if you leave the app alone for a long time, rebuild now and then anyway, with a fresh pull of the base images.
 * **Nothing is installed that nothing runs.** The backend image has no `curl`, `npm` or `pnpm` (and no TypeScript compiler); to try a URL from inside the Docker network, use `node` - it has `fetch` built in.
-* **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect two kinds of findings to remain in any scanner: Debian packages for which Debian has not published a fix yet (mostly ffmpeg's libraries; they disappear with a rebuild once Debian ships one), and the note that the containers run as root, which is a known open item. A finding with a fixed version listed is the signal to rebuild.
+* **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect one kind of finding to remain in any scanner: Debian packages for which Debian has not published a fix yet (mostly ffmpeg's libraries; they disappear with a rebuild once Debian ships one). The containers [run unprivileged](#running-unprivileged), so the scanner's "image user should not be root" note is gone. A finding with a fixed version listed is the signal to rebuild.
 
 ## What to back up
 
@@ -115,7 +126,7 @@ The database and the media library:
 * the backend's `data/` directory (or its volume) — every setting, user, connection, bot flow and music bot
 * whatever `MUSIC_DIR` points at, if you care about uploaded audio and video
 
-Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup.
+Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.10, last edited 13.10.2026
+v0.11, last edited 13.10.2026
