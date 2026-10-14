@@ -16,7 +16,17 @@ Everything the manager does goes over the network to another machine. That chang
 
 WebQuery is the HTTP query interface, off by default on TeamSpeak 6, and separate from the old raw/telnet ServerQuery on port 10011.
 
-**If you control the server**, set `query_protocols` to include `http` in `tsserver.yaml`, together with `query_http_ip` and `query_http_port` (default `10080`) — or pass the same as command-line flags. Restart afterwards.
+**If you control the server**, enable it in `tsserver.yaml` (keep the rest of your file as it is):
+
+```yaml
+server:
+  query:
+    http:
+      enable: 1
+      port: 10080
+```
+
+`ip` sits next to `port` if the interface should listen on a specific address only. The same exists as command-line flags (`--query-http-enable`, `--query-http-port`, `--query-http-ip`) and, for the Docker image, as environment variables (`TSSERVER_QUERY_HTTP_ENABLED`, `TSSERVER_QUERY_HTTP_PORT`, `TSSERVER_QUERY_HTTP_IP`). Restart afterwards.
 
 **If you rent the server**, you probably cannot change this yourself. Some hosts expose it in their panel; otherwise ask support to enable the **HTTP query interface** and tell you the port.
 
@@ -162,4 +172,4 @@ Any HTTP status code means the certificate and the name check passed; an error s
 | Worked over HTTPS, then certificate errors from one day to the next | The certificate was renewed, but TeamSpeak still serves the old one until it restarts |
 
 ***
-v0.8, last edited 14.10.2026
+v0.9, last edited 14.10.2026

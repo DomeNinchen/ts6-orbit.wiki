@@ -24,7 +24,17 @@ docker run -d --name ts6 \
 
 > Use a **named volume** (`-v ts6-data:/var/tsserver` above). If the server's data lives in an anonymous volume and the container is ever removed, the volume is orphaned and a later `docker volume prune` will delete it — along with the API key, which is only ever printed on a fresh volume's first start.
 
-**If TeamSpeak is installed natively**, set it in `tsserver.yaml` (or as command-line flags): `query_protocols` has to include `http`, together with `query_http_ip` and `query_http_port` (default `10080`). Restart the server afterwards.
+**If TeamSpeak is installed natively**, enable it in `tsserver.yaml` (keep the rest of your file as it is):
+
+```yaml
+server:
+  query:
+    http:
+      enable: 1
+      port: 10080
+```
+
+`ip` sits next to `port` if the interface should listen on a specific address only. The same exists as command-line flags: `--query-http-enable`, `--query-http-port`, `--query-http-ip`. Restart the server afterwards.
 
 ## 2. Get the API key
 
@@ -94,4 +104,4 @@ Enable it on the TeamSpeak server (`TSSERVER_QUERY_SSH_ENABLED=1`, default port 
 | `invalid apikey` (error 5122) | The stored key doesn't match this server's current data volume — re-fetch it from the logs |
 
 ***
-v0.6, last edited 04.10.2026
+v0.7, last edited 14.10.2026
