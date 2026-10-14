@@ -68,5 +68,9 @@ New flows can start from a ready-made template you then adjust — a much faster
 
 Each execution is recorded with its per-node log, reachable from the flow list — the place to look when a flow "did nothing." Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
+### How long the history is kept
+
+Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
+
 ***
-v1.0, last edited 26.09.2026
+v1.1, last edited 14.10.2026
