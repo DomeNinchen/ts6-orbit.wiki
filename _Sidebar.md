@@ -32,6 +32,7 @@
 * [What's different here](Setup-Remote-or-Hosted#whats-different-about-this-setup)
 * [Opening the query port safely](Setup-Remote-or-Hosted#3-make-the-query-port-reachable--and-only-to-you)
 * [The IP allowlist](Setup-Remote-or-Hosted#4-add-the-manager-to-the-query-ip-allowlist)
+* [WebQuery over HTTPS](Setup-Remote-or-Hosted#webquery-over-https)
 * [It doesn't connect](Setup-Remote-or-Hosted#if-it-doesnt-connect)
 
 </details>

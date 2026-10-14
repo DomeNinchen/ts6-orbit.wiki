@@ -45,7 +45,7 @@ ufw allow from <manager-public-ip> to any port 10080 proto tcp
 
 If your host manages the firewall, ask them to restrict it the same way.
 
-**If the connection is plain HTTP**, the API key crosses the network unencrypted. If your server offers HTTPS for the query interface, prefer it. Should it use a self-signed certificate, set `TS_ALLOW_SELF_SIGNED=true` on the backend (see [Configuration](Configuration)) — but only when you know the certificate.
+**If the connection is plain HTTP**, the API key crosses the network unencrypted. If your server offers HTTPS for the query interface, prefer it — [WebQuery over HTTPS](#webquery-over-https) below covers both sides.
 
 ## 4. Add the manager to the query IP allowlist
 
@@ -95,6 +95,60 @@ This needs a **second** port reachable (`10022` by default) and, on a rented ser
 2. **Consider a Bot Identity** (Settings → Connections → Bot Identity) so automated actions appear under their own name in TeamSpeak's logs
 3. **Enable two-factor authentication** under Settings → Account — especially here, since a remote setup usually means the manager is reachable from the internet too
 
+## WebQuery over HTTPS
+
+On a remote setup the API key and every command cross the network. TeamSpeak 6 can serve WebQuery over HTTPS as well — a second interface, default port **`10443`** — and the manager speaks it. If you control the TeamSpeak server, this is the setup to aim for. (It works the same on the same machine; there it matters less, since the traffic never leaves the host.)
+
+### On the TeamSpeak server
+
+**TeamSpeak does not create a certificate.** You bring one, for a hostname that points at the TeamSpeak server — for example from Let's Encrypt — as a PEM file (the full chain works) plus its private key. If HTTPS is enabled without them, the server logs an error and keeps running, but nothing listens on `10443`.
+
+1. **Put the certificate files in place first**, where the user TeamSpeak runs as can read them. If a configured certificate path does not exist, the server **refuses to start at all** (`Not an existing file`). So: files first, configuration second — and never delete those files while the configuration points at them.
+2. **Enable the interface** in `tsserver.yaml` — adapt the paths, and keep the rest of your file as it is:
+
+   ```yaml
+   server:
+     query:
+       https:
+         enable: 1
+         port: 10443
+         certificate: /path/to/fullchain.pem
+         private-key: /path/to/privkey.pem
+   ```
+
+   The Docker image takes the same as environment variables: `TSSERVER_QUERY_HTTPS_ENABLED`, `TSSERVER_QUERY_HTTPS_PORT`, `TSSERVER_QUERY_HTTPS_CERT`, `TSSERVER_QUERY_HTTPS_PRIVATE_KEY` (mount the files into the container).
+3. **Restart the server.** It confirms with `listening for https query on ...:10443` in its log.
+
+**TeamSpeak reads the certificate only at startup.** Replacing the files while it runs changes nothing — it keeps serving the old certificate until the next restart. Whatever renews your certificate (a certbot deploy hook, acme.sh's reload command, ...) therefore has to copy the new files into place **and restart the TeamSpeak server**. Otherwise everything works until the old certificate expires, and then the manager stops connecting.
+
+**Open `10443` the same way as [step 3](#3-make-the-query-port-reachable--and-only-to-you)** — to the manager's address only. A firewall that allows only `10080` today blocks the manager until you add the new port; that includes rules for the Docker network the manager's container connects from.
+
+### In the manager
+
+**Settings → Connections → Edit** the connection:
+
+| Field | Value |
+|---|---|
+| Host | **The hostname in the certificate** — not the IP. The manager checks that the name matches the certificate, and an IP fails with `does not match certificate's altnames`. The name also has to resolve from inside the backend container |
+| WebQuery Port | `10443` — switching **Use HTTPS** on does not change the port for you |
+| Use HTTPS | On |
+
+Press **Test Connection** before saving.
+
+**Leave `TS_ALLOW_SELF_SIGNED` unset** for a certificate from a public CA such as Let's Encrypt. That variable ([Configuration](Configuration)) exists for self-signed certificates only, and it does more than its name says: it switches certificate checking off entirely — any certificate and any hostname are accepted — and for **every** connection of the manager, not just one.
+
+### Turning plain HTTP off
+
+Once the manager connects over HTTPS, you can disable the http interface (`server.query.http.enable: 0`, or drop `TSSERVER_QUERY_HTTP_ENABLED`), so the key can no longer be sent unencrypted by mistake. Before you do, move everything else that talks to `10080` — an external health check or monitoring probe, scripts, other tools — over to HTTPS, or it will report the server as down the moment HTTP is gone.
+
+To check from the machine the manager runs on (adapt the name):
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' https://ts.example.com:10443/
+```
+
+Any HTTP status code means the certificate and the name check passed; an error such as `SSL certificate problem` means they didn't. After a renewal, `openssl s_client -connect ts.example.com:10443 -servername ts.example.com </dev/null | openssl x509 -noout -enddate` shows whether TeamSpeak already serves the new certificate.
+
 ## If it doesn't connect
 
 | Symptom | Likely cause |
@@ -103,7 +157,9 @@ This needs a **second** port reachable (`10022` by default) and, on a rented ser
 | Connection refused | WebQuery isn't enabled, or it's a different port than you were told |
 | Connects, then drops silently | The IP allowlist (step 4) — the most common one in this setup |
 | Worked, then stopped | The manager's outbound IP changed and no longer matches the allowlist |
-| TLS/certificate errors | A self-signed certificate on the query interface — see step 3 |
+| `does not match certificate's altnames` | Host is an IP or a name the certificate doesn't cover — see [WebQuery over HTTPS](#webquery-over-https) |
+| `unable to get local issuer certificate`, or another certificate error | The certificate isn't from a CA the manager trusts (self-signed, or a private CA) — see [WebQuery over HTTPS](#webquery-over-https) |
+| Worked over HTTPS, then certificate errors from one day to the next | The certificate was renewed, but TeamSpeak still serves the old one until it restarts |
 
 ***
-v0.7, last edited 07.10.2026
+v0.8, last edited 14.10.2026

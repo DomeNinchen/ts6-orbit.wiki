@@ -25,7 +25,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 | Field | |
 |---|---|
 | **Name**, **Host** | Required. The host has to be reachable from inside the backend container, not from your browser. |
-| **WebQuery Port**, **Use HTTPS** | Default port `10080`. |
+| **WebQuery Port**, **Use HTTPS** | Default port `10080`. TeamSpeak's HTTPS interface defaults to `10443`; switching HTTPS on does not change the port — see [WebQuery over HTTPS](Setup-Remote-or-Hosted#webquery-over-https). |
 | **API Key** | Optional. Without one only the music bots and what runs over the voice connection work, and the pages that need WebQuery are hidden. When editing, a blank field keeps the stored key; **Remove the API key** takes it away. |
 | **Dashboard Ping Target** | Optional; what the [Dashboard's ping](Dashboard#what-ping-actually-measures) measures instead of the host. |
 | **Record history** | Whether this connection's user counts, bandwidth and ping are recorded for [Statistics → History](Dashboard#history-over-days-and-weeks). On by default. |
@@ -73,4 +73,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.7, last edited 09.10.2026
+v0.8, last edited 14.10.2026
