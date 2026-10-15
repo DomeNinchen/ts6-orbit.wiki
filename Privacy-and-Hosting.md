@@ -18,7 +18,7 @@ The application sets **no HTTP cookies**. What it keeps is in the browser's `loc
 |---|---|
 | `ts6-auth` | the login session: access and refresh token and the user's profile |
 | `ts6-server` | the selected server and virtual server |
-| `ts6-ui` | display state: personal theme and accent, sidebar and collapsed sections |
+| `ts6-ui` | display state: personal layout, theme and accent, sidebar and collapsed sections |
 | `ts6-language` | the interface language (also the fallback before logging in) |
 | `ts6-privacy-notice` | whether the storage notice was dismissed |
 | `ts6-update-banner`, `ts6-yt-cookie-banner` | which update and YouTube-cookie notices were dismissed |
@@ -82,4 +82,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.8, last edited 13.10.2026
+v0.9, last edited 15.10.2026
