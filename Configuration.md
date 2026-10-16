@@ -23,7 +23,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `PORT` | `3001` | Backend port |
 | `DATABASE_URL` | `file:./data/ts6webui.db` | SQLite database path |
 | `JWT_ACCESS_EXPIRY` | `15m` | Access token lifetime |
-| `JWT_REFRESH_EXPIRY` | `7d` | Refresh token lifetime |
+| `JWT_REFRESH_EXPIRY` | `7d` | How long a login lasts without being used; every refresh starts the period again. A whole number with `s`, `m`, `h`, `d` or `w` (`12h`, `30d`); anything else keeps `7d` and logs a warning at startup. Applies from backend 2.66.4 on - earlier versions ignored it and always used 7 days. |
 | `FRONTEND_URL` | `http://localhost:5173` (`http://localhost:3000` in `docker-compose.yml`, `https://ts6.example.com` in the Coolify one) | The address the web interface is opened at. CORS and the Single Sign-On redirect address are built from it, so behind a domain set it to your public origin — see [Deployment](Deployment#behind-nginx-traefik-or-caddy). |
 | `TRUST_PROXY` | `1` | How many reverse proxies stand between a visitor and the backend, so it knows which entry of `X-Forwarded-For` is the visitor (the sign-in rate limit counts per visitor address). `1` is the frontend container's nginx alone; a proxy of your own in front of it makes `2`. A number from `0` to `10` (`false` = none) or a comma-separated list of proxy addresses, networks and the names `loopback`, `linklocal`, `uniquelocal`. `true` and anything unusable are refused with a warning in the log and the default applies. Too low shows your proxy instead of the visitor, too high believes an address the visitor wrote himself. **Settings → Network** shows what fits; details in [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy). |
 | `IP_BANS_DISABLED` | `false` | Emergency switch for the IP bans of the [Connection Journal](Connection-Journal#banning-an-address): with `true` no address is turned away, whatever the ban list says, and a new web ban is refused. For the day you banned the address you come in from - set it, restart the backend, lift the ban, and unset it again. |
@@ -84,4 +84,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.18, last edited 14.10.2026
+v0.19, last edited 16.10.2026
