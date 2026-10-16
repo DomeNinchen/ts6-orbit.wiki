@@ -26,7 +26,7 @@ The editor groups them; the full set:
 - **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker.
 - **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job).
 - **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
-- **Integration** — WebQuery (run any raw ServerQuery command and store its result), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
+- **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
 
 ## Flow control
@@ -73,4 +73,4 @@ Each execution is recorded with its per-node log, reachable from the flow list �
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.1, last edited 14.10.2026
+v1.2, last edited 16.10.2026
