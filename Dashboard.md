@@ -6,7 +6,7 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 The dashboard is made of eight **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
-- **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles.
+- **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online).
 - **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
 - **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
@@ -26,6 +26,17 @@ Nothing changes until you press **Save**; **Cancel** throws the changes away. **
 
 The layout belongs to your **user account**, not to the browser: it is the same on every device you sign in with, it survives clearing the browser's data, and every user has their own. It is one layout for all servers, not one per server. Every role can arrange its own dashboard — it only decides which tiles that user sees and where, never what a role is allowed to see. A tile that a later version adds shows up at the end of a saved layout, visible, so it doesn't go unnoticed; hide it if you don't want it.
 
+In the **Lounge** layout (see [Themes and Appearance](Themes-and-Appearance#layouts)) the dashboard opens with a sentence that already says the online users, uptime, channels and ping, so the four tiles with those numbers are not shown there. The customise mode marks them with *In the sentence* and locks their show/hide button; in the **Cockpit** layout they behave as described above.
+
+## Who counts as online
+
+By default the online-users number counts every connected client except ServerQuery logins. Admins can narrow that per virtual server with the **Online count** button in the dashboard's header:
+
+- **server groups** — clients in any of the ticked groups are not counted (handy for a bot or AFK group);
+- **this manager's music bots** — a switch that leaves them out without needing a group for them.
+
+The choice applies to the **Online users** tile and the Lounge sentence, for every user, on that virtual server. **Server capacity** keeps counting every connected client, because they occupy a slot either way, and the [history](#history-over-days-and-weeks) is not filtered. The public [widgets](Widgets#who-counts-as-online) have a separate setting of their own.
+
 ## The 20-minute history
 
 The bandwidth chart and the small ping graph always show the **last 20 minutes the moment you open the page** — they don't start empty and fill in while you watch.
@@ -44,7 +55,7 @@ The dashboard's bandwidth and ping charts only look 20 minutes back. For anythin
 - **Bandwidth:** download and upload as two lines, each with its peak as a faint area behind it and a dashed 24-hour average, on an axis in the unit that suits the traffic (B/s, KB/s, MB/s). The average is **exact**: it is calculated from the difference of the server's own byte totals over the time it covers, so nothing between two measurements is missed. The peak is the highest single reading (one every 30 seconds) and therefore only a lower bound for the real peak. File transfers are counted separately by TeamSpeak and are not included. The bar above the chart shows the latest rate, the peak with its time, the average and the data volume of the selected range. While a virtual server is stopped the chart has no line, and the one data point in which a restarted virtual server's counters began again from zero is left empty rather than drawn wrong.
 - **Ping:** the mean with the lowest and highest value of each point, measured as a TCP connect to the connection's ping target (shown in the chart heading; see [what "ping" actually measures](#what-ping-actually-measures)). A ping that gets no answer is a **timeout**: it is marked in red along the top edge of the chart, counted in the tooltip and in a *Timeouts* figure, and never averaged in as 0 ms.
 - **A gap is never drawn as zero.** While measuring, the backend records *why* it couldn't measure anything: **red** means the server could not be reached, **hatched grey** means that virtual server was stopped, and **plain empty** means nobody was measuring (the backend itself wasn't running, or recording was switched off). A server that answers but refuses the request (a revoked API key, say) is logged but not drawn as an outage. A real "nobody online" is a genuine 0 on the line. The bandwidth and ping charts use the same marks.
-- **Who counts as a user:** the same figure as on the [Virtual Servers](Virtual-Servers-and-Instance#virtual-servers) page, all connected clients minus the ServerQuery connections. Other bots, including this app's own music bots, count like any client.
+- **Who counts as a user:** the same figure as on the [Virtual Servers](Virtual-Servers-and-Instance#virtual-servers) page, all connected clients minus the ServerQuery connections. Other bots, including this app's own music bots, count like any client; the [online count](#who-counts-as-online) setting does not apply to the history.
 - **Recording and storage:** the backend records from the moment it starts, once a minute by default, and keeps 32 days. (Bandwidth and ping are still measured every 30 seconds, as for the dashboard; the interval is how often they are folded into one data point.) Both are settings in the **Recording** card at the bottom of the History tab (every 30 seconds to 5 minutes; 7 to 365 days). A month at the defaults is about 9 MB per virtual server (user count, bandwidth and ping together). Shortening the retention deletes the older history straight away, after a confirmation. Every connection is recorded by default; to leave one out, switch off **Record history** when you edit it (Settings → your connection) — what was already recorded is kept.
 
 The dashboard itself still shows only the last 20 minutes of bandwidth and ping; the longer view is on the History tab.
@@ -62,4 +73,4 @@ By default it times a connection to the same host the manager already uses to re
 There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth and ping described [above](#history-over-days-and-weeks).
 
 ***
-v0.7, last edited 13.10.2026
+v0.8, last edited 16.10.2026

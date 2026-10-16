@@ -12,6 +12,10 @@ In the widget manager, **Create** and set:
 - **Show Channel Tree** / **Show Clients** — what the widget includes.
 - **Hide Empty Channels** and **Max Channel Depth** — trim a large tree down to something that fits in a banner.
 
+## Who counts as online
+
+A widget's user count leaves out ServerQuery logins. An admin can narrow it further in a widget's **Edit** view, under *Online count of the embed widgets*: tick server groups whose clients should not be counted, and turn on *Don't count this manager's music bots* to leave out its own music bots. The setting belongs to the virtual server, so it applies to **every widget of that server**, and it is separate from the [dashboard's own setting](Dashboard#who-counts-as-online). Only the number changes; a widget's channel tree still lists every client.
+
 ## How it's embedded — and the token
 
 Each widget gets its own **token**, and that token is the public key to it: anyone with the URL can view the widget without logging in, and only that one widget's data is exposed. Three forms are served, all under `/api/widget/<token>/`:
@@ -65,4 +69,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page stores nothing in the visitor's browser and shows no storage notice, because it sits on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.5, last edited 13.10.2026
+v0.6, last edited 16.10.2026
