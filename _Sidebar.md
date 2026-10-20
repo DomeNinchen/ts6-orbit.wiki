@@ -287,6 +287,7 @@
 * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
 * [Running unprivileged](Deployment#running-unprivileged)
 * [Updating](Deployment#updating)
+* [The gap during an update](Deployment#the-short-gap-while-the-containers-are-replaced)
 * [What to back up](Deployment#what-to-back-up)
 
 </details>

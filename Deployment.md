@@ -110,6 +110,26 @@ None of the three containers runs as root. The backend and the sidecar run as ui
 
 Updating itself is a rebuild and restart of the stack — the app never updates itself, deliberately: doing so would require giving the backend access to the Docker socket, which is effectively root on the host.
 
+### The short gap while the containers are replaced
+
+During the build the old containers keep serving as usual. Only when `docker compose up` replaces them is nobody answering for a few seconds (more if the backend takes long to start). The same happens with the scheduled restart.
+
+* **Pages that are already open** show a notice that the manager is not reachable and carry on by themselves once it answers again: they reload if the update brought a new frontend, otherwise they only fetch fresh data, so nothing typed into a form is lost. Nothing to configure.
+* **A page opened in exactly that moment** (a restored tab after starting the browser, say) reaches nobody. With a reverse proxy of your own in front of the manager, the visitor gets that proxy's bare `502 Bad Gateway` and has to reload by hand. The proxy can answer with a small page instead that reloads itself. In nginx, roughly the following; it is a sketch - which file it goes into depends on your distribution and setup, and the wording is yours to change:
+
+```nginx
+# inside the server block that serves the manager
+error_page 502 504 =503 @manager_restarting;
+location @manager_restarting {
+    default_type text/html;
+    add_header Retry-After 5 always;
+    add_header Cache-Control no-store always;
+    return 503 '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="5"><title>Restarting</title><p>The manager is restarting. This page reloads by itself in a few seconds.</p>';
+}
+```
+
+`error_page` only catches the errors nginx produces itself (nobody behind the upstream address), not a 502 the manager's own container sends, so the app still sees those. Reload nginx the way your system does after checking the configuration (`nginx -t`). To try it, stop the frontend container for a moment (`docker stop ts6-frontend`): the manager's address now answers `503` with that page instead of `502`; `docker start ts6-frontend` brings it back.
+
 ## The images, and how they stay patched
 
 The backend and the sidecar are built on Debian 13 and the frontend on Alpine with nginx; the Dockerfiles in the repository are the whole recipe.
@@ -129,4 +149,4 @@ The database and the media library:
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.12, last edited 13.10.2026
+v0.13, last edited 20.10.2026
