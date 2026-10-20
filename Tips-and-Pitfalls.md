@@ -28,7 +28,9 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 **Fixing a Bot Identity created before the scope fix.** If bot flow actions fail with *"out of scope"*, the identity's API key was issued with insufficient access. Settings → Connections → Bot Identity has a **Fix Permissions** button that reissues it. The key lives in TeamSpeak's own database, so updating this app alone does not repair an existing one.
 
-**Editing a Gallery template does not fix flows already built from it.** Templates are copied at creation time. If a template is corrected, recreate the flow to pick up the fix.
+**A corrected Gallery template does not change flows already built from it.** Templates are copied at creation time. To pick up the fix, open the flow and use **Configure template**, which rebuilds it from the current template and replaces nodes you changed by hand. A flow created before that button existed has to be recreated.
+
+**A long Delay between Create Channel and the Move into it holds up other flows.** The flow's connection sits in the new channel until someone is moved in (see [Bot Flows](Bot-Flows#actions)), and while it does, other runs on that virtual server wait before creating a channel. Keep the Move right after the Create.
 
 ## Music Bots
 
@@ -53,4 +55,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.6, last edited 06.10.2026
+v0.7, last edited 20.10.2026

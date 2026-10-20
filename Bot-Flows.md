@@ -24,7 +24,7 @@ Only event and command triggers need SSH, because those are the live server-side
 The editor groups them; the full set:
 
 - **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker.
-- **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job).
+- **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job). TeamSpeak puts the connection that creates a channel into it; the flow's connection leaves again once a Move action puts someone in, or when the run ends, so a temporary channel is deleted as soon as its last user leaves. Until then, other runs on the same virtual server wait before creating a channel of their own.
 - **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
@@ -64,6 +64,10 @@ New flows can start from a ready-made template you then adjust — a much faster
 **Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
+Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
+
+The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
+
 ## Watching a flow run
 
 Each execution is recorded with its per-node log, reachable from the flow list — the place to look when a flow "did nothing." Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
@@ -73,4 +77,4 @@ Each execution is recorded with its per-node log, reachable from the flow list �
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.2, last edited 16.10.2026
+v1.3, last edited 20.10.2026
