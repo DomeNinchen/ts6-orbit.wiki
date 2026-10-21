@@ -17,6 +17,16 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Install-on-Debian-13">Install on Debian 13</a></summary>
+
+* [Install Docker](Install-on-Debian-13#2-install-docker)
+* [A user for the manager](Install-on-Debian-13#3-create-a-user-for-the-manager)
+* [Build and start](Install-on-Debian-13#5-build-and-start)
+* [Updating](Install-on-Debian-13#updating)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Setup-Same-Machine">Setup: same machine</a></summary>
 
 * [1. Enable WebQuery](Setup-Same-Machine#1-enable-webquery-on-the-teamspeak-server)
