@@ -89,7 +89,7 @@ docker network create ts6-network
 docker compose up -d --build
 ```
 
-The first build compiles all three images and takes several minutes. A warning that the attribute `version` is obsolete, and `gyp ERR!` lines in the build output, are harmless. Then check:
+The first build compiles all three images and takes several minutes. `gyp ERR!` lines in the build output are harmless. Then check:
 
 ```bash
 docker compose ps -a
@@ -129,4 +129,4 @@ Your `.env` stays as it is.
 [Troubleshooting](Troubleshooting) covers the rest.
 
 ***
-v0.1, last edited 21.10.2026
+v0.2, last edited 21.10.2026
