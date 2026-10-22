@@ -6,7 +6,7 @@ Real failures and what to do about them, grouped by symptom. If something behave
 
 **Settings → Debug** has runtime logging toggles that need no restart and no environment variable:
 
-- **ServerQuery Debug** logs every command sent to your TeamSpeak server and the raw response or error. This is the single fastest way to find out why almost anything isn't working — it shows the actual command and TeamSpeak's actual answer, error code and all.
+- **ServerQuery Debug** logs every command sent to your TeamSpeak server and the raw response or error. This is the single fastest way to find out why almost anything isn't working — it shows the actual command and TeamSpeak's actual answer, error code and all. Credentials in commands and answers (passwords, API keys, privilege keys, file-transfer keys and similar) are written as `***` in this log; what the pages and bot flows receive is not affected.
 - **Voice Bot** and **Rank Check** logging cover the music bots and automatic ranking respectively.
 
 Read the output with:
@@ -175,4 +175,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.21, last edited 22.10.2026
+v1.22, last edited 22.10.2026

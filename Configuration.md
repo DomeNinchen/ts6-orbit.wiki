@@ -35,7 +35,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `TS_ALLOW_SELF_SIGNED` | `false` | Set to `true`/`1` to accept self-signed TLS certificates when connecting to the TeamSpeak WebQuery API. This switches certificate checking off entirely (any certificate, any hostname) and for every connection, so leave it unset for a certificate from a public CA — see [WebQuery over HTTPS](Setup-Remote-or-Hosted#webquery-over-https). |
 | `VOICE_DEBUG` | unset (off) | Legacy. Verbose voice-bot/audio-pipeline logging. Only read once, on first boot, to seed the database-backed setting if it has never been saved — after that **Settings → Debug** is authoritative and this variable is ignored. |
 | `RANK_CHECK_DEBUG` | unset (off) | Legacy. As above, for per-client Rank Check detail. Promotions, errors and the per-run summary always log regardless. Prefer **Settings → Debug**, which toggles at runtime without a restart. |
-| `QUERY_DEBUG` | unset (off) | Legacy. As above, for logging every ServerQuery command and its answer. Set to `1` to seed the switch; **Settings → Debug → ServerQuery Debug** is authoritative after that. |
+| `QUERY_DEBUG` | unset (off) | Legacy. As above, for logging every ServerQuery command and its answer (credentials written as `***`). Set to `1` to seed the switch; **Settings → Debug → ServerQuery Debug** is authoritative after that. |
 | `NODE_ENV` | `development` | Set to `production` in Docker; enables the startup guard that refuses a default `JWT_SECRET`. |
 
 ## Sidecar (video streaming)
@@ -84,4 +84,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.19, last edited 16.10.2026
+v0.20, last edited 22.10.2026
