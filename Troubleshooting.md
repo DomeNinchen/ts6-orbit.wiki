@@ -54,7 +54,7 @@ Work down this list — it's ordered by how often each is the answer:
 - **A track fails to play or download.** Most often yt-dlp: the source is age-restricted or members-only (needs cookies — [Music Bots](Music-Bots#age-restricted-and-members-only-content)), or yt-dlp has gone stale as YouTube changed. The backend updates yt-dlp on every start, so a restart often fixes extraction that broke overnight.
 - **"cookies stopped working" banner.** Cookies rotate and expire; re-upload a fresh `cookies.txt` under Settings → YouTube.
 - **Library files aren't found.** They must be under `MUSIC_DIR`; use the Library tab's **Scan** to pick up files added outside the app ([Music Bots](Music-Bots#the-media-library)).
-- **A bot goes quiet by itself, or a video stream ends by itself.** Two optional rules do that, both off until you set them: a bot's **Pause when alone (minutes)** ([Music Bots](Music-Bots#pausing-when-nobody-is-there), backend 2.60.0 and later) and **End the stream when nobody is watching** under Settings → Streaming ([Music Bots](Music-Bots#ending-a-stream-nobody-is-watching), backend 2.58.0 and later). A bot the first rule paused carries on by itself when somebody enters its channel; a stream the second rule ended is started again like any other. Set the field to 0 to switch the rule off.
+- **A bot goes quiet by itself, or a video stream ends by itself.** Two optional rules do that, both off until you set them: a bot's **Pause when alone** switch ([Music Bots](Music-Bots#pausing-when-nobody-is-there), backend 2.60.0 and later) and **End the stream when nobody is watching** under Settings → Streaming ([Music Bots](Music-Bots#ending-a-stream-nobody-is-watching), backend 2.58.0 and later). A bot the first rule paused carries on by itself when somebody enters its channel; a stream the second rule ended is started again like any other. Turn the bot's switch off, or set the streaming field to 0, to switch a rule off.
 
 ## Video streaming: when the sidecar is the problem
 
@@ -175,4 +175,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.20, last edited 13.10.2026
+v1.21, last edited 22.10.2026

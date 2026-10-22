@@ -71,11 +71,11 @@ The **Edit** dialog of a bot (**Bots** tab, pencil on its card) has a read-only 
 
 ## Pausing when nobody is there
 
-A radio bot that plays to an empty channel all day still uses bandwidth and CPU. The **Create/Edit** dialog has a field **Pause when alone (minutes)**, below Autoplay (backend 2.60.0 and frontend 3.74.0 or later). **0**, the default, means never.
+A radio bot that plays to an empty channel all day still uses bandwidth and CPU. The **Create/Edit** dialog has a switch **Pause when alone**, below Autoplay, off by default (backend 2.60.0 and frontend 3.74.0 or later). Switched on, a field **Pause after (minutes)** appears, starting at 5. Before frontend 3.86.2 there was only the minutes field, where 0 meant off.
 
-- **What it does.** With a number set, the bot pauses once it has been playing and no person has been in its channel for that long, and carries on with the same thing as soon as somebody comes in: a **radio station is tuned in again** (a live stream has no position to keep, so it simply carries on live), a **track continues where it stopped**.
+- **What it does.** Switched on, the bot pauses once it has been playing and no person has been in its channel for that long, and carries on with the same thing as soon as somebody comes in: a **radio station is tuned in again** (a live stream has no position to keep, so it simply carries on live), a **track continues where it stopped**.
 - **Who counts as company.** Every voice client in the bot's channel except the bot itself and your other bots on the same server. ServerQuery clients (a query login, this app's own connection) don't count. To the bot, bots of other software and people who are muted or away are ordinary clients, so they do count.
-- **Only its own pause is undone.** A pause you made yourself (the Pause button, `!pause`) stays until you resume it. Starting something else or pressing Stop ends the rule's claim on a pause, and setting the field to 0 continues a pause the rule had made. A stop of more than half a minute starts the time over, so pressing Play in an empty channel isn't paused again within seconds.
+- **Only its own pause is undone.** A pause you made yourself (the Pause button, `!pause`) stays until you resume it. Starting something else or pressing Stop ends the rule's claim on a pause, and switching the rule off continues a pause it had made. A stop of more than half a minute starts the time over, so pressing Play in an empty channel isn't paused again within seconds.
 - **Autoplay is unchanged.** A bot with a radio station as its autoplay starts it even into an empty channel and pauses after the time you set.
 - **Where it gets the information.** The bot learns who is in the channel from its own connection to the server, so this also works on a [connection without WebQuery](#on-a-connection-without-webquery), and a bot that is moved to another channel (by a bot flow, for instance) follows the new channel's occupants.
 
@@ -185,4 +185,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.16, last edited 09.10.2026
+v0.17, last edited 22.10.2026
