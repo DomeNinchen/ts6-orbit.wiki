@@ -173,16 +173,19 @@ The description refreshes whenever something actually changes, plus roughly ever
 
 ## Request history
 
-**Music Request History** (*System* in the navigation, admins only) lists the songs people have asked the bots for, newest first, as a log you can scan at a glance: the title, how long ago it was requested, and a link that opens the source (the YouTube page, say) in a new tab.
+**Music Request History** (*System* in the navigation, admins only) lists the songs people have asked the bots for, newest first: the title, how long ago it was requested, and a link that opens the source (the YouTube page, say) in a new tab.
 
+* **Play it again:** pick one of the server's connected bots in the selector at the top, then use **Play** (interrupts what is running) or **Queue** (lines it up behind it, or starts it if the bot is idle) on an entry. With no bot of the server connected, the buttons stay disabled.
+* **The same list in the play dialog:** a bot's **Play…** dialog has a **History** tab with these entries and the same two buttons, for that bot.
+* **Loading takes a moment:** a song that is not downloaded yet is fetched first, which can take several seconds. The clicked button shows a spinner until the song starts.
 * **What is recorded:** a song that is fetched from a link or a search — through `!play` and `!queue` in the chat, or the same actions in the web interface. Radio stations, tracks that are already in the library and video streams (`!stream`) are not.
 * **One row per link.** Asking for the same song again does not add a second row; it moves the existing one to the top with the new time.
-* **Per server connection, newest 100.** The list belongs to the selected connection (all its virtual servers and bots together), and shows the latest 100 entries. It records the song, not who asked.
-* There is nothing to delete or clear on the page, and it does not need WebQuery, so it is also there on a connection added [without an API key](#on-a-connection-without-webquery).
+* **Per server connection, newest 25.** The list belongs to the selected connection (all its virtual servers and bots together). Only the latest 25 entries are kept; older ones are deleted when a new song is requested. It records the song, not who asked.
+* There is nothing to delete or clear by hand, and it does not need WebQuery, so it is also there on a connection added [without an API key](#on-a-connection-without-webquery).
 
 ## Age-restricted and members-only content
 
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.17, last edited 22.10.2026
+v0.18, last edited 22.10.2026
