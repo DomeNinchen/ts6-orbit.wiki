@@ -7,6 +7,7 @@ What you end up with: the manager running under Docker, reachable at `http://<se
 What you need:
 
 * a Debian 13 server you can log in to as root over SSH (that is what most hosters hand you), and its public IP address
+* at least 1 GB of free memory for the manager: it uses about 250-350 MB itself, plus about 60 MB for each music bot while it plays. A TeamSpeak server on the same machine needs its own share on top
 * a TeamSpeak 6 server, or the plan to set one up. The manager does not install it; TeamSpeak's own repository [teamspeak/teamspeak6-server](https://github.com/teamspeak/teamspeak6-server) describes how to run it, with Docker or as a plain binary
 
 Replace `<server-ip>` with your server's address and the user name `tsadmin` with one of your choice.
@@ -129,4 +130,4 @@ Your `.env` stays as it is.
 [Troubleshooting](Troubleshooting) covers the rest.
 
 ***
-v0.2, last edited 21.10.2026
+v0.3, last edited 22.10.2026
