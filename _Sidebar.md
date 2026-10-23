@@ -300,6 +300,7 @@
 * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
 * [Running unprivileged](Deployment#running-unprivileged)
 * [Updating](Deployment#updating)
+* [What happens at start](Deployment#what-the-backend-does-when-it-starts)
 * [The gap during an update](Deployment#the-short-gap-while-the-containers-are-replaced)
 * [What to back up](Deployment#what-to-back-up)
 
@@ -338,6 +339,7 @@
 * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
 * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
 * [After the unprivileged containers](Troubleshooting#something-broke-after-the-containers-started-running-unprivileged)
+* [Restoring a database backup](Troubleshooting#restoring-the-database-from-an-automatic-backup)
 * [Files: uploads and downloads](Troubleshooting#the-files-page-uploads-and-downloads)
 * [Console: live events](Troubleshooting#the-query-consoles-live-events)
 * [The server log viewer](Troubleshooting#reading-the-server-log-viewer)

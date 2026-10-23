@@ -74,6 +74,19 @@ The containers run as unprivileged users ([Deployment](Deployment#running-unpriv
 - **The "cookies stopped working" banner appears, or YouTube downloads fail, right after the update, and the cookies come from a file mounted through `YT_COOKIE_FILE`.** yt-dlp ends such a run with a `PermissionError` on that file when uid `1000` cannot write it (it rewrites the file after every run), even though the download itself worked. Make the file writable for uid `1000`, or upload the cookies under **Settings → YouTube** instead.
 - **`volume-init` shows as `Exited (0)`** in `docker compose ps -a` or in Coolify. That is expected: it hands the volumes over and ends.
 
+## Restoring the database from an automatic backup
+
+Before every start that changes the database schema, the backend keeps a copy of the database in `data/backups/` ([Deployment](Deployment#what-the-backend-does-when-it-starts)). To go back to one:
+
+1. **Pick the copy.** Its name says when it was taken and which backend version was about to start: `…-before-2.71.0.db` holds the data as it was before 2.71.0 first started.
+2. **Stop the backend container**, so nothing has the database open.
+3. **Put the copy in place of `ts6webui.db`** in the same folder, and delete the `ts6webui.db-wal` and `ts6webui.db-shm` files next to it: they belong to the database you are replacing. The files have to belong to uid `1000`; for the named volume of the compose files the next `docker compose up` takes care of that, for a bind mount you do.
+4. **Start the backend version the copy came from**, that is, the release before the update. Starting the newer version again makes the same schema change again (and takes no new copy, because one for that version already exists).
+
+The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with, or the stored TeamSpeak credentials cannot be decrypted.
+
+**The backend stops at the start with `[db-backup] FATAL: could not back up …`.** The copy before a schema change could not be written, most often because the volume is full. The database has not been touched and the schema change has not run. Free space on the disk (older copies in `data/backups/` can go) and start again.
+
 ## Sign-in says "Too many attempts" for everybody
 
 The sign-in is limited to 15 attempts per 15 minutes **per visitor address**. Behind a reverse proxy of your own the backend may take your proxy's address for every visitor, and then all of them share one limit: a few failed logins by one person lock out the rest. **Settings → Network** shows which address the backend takes for you (it should be your own, not the proxy's); if it is the proxy's, raise `TRUST_PROXY` to the number of proxies in front of the backend. [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains the number and the risk of setting it too high. The limit counts in memory, so restarting the backend clears it.
@@ -175,4 +188,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.23, last edited 23.10.2026
+v1.24, last edited 23.10.2026
