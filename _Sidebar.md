@@ -179,6 +179,8 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Bot-Flows">Bot Flows</a></summary>
 
 * [Triggers](Bot-Flows#triggers)
+* [Calling a webhook](Bot-Flows#calling-a-webhook)
+* [How many runs at once](Bot-Flows#how-many-runs-at-once)
 * [Actions](Bot-Flows#actions)
 * [Flow control](Bot-Flows#flow-control)
 * [Placeholders and expressions](Bot-Flows#placeholders-and-expressions)

@@ -14,10 +14,28 @@ Every flow starts with exactly one trigger and flows left to right through whate
 |---|---|---|
 | **Event** | A live TeamSpeak event happens — a client joins (`notifycliententerview`), leaves (`notifyclientleftview`), moves channel (`notifyclientmoved`), a chat message, and so on | **SSH** on the connection ([Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)) |
 | **Cron** | A schedule you give in cron syntax comes round | — |
-| **Webhook** | An external system calls this flow's unauthenticated webhook URL | — |
+| **Webhook** | An external system calls this flow's webhook URL with its secret ([details](#calling-a-webhook)) | — |
 | **Chat command** | Someone types a `!command` you define | SSH, same as events |
 
 Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron and webhook flows work on a WebQuery-only connection.
+
+### Calling a webhook
+
+A webhook trigger has a path, an HTTP method (or "any") and a secret. The URL is the manager's address followed by `/api/bots/webhook/` and the path; the caller sends the secret in an `X-Webhook-Secret` header (a `secret` query parameter works too, but ends up in proxy logs). A trigger without a secret never fires. Several flows may share one path; a call then starts every one of them whose secret matches.
+
+What the caller gets back:
+
+| Answer | Meaning |
+|---|---|
+| **200** `{"triggered": n, "dropped": m}` | `n` flows started; `m` were already running their maximum number of executions and did not start this time |
+| **429** `{"triggered": 0, "dropped": m}` with `Retry-After` | Every matching flow was busy; nothing ran. Try again after the given seconds |
+| **404** `{"error": "Not found"}` | Unknown path, wrong method or wrong secret — deliberately the same answer for all three, so nobody can probe for valid paths |
+
+A caller that must not lose an event should treat 429 (and a `dropped` count above 0) as "not done" and retry.
+
+### How many runs at once
+
+One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
 
 ## Actions
 
@@ -70,11 +88,11 @@ The templates are laid out as a reference for building your own: the main path r
 
 ## Watching a flow run
 
-Each execution is recorded with its per-node log, reachable from the flow list — the place to look when a flow "did nothing." Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+Each execution is recorded with its per-node log in the database. The web interface does not show executions or their log yet (the flow card only shows [dropped triggers](#how-many-runs-at-once)); they can be read through the API, and a flow that fails with an error also leaves a line in the backend's container log. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
 ### How long the history is kept
 
-Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
+Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.3, last edited 20.10.2026
+v1.4, last edited 23.10.2026
