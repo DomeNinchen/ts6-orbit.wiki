@@ -31,7 +31,7 @@ What the caller gets back:
 | **429** `{"triggered": 0, "dropped": m}` with `Retry-After` | Every matching flow was busy; nothing ran. Try again after the given seconds |
 | **404** `{"error": "Not found"}` | Unknown path, wrong method or wrong secret — deliberately the same answer for all three, so nobody can probe for valid paths |
 
-A caller that must not lose an event should treat 429 (and a `dropped` count above 0) as "not done" and retry.
+A caller that must not lose an event should retry on 429: nothing ran. A 200 with `dropped` above 0 means only some of the flows on that path ran; retrying the same call would start the others again, so give a flow that must never miss a call a path of its own.
 
 ### How many runs at once
 
