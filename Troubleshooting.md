@@ -40,7 +40,7 @@ These are the two things that need **SSH ServerQuery**, not just WebQuery ([why]
 Work down this list — it's ordered by how often each is the answer:
 
 1. **Is the flow enabled?** A new flow is disabled until switched on ([Tips](Tips-and-Pitfalls#bot-flows)).
-2. **Open the flow's execution log.** Every run is recorded per node, reachable from the flow list. It tells you whether the flow even fired (a trigger problem) or fired and an action failed (an action problem) — the single most useful split.
+2. **Open the flow's execution log.** Every run is recorded per node: **Executions** in the flow editor's toolbar lists the last 50 runs, and a click shows a run's log ([Bot Flows](Bot-Flows#watching-a-flow-run)). No entry at all means the trigger never fired; an entry marked *dropped* means it fired while the flow was already running its maximum number of executions. It tells you whether the flow even fired (a trigger problem) or fired and an action failed (an action problem) — the single most useful split.
 3. **Turn on ServerQuery Debug** and run it again. An action that "does nothing" almost always shows a real TeamSpeak error there — a permission refusal, a bad channel ID, an out-of-scope identity.
 4. **"out of scope" errors** mean the Bot Identity's key was issued with too little access. Settings → Connections → Bot Identity → **Fix Permissions** reissues it ([Tips](Tips-and-Pitfalls#bot-flows)).
 5. **A placeholder renders blank** — usually the WebQuery-result-is-a-list gotcha: use `{{temp.name.0.field}}`, not `{{temp.name.field}}` ([Tips](Tips-and-Pitfalls#bot-flows)).
@@ -175,4 +175,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.22, last edited 22.10.2026
+v1.23, last edited 23.10.2026

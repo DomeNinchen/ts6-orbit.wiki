@@ -35,7 +35,7 @@ A caller that must not lose an event should retry on 429: nothing ran. A 200 wit
 
 ### How many runs at once
 
-One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
+One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the flow's [execution list](#watching-a-flow-run) has an entry for them, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). Executions still running when a flow is switched off or saved keep counting until they end. The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
 
 ## Actions
 
@@ -88,11 +88,11 @@ The templates are laid out as a reference for building your own: the main path r
 
 ## Watching a flow run
 
-Each execution is recorded with its per-node log in the database. The web interface does not show executions or their log yet (the flow card only shows [dropped triggers](#how-many-runs-at-once)); they can be read through the API, and a flow that fails with an error also leaves a line in the backend's container log. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, completed (with how long it took), failed (with the error), or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
 ### How long the history is kept
 
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.4, last edited 23.10.2026
+v1.5, last edited 23.10.2026

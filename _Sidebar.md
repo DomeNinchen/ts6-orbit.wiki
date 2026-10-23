@@ -185,6 +185,7 @@
 * [Flow control](Bot-Flows#flow-control)
 * [Placeholders and expressions](Bot-Flows#placeholders-and-expressions)
 * [Template gallery](Bot-Flows#the-template-gallery)
+* [Watching a flow run](Bot-Flows#watching-a-flow-run)
 
 </details>
 
