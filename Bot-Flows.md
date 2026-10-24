@@ -35,14 +35,14 @@ A caller that must not lose an event should retry on 429: nothing ran. A 200 wit
 
 ### How many runs at once
 
-One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the flow's [execution list](#watching-a-flow-run) has an entry for them, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). Executions still running when a flow is switched off or saved keep counting until they end. The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
+One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the flow's [execution list](#watching-a-flow-run) has an entry for them, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). Executions still running when a flow is switched off or saved keep counting until they end (one that waits in a Delay ends as [cancelled](#when-the-backend-restarts) once its Delay is over, if the flow is still off), and executions that go on after a backend restart count again. The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
 
 ## Actions
 
 The editor groups them; the full set:
 
 - **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker.
-- **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job). TeamSpeak puts the connection that creates a channel into it; the flow's connection leaves again once a Move action puts someone in, or when the run ends, so a temporary channel is deleted as soon as its last user leaves. Until then, other runs on the same virtual server wait before creating a channel of their own.
+- **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job; each Animated Channel node animates its own channel at its own speed, with a time zone for `{{time.*}}` in the text, and renames through the Bot Identity when one is set). TeamSpeak puts the connection that creates a channel into it; the flow's connection leaves again once a Move action puts someone in, or when the run ends, so a temporary channel is deleted as soon as its last user leaves. Until then, other runs on the same virtual server wait before creating a channel of their own. If the backend stops while the connection still sits in such a channel, the next start moves it out.
 - **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
@@ -51,7 +51,7 @@ The editor groups them; the full set:
 
 - **Condition** — an expression; the flow takes the true or false output. See expressions below.
 - **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions and are stored per flow.
-- **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run that is waiting does not survive a backend restart, see [When the backend restarts](#when-the-backend-restarts).
+- **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run waiting in a Delay with nothing else pending behind it goes on after a backend restart, see [When the backend restarts](#when-the-backend-restarts).
 - **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
 - **Log** — write a line to the execution log at a chosen level; the fastest way to see what a flow actually did.
 
@@ -88,21 +88,29 @@ The templates are laid out as a reference for building your own: the main path r
 
 ## Watching a flow run
 
-Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, completed (with how long it took), failed (with the error), [interrupted](#when-the-backend-restarts) by a backend restart (with the node it had started last), or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, [waiting](#when-the-backend-restarts) in a Delay (with the time it ends), completed (with how long it took), failed (with the error), [interrupted](#when-the-backend-restarts) by a backend restart (with the reason and the node it had started last), [cancelled](#when-the-backend-restarts) because the flow was switched off while it waited, or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
 ### When the backend restarts
 
-A run lives in the backend process. When that process ends — an update, a restart, a crash — runs that have not finished are cut off, and the execution list shows them as **Interrupted**, with the reason and the node the run had started last. Open its log to see how far it got.
+A run lives in the backend process. What happens to it when that process ends — an update, a restart, a crash — depends on where the run is at that moment:
 
-- **A regular stop** (stopping or updating the containers, or a scheduled restart) gives runs that are busy with a node a few seconds to finish before the process ends; only what is still running after that is interrupted. A run waiting in a Delay does not hold the stop up: it is interrupted right away.
-- **A hard stop** (a crash, a killed container, a power cut) gives no time at all. The next start marks every run that was cut off this way as interrupted.
-- **Nothing is repeated by itself.** An interrupted run is not started again and does not continue after the restart, so an action never runs twice because of a restart. Whether the last action of an interrupted run took effect (say, whether its channel was created) is best checked on the server itself.
+- **Waiting in a Delay with nothing else pending** — no other branch of the flow still to run behind it, not inside a Loop, and not sitting in a channel the run created: the run keeps its place. The execution list shows it as **Waiting**, with the time its Delay ends. After the restart it waits out the rest, then goes on with its variables, and its next action runs once. If the backend only comes back more than 5 minutes after the Delay ended, the run is **Interrupted** instead: its moment has passed.
+- **Anywhere else** — busy with a node, or in a Delay inside a Loop or with another branch still pending: the run is cut off and shown as **Interrupted**, with the reason and the node it had started last. Open its log to see how far it got.
 
-A flow that must do something at a later time, whatever happens to the backend in between, is safer started by a schedule (a cron trigger) than held in a Delay.
+How much time there is depends on how the backend stops:
+
+- **A regular stop** (stopping or updating the containers, or a scheduled restart) gives runs that are busy with a node a few seconds to finish before the process ends; only what is still running after that is interrupted. Waiting runs do not hold the stop up.
+- **A hard stop** (a crash, a killed container, a power cut) gives no time at all; the next start sorts the runs out as above.
+
+**Nothing is repeated by itself.** An action that had already started when the backend stopped is never run again, so a restart does not create a channel or send a message twice. Whether the last action of an interrupted run took effect (say, whether its channel was created) is best checked on the server itself.
+
+**Changes while a run waits** are checked when its Delay ends, with or without a restart in between: if the flow (or its server connection) was switched off, the run is **Cancelled**; if the flow was edited and the Delay node is gone, it is interrupted; otherwise it goes on with the flow as it is now. Deleting a flow removes its runs with it.
+
+A Delay waits at most 5 minutes. Something that has to happen much later is better started by a schedule (a cron trigger).
 
 ### How long the history is kept
 
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.6, last edited 24.10.2026
+v1.7, last edited 24.10.2026
