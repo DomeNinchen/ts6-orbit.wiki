@@ -115,7 +115,7 @@ Updating itself is a rebuild and restart of the stack — the app never updates 
 Every start of the backend container runs the same steps before the server answers:
 
 1. It looks for a newer yt-dlp. If that fails (no network, say), it carries on with the one it has.
-2. It compares the database with the schema this backend version expects. **If the schema would change** (an update that adds, alters or removes columns), it first copies the database into a `backups/` folder next to it in `data/` (the `backend-data` volume), and only then brings the database in line. A start without a schema change takes no copy.
+2. It brings the database up to date through versioned migrations: a brand-new database is built from scratch, and an existing one has any migrations it is still missing applied. The first start after moving to this scheme adopts an existing database into the migration history once, without changing its data. **Before a start that would actually change the database** (apply a migration), it first copies the database into a `backups/` folder next to it in `data/` (the `backend-data` volume), and only then applies the change; a start with nothing to apply takes no copy. If an existing database does not match what the migrations expect, the start stops and changes nothing ([Troubleshooting](Troubleshooting#the-database-does-not-match-or-a-migration-fails)).
 3. It adds default settings that are missing, and starts.
 
 About the copies:
@@ -126,7 +126,7 @@ About the copies:
 * If the copy cannot be written (the volume is full, say), the container stops before it touches the database, and its log says why ([Troubleshooting](Troubleshooting#restoring-the-database-from-an-automatic-backup)).
 * Only the backend user can read them: they hold password hashes, sign-in tokens and the encrypted TeamSpeak credentials. Treat them like the database itself. The credentials in a copy can only be decrypted with the `ENCRYPTION_KEY` (or `JWT_SECRET`) of the installation that wrote it.
 
-The comparison adds about two seconds to every start.
+These database steps add a second or two to every start.
 
 ### The short gap while the containers are replaced
 
@@ -152,7 +152,7 @@ location @manager_restarting {
 
 The backend and the sidecar are built on Debian 13 and the frontend on Alpine with nginx; the Dockerfiles in the repository are the whole recipe.
 
-* **Health.** Each image reports whether it answers (the backend on `/api/health`, the sidecar on `/health`, the frontend through nginx). The status column of `docker ps` or `docker compose ps` says `healthy` once it does; the backend takes up to a minute after a start, because it updates yt-dlp and syncs the database first. Docker does not restart a container for being unhealthy - it is information, for you and for monitoring.
+* **Health.** Each image reports whether it answers (the backend on `/api/health`, the sidecar on `/health`, the frontend through nginx). The status column of `docker ps` or `docker compose ps` says `healthy` once it does; the backend takes up to a minute after a start, because it updates yt-dlp and runs the database migrations first. Docker does not restart a container for being unhealthy - it is information, for you and for monitoring.
 * **Operating-system patches arrive with a rebuild.** Every build installs the updates that are published at that moment (on top of whatever the base image already had), and a running container never patches itself. An update of the app is a rebuild, so it patches the images too; if you leave the app alone for a long time, rebuild now and then anyway, with a fresh pull of the base images.
 * **Nothing is installed that nothing runs.** The backend image has no `curl`, `npm` or `pnpm` (and no TypeScript compiler); to try a URL from inside the Docker network, use `node` - it has `fetch` built in.
 * **Scanning the images yourself.** The repository runs a [Trivy](https://trivy.dev/) scan of all three images and of the source every Monday and on demand; the results are in the repository's Security tab on GitHub. Expect one kind of finding to remain in any scanner: Debian packages for which Debian has not published a fix yet (they disappear with a rebuild once Debian ships one). The containers [run unprivileged](#running-unprivileged), so the scanner's "image user should not be root" note is gone. A finding with a fixed version listed is the signal to rebuild.
@@ -169,4 +169,4 @@ The automatic copies in `data/backups/` ([above](#what-the-backend-does-when-it-
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.14, last edited 23.10.2026
+v0.15, last edited 24.10.2026
