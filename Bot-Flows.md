@@ -51,7 +51,7 @@ The editor groups them; the full set:
 
 - **Condition** — an expression; the flow takes the true or false output. See expressions below.
 - **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions and are stored per flow.
-- **Delay** — wait a fixed time before the next node.
+- **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run that is waiting does not survive a backend restart, see [When the backend restarts](#when-the-backend-restarts).
 - **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
 - **Log** — write a line to the execution log at a chosen level; the fastest way to see what a flow actually did.
 
@@ -88,11 +88,21 @@ The templates are laid out as a reference for building your own: the main path r
 
 ## Watching a flow run
 
-Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, completed (with how long it took), failed (with the error), or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, completed (with how long it took), failed (with the error), [interrupted](#when-the-backend-restarts) by a backend restart (with the node it had started last), or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+
+### When the backend restarts
+
+A run lives in the backend process. When that process ends — an update, a restart, a crash — runs that have not finished are cut off, and the execution list shows them as **Interrupted**, with the reason and the node the run had started last. Open its log to see how far it got.
+
+- **A regular stop** (stopping or updating the containers, or a scheduled restart) gives runs that are busy with a node a few seconds to finish before the process ends; only what is still running after that is interrupted. A run waiting in a Delay does not hold the stop up: it is interrupted right away.
+- **A hard stop** (a crash, a killed container, a power cut) gives no time at all. The next start marks every run that was cut off this way as interrupted.
+- **Nothing is repeated by itself.** An interrupted run is not started again and does not continue after the restart, so an action never runs twice because of a restart. Whether the last action of an interrupted run took effect (say, whether its channel was created) is best checked on the server itself.
+
+A flow that must do something at a later time, whatever happens to the backend in between, is safer started by a schedule (a cron trigger) than held in a Delay.
 
 ### How long the history is kept
 
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.5, last edited 23.10.2026
+v1.6, last edited 24.10.2026
