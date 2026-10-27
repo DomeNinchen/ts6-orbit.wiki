@@ -263,6 +263,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Change-Log">Change Log</a></summary>
 
 * [What is recorded](Change-Log#what-is-recorded)
+* [Before and after](Change-Log#before-and-after)
 * [When a row cannot be written](Change-Log#when-a-row-cannot-be-written)
 * [Reading it](Change-Log#reading-it)
 * [The address](Change-Log#the-address)

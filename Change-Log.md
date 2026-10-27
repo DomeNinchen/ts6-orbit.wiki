@@ -9,7 +9,7 @@ One row for every request that **changes** something - creating, editing, deleti
 * the **time** and the **user**, with the role they had at that moment,
 * the **change**: the method (`POST`, `PUT`, `PATCH`, `DELETE`), the **area** (for example `channels`, `server-groups`, `bans`, `users`, `servers`, `settings`, `playlists`, `bots`) and the route with its ids named, such as `/servers/:configId/vs/:sid/channels/:id`,
 * the **target**: the server connection by name, the virtual server and the id of the object (a channel, a group, a user, ...),
-* the **values sent**, behind a click in the row,
+* the **values sent**, behind a click in the row, and for the most important targets what the change did: **before and after** ([see below](#before-and-after)),
 * the **result**: *succeeded*, *failed* or *denied*, with the HTTP status and, for a failure, the reason - TeamSpeak's own, with its error code, when the server refused (`TeamSpeak API Error: invalid channelID (768)`),
 * how long it took, and the **address** it came from ([see below](#the-address)).
 
@@ -25,6 +25,28 @@ One row for every request that **changes** something - creating, editing, deleti
 * a user's own dashboard layout and similar personal view settings,
 * a connection's *Test* button under **Settings → Connections** and the checks for updates and for the YouTube cookies, which change nothing,
 * what [bot flows](Bot-Flows) and [music bots](Music-Bots) do by themselves; on a connection with a Bot Identity, TeamSpeak's own [server log](Server-Logs) shows a flow's actions under that name.
+
+## Before and after
+
+For these changes the row also says what was there before and what it is now, under **Before / after** in the row's details:
+
+| Change | What is kept |
+|---|---|
+| Editing a channel | the fields that changed, e.g. `channel_name  Lobby → Lounge` |
+| Moving a channel | the parent channel and the position (TeamSpeak keeps the position as "after which channel") |
+| Deleting a channel, a server group or a channel group | the object as it was, every field |
+| Renaming a server or channel group | the old and the new name |
+| Setting or removing a permission of a server group, channel group, channel, channel-client pair or client | only the permissions the change names: value, plus *negated* and *skip* when set - *not set* on the side where it did not exist |
+| Virtual server settings, instance settings | the settings that changed, only those the app actually passes on to TeamSpeak |
+| Deleting a ban | the ban as it was (address, name or unique ID, reason, duration, who set it) |
+| Deleting all bans | how many there were, and the first 100 |
+| Deleting a privilege key or a temporary server password | the entry as it was - group, description, times - without the key or password itself |
+
+**How it works.** Right before such a change the app reads the target once from the TeamSpeak server; *after* is what was sent. That is one extra query per change, which counts against the server's flood limits like every other, and adds one round trip to the change. Only successful changes keep a before/after; a failed or denied one does not, and the read is not even made for a role that may not make the change.
+
+**When the read does not work** - the server does not answer within 3 seconds, or refuses - the change goes ahead anyway, and its row says that the state before could not be read, and why.
+
+Secrets stay out here as well: a password field reads `(changed)` on both sides, a deleted privilege key or temporary password is kept without it, and very long values keep only their length. Changes to the app's own data (accounts, roles, server access, connections, app settings) have no before/after.
 
 ## When a row cannot be written
 
@@ -73,4 +95,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.2, last edited 27.10.2026
+v0.3, last edited 27.10.2026
