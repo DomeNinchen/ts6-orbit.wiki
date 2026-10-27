@@ -13,7 +13,7 @@ One row for every request that **changes** something - creating, editing, deleti
 * the **result**: *succeeded*, *failed* or *denied*, with the HTTP status and, for a failure, the reason - TeamSpeak's own, with its error code, when the server refused (`TeamSpeak API Error: invalid channelID (768)`),
 * how long it took, and the **address** it came from ([see below](#the-address)).
 
-**Secrets are never stored.** Passwords, API keys, SSH passwords, tokens, the SSO client secret, channel and server passwords and two-factor codes appear only as `(changed)`, never with their value. A field left empty on purpose - the edit form's "keep the current one" - stays empty, so a saved connection whose password was not touched does not claim it changed. Very long values (an uploaded picture, say) are left out with only their length, and one row keeps at most a few thousand characters of what was sent.
+**Secrets are never stored.** Passwords, API keys, SSH passwords, tokens, the SSO client secret, channel and server passwords and two-factor codes appear only as `(changed)`, never with their value. Where the secret is part of the address itself - deleting a privilege key or a temporary server password - the route shows only its name (`…/tokens/:token`, `…/tokens/temp-passwords/:pw`), and the same goes for the optional line in the TeamSpeak server log. A field left empty on purpose - the edit form's "keep the current one" - stays empty, so a saved connection whose password was not touched does not claim it changed. Very long values (an uploaded picture, say) are left out with only their length, and one row keeps at most a few thousand characters of what was sent.
 
 **Denied** is a change the role check turned away: a Viewer trying something only an admin may do. It is kept on purpose - an attempt to do more than one's role allows is exactly what this page is there to show. The change itself did not happen.
 
@@ -73,4 +73,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.1, last edited 27.10.2026
+v0.2, last edited 27.10.2026
