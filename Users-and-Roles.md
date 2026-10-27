@@ -22,7 +22,9 @@ The navigation only offers what a role may use, and the backend enforces the sam
 * **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
 * **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
 * **Bot Operator** — the same, plus **Bot Flows** ([Bot Flows](Bot-Flows)).
-* **Admin** — everything else: Virtual Servers, Statistics, the Client Database, groups, [Permissions](Permissions), bans, tokens, the [Connection Journal](Connection-Journal), Files, Complaints, Offline Messages, Server Logs, the [Query Console](Query-Console), Instance, Advanced Settings and the music request history, and all of Settings.
+* **Admin** — everything else: Virtual Servers, Statistics, the Client Database, groups, [Permissions](Permissions), bans, tokens, the [Connection Journal](Connection-Journal), the [Change Log](Change-Log), Files, Complaints, Offline Messages, Server Logs, the [Query Console](Query-Console), Instance, Advanced Settings and the music request history, and all of Settings.
+
+Changes made through the interface, by any role, land in the [Change Log](Change-Log) - including attempts the role check refused, which show there as *denied* ([what is left out](Change-Log#what-is-recorded)). While it is switched on, a change to users, roles or server access is refused if its entry cannot be written.
 
 A server connection added **without an API key** offers only the music bots and what runs over the voice connection, whatever the role — see [Getting Started](Getting-Started#what-webquery-is-and-why-it-has-to-be-on).
 
@@ -60,4 +62,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.5, last edited 10.10.2026
+v0.6, last edited 27.10.2026

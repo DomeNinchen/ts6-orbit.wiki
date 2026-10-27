@@ -1,0 +1,76 @@
+# Change Log
+
+The **Change Log** (sidebar, *Security*) lists every change that somebody made through this web interface: who, where, with which values, and how it ended. It is for admins only and records on its own - nothing has to be switched on. Commands typed into the [Query Console](Query-Console) are not repeated here; the console keeps its own [audit trail](Query-Console#the-audit-trail).
+
+## What is recorded
+
+One row for every request that **changes** something - creating, editing, deleting, moving, starting, stopping, sending. Opening a page or reading a list never writes a row. Each row carries:
+
+* the **time** and the **user**, with the role they had at that moment,
+* the **change**: the method (`POST`, `PUT`, `PATCH`, `DELETE`), the **area** (for example `channels`, `server-groups`, `bans`, `users`, `servers`, `settings`, `playlists`, `bots`) and the route with its ids named, such as `/servers/:configId/vs/:sid/channels/:id`,
+* the **target**: the server connection by name, the virtual server and the id of the object (a channel, a group, a user, ...),
+* the **values sent**, behind a click in the row,
+* the **result**: *succeeded*, *failed* or *denied*, with the HTTP status and, for a failure, the reason - TeamSpeak's own, with its error code, when the server refused (`TeamSpeak API Error: invalid channelID (768)`),
+* how long it took, and the **address** it came from ([see below](#the-address)).
+
+**Secrets are never stored.** Passwords, API keys, SSH passwords, tokens, the SSO client secret, channel and server passwords and two-factor codes appear only as `(changed)`, never with their value. A field left empty on purpose - the edit form's "keep the current one" - stays empty, so a saved connection whose password was not touched does not claim it changed. Very long values (an uploaded picture, say) are left out with only their length, and one row keeps at most a few thousand characters of what was sent.
+
+**Denied** is a change the role check turned away: a Viewer trying something only an admin may do. It is kept on purpose - an attempt to do more than one's role allows is exactly what this page is there to show. The change itself did not happen.
+
+**A user's own account** is recorded too: changing their password, switching two-factor authentication on or off, and the interface language.
+
+**Not recorded:**
+
+* signing in and out, the second sign-in step and the quiet token refresh - the [Connection Journal](Connection-Journal) keeps those,
+* a user's own dashboard layout and similar personal view settings,
+* a connection's *Test* button under **Settings → Connections** and the checks for updates and for the YouTube cookies, which change nothing,
+* what [bot flows](Bot-Flows) and [music bots](Music-Bots) do by themselves; on a connection with a Bot Identity, TeamSpeak's own [server log](Server-Logs) shows a flow's actions under that name.
+
+## When a row cannot be written
+
+Changes to **users and roles, server connections (with their stored credentials), instance settings and the app's own settings** are written *before* they are made. If the database cannot take the row - a full disk, a locked file - the change is refused with an error saying so, and nothing is changed. A row that stays *pending* means the backend stopped before the change finished.
+
+Every other change is recorded right after it has been answered. If that row cannot be written, the change still happened; the backend log says that the entry was lost.
+
+When the log is switched off, nothing is refused and nothing is written.
+
+## Reading it
+
+The page opens on the last seven days, newest first. Above the list:
+
+* a search for part of a **user name, route or target id**,
+* the **period** (24 hours, 7 days, 30 days, everything),
+* the **area** - the list offers the areas that occur,
+* the **method** and the **result**,
+* the **server** connection, when there is more than one.
+
+*Reset filters* clears them all. The list is paged by the server, 25, 50, 100 or 200 entries at a time. On a narrow screen the table scrolls sideways inside its frame.
+
+## The address
+
+The address is the one the backend works out from the proxy in front of it. Behind a reverse proxy that is not set up right, every row shows the proxy instead of the visitor - **Settings → Network** checks it, and [Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy) explains `TRUST_PROXY`.
+
+The address can be switched off on the page's *Settings* tab. That applies to new rows; the ones stored keep theirs, and a row without one shows "not recorded".
+
+## A copy in the TeamSpeak server log
+
+Off by default. Switched on, every **successful** change on a TeamSpeak server also leaves a line in that server's own log, `[TS6 Manager] <user>: <method> <route>` - the same form the Query Console uses - so an admin reading the log in TeamSpeak sees which web user was behind the shared query identity. Changes that do not touch a TeamSpeak server (users, the app's settings) have no server to write to.
+
+Each line is one extra query to the server, which counts against its flood limits; the row in the list shows *Also noted in the TeamSpeak server log* when it went through. If the query identity may not write to the log, the change still happens and only the mark is missing.
+
+## Keeping it
+
+The **Settings** tab of the page:
+
+* **Record changes** - the master switch. Off, nothing new is written; what is stored stays until it is pruned or cleared.
+* **Store the web user's address** - on by default, [see above](#the-address).
+* **Also write to the TeamSpeak server log** - off by default, [see above](#a-copy-in-the-teamspeak-server-log).
+* **Keep for (days)** - 30 by default, 1 to 365.
+* **Keep at most (entries)** - 100 000 by default, 1 000 to 1 000 000. Beyond it the oldest entries go first, whatever their age.
+* The log is pruned every hour, once at start, and **at once** when you save the settings.
+* **Clear log** deletes everything after a confirmation; the page says how many entries are stored and how old the oldest is. Clearing is itself recorded, as the first row of the new log, and so is every change to these settings.
+
+Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
+
+***
+v0.1, last edited 27.10.2026

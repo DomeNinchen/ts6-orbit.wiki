@@ -61,6 +61,16 @@ The same journal also keeps one row per **client that joins a TeamSpeak server**
 
 IP addresses count as personal data in many places, and how long you keep them, and what you tell people about it, is your decision. This page is not legal advice.
 
+## What the server keeps about changes
+
+The backend also writes a row for every change somebody makes through the interface: the time, the account and its role, what was changed on which server and object, the values that were sent, the result, and the **IP address** the change came from. Passwords, API keys, tokens and other secrets are stored only as `(changed)`, never with their value.
+
+* **Only admins can read it**, on the [Change Log](Change-Log) page. Nothing is sent anywhere, unless an admin switches on the optional copy into the TeamSpeak server's own log - then the account name and the kind of change go to that server too.
+* **The address can be switched off** there; rows written before keep theirs.
+* **It is kept 30 days and at most 100 000 entries by default**, both set on that page, which also switches the recording off and empties it.
+
+The same caveat as above applies: how long you keep this, and what you tell people about it, is your decision.
+
 ## Widgets on other sites
 
 A [widget](Widgets) page is meant to sit in an iframe on somebody else's site. It does not show the storage notice and does not even ask for the setting, and it stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server.
@@ -82,4 +92,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.9, last edited 15.10.2026
+v0.10, last edited 27.10.2026

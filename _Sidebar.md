@@ -260,6 +260,18 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Change-Log">Change Log</a></summary>
+
+* [What is recorded](Change-Log#what-is-recorded)
+* [When a row cannot be written](Change-Log#when-a-row-cannot-be-written)
+* [Reading it](Change-Log#reading-it)
+* [The address](Change-Log#the-address)
+* [A copy in the TeamSpeak server log](Change-Log#a-copy-in-the-teamspeak-server-log)
+* [Keeping it](Change-Log#keeping-it)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Themes-and-Appearance">Themes and Appearance</a></summary>
 
 * [Installation default vs. personal](Themes-and-Appearance#installation-default-vs-personal-choice)

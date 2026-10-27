@@ -32,6 +32,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | Run any ServerQuery command, or watch what happens on a server live | [Query Console](Query-Console) |
 | Read the TeamSpeak server's own log | [Server Logs](Server-Logs) |
 | See who signed in to the web interface and who joined a TeamSpeak server, from which address and country, who is trying passwords, and ban an address | [Connection Journal](Connection-Journal) |
+| See who changed what through the web interface, with which values and result, and who tried more than their role allows | [Change Log](Change-Log) |
 | Change the theme, the accent colour or the language | [Themes and Appearance](Themes-and-Appearance) |
 | Find a setting, schedule restarts, or check whether an update is out | [Administration](Administration) |
 | Find out why something silently isn't happening | [Troubleshooting](Troubleshooting) |
@@ -63,4 +64,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.17, last edited 21.10.2026
+v0.18, last edited 27.10.2026
