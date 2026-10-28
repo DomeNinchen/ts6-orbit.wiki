@@ -11,7 +11,7 @@ The interface has three appearance choices that combine freely: a layout, a base
 
 The layout decides how the interface is arranged and set; colours come from the base theme and accent either way.
 
-- **Cockpit** is the original look and the default: a sidebar with every page, the dashboard as a grid of tiles, a lot on screen at once.
+- **Cockpit** is the original look and the default: a sidebar with every page, the dashboard as a grid of tiles, a lot on screen at once. On a screen narrower than a tablet (below 768 px) the sidebar is not shown next to the page; a menu button in the header opens it as a drawer, which closes again when you pick a page, press Escape or tap beside it. On wider screens the sidebar stays, collapsed or expanded as you left it.
 - **Lounge** puts the navigation on top in two rows — the sections as tabs, and under them every page of the open section as plain links. Text is set larger in Source Sans 3 and Bricolage Grotesque, cards become sections under a heavy rule, and tables have no frame. The dashboard opens with the server name and one sentence (who is here, how long the server has been up, channels and ping) instead of the four number tiles; the other tiles follow below. On a phone both navigation rows scroll sideways.
 
 Petrol and Chalk were made for Lounge but work with both layouts, as do all the other themes. Switching the layout keeps the page you are on.
@@ -39,4 +39,4 @@ The interface is available in **English, German and French**. **Settings → Web
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.3, last edited 15.10.2026
+v0.4, last edited 28.10.2026
