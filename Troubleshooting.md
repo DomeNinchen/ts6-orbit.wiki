@@ -83,7 +83,7 @@ This works for the copies the backend takes before every start that would change
 3. **Put the copy in place of `ts6webui.db`** in the same folder, and delete the `ts6webui.db-wal` and `ts6webui.db-shm` files next to it: they belong to the database you are replacing. The files have to belong to uid `1000`; for the named volume of the compose files the next `docker compose up` takes care of that, for a bind mount you do.
 4. **Start the backend.** For a copy taken before an update, start the version the copy came from, that is, the release before the update; starting the newer version again re-applies the same migrations (and takes no new copy, because one for that version already exists). A backup from an older version than the running one is brought up to date by the migrations at start; one from a **newer** version cannot be used by an older backend.
 
-The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with. With another key the stored TeamSpeak credentials and two-factor secrets cannot be decrypted, and the backend may not start at all.
+The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with. With another key the backend still starts, but what needs an encrypted value stays off, and its log names each one: a connection runs without WebQuery until its API key is entered again in its settings (its **Test** button says why), its SSH features stay off until the SSH password is set again, a music bot whose identity cannot be read is not loaded (putting the right key back brings it back unchanged), and users with two-factor authentication sign in with a recovery code.
 
 **The Backups page says "Not enough free space for a backup".** A backup needs twice the database's size free on the data volume, and the message says how much is free and how much is needed. Free space on the disk, delete old backups on the page, or lower the number of scheduled backups kept. Nothing was written.
 
@@ -203,4 +203,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.26, last edited 28.10.2026
+v1.27, last edited 28.10.2026

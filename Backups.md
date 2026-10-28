@@ -20,7 +20,7 @@ Not in it:
 
 ## The key
 
-Without the key a backup still restores users, flows and settings, but the stored TeamSpeak credentials, the SSH logins and everybody's two-factor secrets cannot be read. Keep the `ENCRYPTION_KEY` (or `JWT_SECRET`) somewhere separate from the backups: in a password manager, say, not on the same disk.
+Without the key a backup still restores users, flows and settings, but the stored TeamSpeak credentials, the SSH logins, the music bots' TeamSpeak identities and everybody's two-factor secrets cannot be read. The backend still starts, with those parts switched off ([what happens and what to do](Troubleshooting#restoring-the-database-from-a-backup)). Keep the `ENCRYPTION_KEY` (or `JWT_SECRET`) somewhere separate from the backups: in a password manager, say, not on the same disk.
 
 The **Test** button ([below](#testing-a-backup)) checks whether the running key can read a backup's encrypted values.
 
@@ -66,4 +66,4 @@ Before the backend applies a database migration at start, it takes a copy on its
 How to put a backup back in place of the running database is described in [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup). Test the backup first.
 
 ***
-v0.1, last edited 28.10.2026
+v0.2, last edited 28.10.2026
