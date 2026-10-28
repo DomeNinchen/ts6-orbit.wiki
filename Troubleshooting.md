@@ -74,16 +74,22 @@ The containers run as unprivileged users ([Deployment](Deployment#running-unpriv
 - **The "cookies stopped working" banner appears, or YouTube downloads fail, right after the update, and the cookies come from a file mounted through `YT_COOKIE_FILE`.** yt-dlp ends such a run with a `PermissionError` on that file when uid `1000` cannot write it (it rewrites the file after every run), even though the download itself worked. Make the file writable for uid `1000`, or upload the cookies under **Settings → YouTube** instead.
 - **`volume-init` shows as `Exited (0)`** in `docker compose ps -a` or in Coolify. That is expected: it hands the volumes over and ends.
 
-## Restoring the database from an automatic backup
+## Restoring the database from a backup
 
-Before every start that would change the database (apply a migration), the backend keeps a copy of the database in `data/backups/` ([Deployment](Deployment#what-the-backend-does-when-it-starts)). To go back to one:
+This works for the copies the backend takes before every start that would change the database (`data/backups/`, [Deployment](Deployment#what-the-backend-does-when-it-starts)) and for the backups from the [Backups](Backups) page (`data/backups/managed/`, or the `.db` file inside a downloaded ZIP). To go back to one:
 
-1. **Pick the copy.** Its name says when it was taken and which backend version was about to start: `…-before-2.71.0.db` holds the data as it was before 2.71.0 first started.
+1. **Pick the backup, and test it.** Its name says when it was taken: `…-before-2.71.0.db` holds the data as it was before 2.71.0 first started, `…-manual.db` and `…-scheduled.db` come from the Backups page. **Test** on the Backups page checks that it is undamaged, that the running backend can take it and that your key can read it ([Backups](Backups#testing-a-backup)).
 2. **Stop the backend container**, so nothing has the database open.
 3. **Put the copy in place of `ts6webui.db`** in the same folder, and delete the `ts6webui.db-wal` and `ts6webui.db-shm` files next to it: they belong to the database you are replacing. The files have to belong to uid `1000`; for the named volume of the compose files the next `docker compose up` takes care of that, for a bind mount you do.
-4. **Start the backend version the copy came from**, that is, the release before the update. Starting the newer version again re-applies the same migrations (and takes no new copy, because one for that version already exists).
+4. **Start the backend.** For a copy taken before an update, start the version the copy came from, that is, the release before the update; starting the newer version again re-applies the same migrations (and takes no new copy, because one for that version already exists). A backup from an older version than the running one is brought up to date by the migrations at start; one from a **newer** version cannot be used by an older backend.
 
-The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with, or the stored TeamSpeak credentials cannot be decrypted.
+The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with. With another key the stored TeamSpeak credentials and two-factor secrets cannot be decrypted, and the backend may not start at all.
+
+**The Backups page says "Not enough free space for a backup".** A backup needs twice the database's size free on the data volume, and the message says how much is free and how much is needed. Free space on the disk, delete old backups on the page, or lower the number of scheduled backups kept. Nothing was written.
+
+**Test says the backup is from a newer backend version.** It was written by a newer release than the one running; an older backend cannot take it. Update first, or pick a backup from this version or an older one.
+
+**Test says the running key cannot decrypt values.** The backup was written with another `ENCRYPTION_KEY` (or `JWT_SECRET`). Restore it only together with the key it was written with.
 
 **The backend stops at the start with `[db-backup] FATAL: could not back up …`.** The copy before a schema change could not be written, most often because the volume is full. The database has not been touched and the schema change has not run. Free space on the disk (older copies in `data/backups/` can go) and start again.
 
@@ -91,7 +97,7 @@ The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy
 
 Two deliberate stops while the backend brings the database up to date at the start; both leave the database untouched and the server not listening:
 
-- **`the existing database does not match the expected schema`.** An existing database is adopted into the migration history only when it already matches what this version expects. If columns or tables differ from that, the start refuses rather than guessing. On a normal update from a released version this should not happen; if it does, restore the pre-update copy ([above](#restoring-the-database-from-an-automatic-backup)) and run the version you came from, or have the difference reconciled in a migration before trying again.
+- **`the existing database does not match the expected schema`.** An existing database is adopted into the migration history only when it already matches what this version expects. If columns or tables differ from that, the start refuses rather than guessing. On a normal update from a released version this should not happen; if it does, restore the pre-update copy ([above](#restoring-the-database-from-a-backup)) and run the version you came from, or have the difference reconciled in a migration before trying again.
 - **A migration failed to apply** (the log names the migration and a database error). The copy taken just before it is in `data/backups/`. Fix the cause and start again — the backend will not run against a half-applied schema. If a later start reports that migration as *failed* and refuses to continue, restore the pre-update copy and go back to the earlier version.
 
 As a last resort, setting the `DB_MIGRATE_SKIP` environment variable to a non-empty value starts the backend **without** touching the database. The schema may then not match the running version, so use it only to get in, take a backup or read the logs, never as a normal setting.
@@ -197,4 +203,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.25, last edited 24.10.2026
+v1.26, last edited 28.10.2026

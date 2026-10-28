@@ -123,7 +123,7 @@ About the copies:
 * Each is named after the time it was taken and the backend version that was about to start (`…-before-2.71.0.db`), so the newest copy before an update holds the data of the version you came from.
 * `DB_BACKUP_KEEP` (default `5`, [Configuration](Configuration#backend)) sets how many are kept; the oldest go first. A copy is about as large as the database, so plan room for that many on the volume.
 * One copy per version: if the new version fails to start and the container restarts again and again, the copy from before the update stays and is not replaced.
-* If the copy cannot be written (the volume is full, say), the container stops before it touches the database, and its log says why ([Troubleshooting](Troubleshooting#restoring-the-database-from-an-automatic-backup)).
+* If the copy cannot be written (the volume is full, say), the container stops before it touches the database, and its log says why ([Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup)).
 * Only the backend user can read them: they hold password hashes, sign-in tokens and the encrypted TeamSpeak credentials. Treat them like the database itself. The credentials in a copy can only be decrypted with the `ENCRYPTION_KEY` (or `JWT_SECRET`) of the installation that wrote it.
 
 These database steps add a second or two to every start.
@@ -164,9 +164,9 @@ The database and the media library:
 * the backend's `data/` directory (or its volume) — every setting, user, connection, bot flow and music bot
 * whatever `MUSIC_DIR` points at, if you care about uploaded audio and video
 
-The automatic copies in `data/backups/` ([above](#what-the-backend-does-when-it-starts)) sit on the same volume as the database: they help after an update that went wrong, not when the disk or the volume is lost. A backup of `data/` includes them.
+The [Backups](Backups) page backs up the database on demand or on a schedule and downloads a backup as a ZIP. Those backups, and the automatic copies in `data/backups/` ([above](#what-the-backend-does-when-it-starts)), sit on the same volume as the database: they help after a mistake or an update that went wrong, not when the disk or the volume is lost. Download the ones that matter, or back up `data/` with your server's own backups, which includes them.
 
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.15, last edited 24.10.2026
+v0.16, last edited 28.10.2026

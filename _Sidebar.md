@@ -273,6 +273,21 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Backups">Backups</a></summary>
+
+* [What is in a backup](Backups#what-is-in-a-backup-and-what-is-not)
+* [The key](Backups#the-key)
+* [Backing up now](Backups#backing-up-now)
+* [The schedule](Backups#the-schedule)
+* [Testing a backup](Backups#testing-a-backup)
+* [Downloading](Backups#downloading)
+* [Where the backups are](Backups#where-the-backups-are)
+* [Copies taken before an update](Backups#copies-taken-before-an-update)
+* [Restoring](Backups#restoring)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Themes-and-Appearance">Themes and Appearance</a></summary>
 
 * [Installation default vs. personal](Themes-and-Appearance#installation-default-vs-personal-choice)
@@ -353,7 +368,7 @@
 * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
 * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
 * [After the unprivileged containers](Troubleshooting#something-broke-after-the-containers-started-running-unprivileged)
-* [Restoring a database backup](Troubleshooting#restoring-the-database-from-an-automatic-backup)
+* [Restoring a database backup](Troubleshooting#restoring-the-database-from-a-backup)
 * [Files: uploads and downloads](Troubleshooting#the-files-page-uploads-and-downloads)
 * [Console: live events](Troubleshooting#the-query-consoles-live-events)
 * [The server log viewer](Troubleshooting#reading-the-server-log-viewer)
