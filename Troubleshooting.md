@@ -76,6 +76,8 @@ The containers run as unprivileged users ([Deployment](Deployment#running-unpriv
 
 ## Restoring the database from a backup
 
+The usual way is **Restore** on the [Backups](Backups#restoring) page. The steps here are for when that is not possible: the backend does not start, or the backup is from before versioned migrations.
+
 This works for the copies the backend takes before every start that would change the database (`data/backups/`, [Deployment](Deployment#what-the-backend-does-when-it-starts)) and for the backups from the [Backups](Backups) page (`data/backups/managed/`, or the `.db` file inside a downloaded ZIP). To go back to one:
 
 1. **Pick the backup, and test it.** Its name says when it was taken: `…-before-2.71.0.db` holds the data as it was before 2.71.0 first started, `…-manual.db` and `…-scheduled.db` come from the Backups page. **Test** on the Backups page checks that it is undamaged, that the running backend can take it and that your key can read it ([Backups](Backups#testing-a-backup)).
@@ -84,6 +86,12 @@ This works for the copies the backend takes before every start that would change
 4. **Start the backend.** For a copy taken before an update, start the version the copy came from, that is, the release before the update; starting the newer version again re-applies the same migrations (and takes no new copy, because one for that version already exists). A backup from an older version than the running one is brought up to date by the migrations at start; one from a **newer** version cannot be used by an older backend.
 
 The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy was written with. With another key the backend still starts, but what needs an encrypted value stays off, and its log names each one: a connection runs without WebQuery until its API key is entered again in its settings (its **Test** button says why), its SSH features stay off until the SSH password is set again, a music bot whose identity cannot be read is not loaded (putting the right key back brings it back unchanged), and users with two-factor authentication sign in with a recovery code.
+
+**The Backups page says the last restore "was not applied".** The start did not touch the database: the backup had changed since it was checked, was gone, or the current state could not be saved first (most often a full volume). The reason is on the page; free space or pick the backup again.
+
+**The Backups page says the restore failed and the previous state was put back.** The backup went in, but the migrations that bring an older backup up to date failed, so the start put back the **Before restore** copy. The backend log names the migration and the database error. The backup cannot be used with this version as it is.
+
+**Uploading a backup fails with "rejected by a reverse proxy" (HTTP 413).** A proxy in front of the manager refuses request bodies that large. Raise its limit (nginx: `client_max_body_size`) to at least the upload limit set on the Backups page.
 
 **The Backups page says "Not enough free space for a backup".** A backup needs twice the database's size free on the data volume, and the message says how much is free and how much is needed. Free space on the disk, delete old backups on the page, or lower the number of scheduled backups kept. Nothing was written.
 
@@ -203,4 +211,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.27, last edited 28.10.2026
+v1.28, last edited 29.10.2026

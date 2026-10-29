@@ -1,6 +1,6 @@
 # Backups
 
-The **Backups** page (sidebar, *Security*) backs up this app's own database: on demand, or on a schedule, while the app keeps running. It lists the backups with their time, kind, size and backend version, tests a backup without replacing anything, and downloads it. The page is for admins only, because a backup holds everything the database holds.
+The **Backups** page (sidebar, *Security*) backs up this app's own database: on demand, or on a schedule, while the app keeps running. It lists the backups with their time, kind, size and backend version, tests a backup without replacing anything, downloads and uploads backups, and restores one. The page is for admins only, because a backup holds everything the database holds.
 
 ## What is in a backup, and what is not
 
@@ -22,7 +22,7 @@ Not in it:
 
 Without the key a backup still restores users, flows and settings, but the stored TeamSpeak credentials, the SSH logins, the music bots' TeamSpeak identities and everybody's two-factor secrets cannot be read. The backend still starts, with those parts switched off ([what happens and what to do](Troubleshooting#restoring-the-database-from-a-backup)). Keep the `ENCRYPTION_KEY` (or `JWT_SECRET`) somewhere separate from the backups: in a password manager, say, not on the same disk.
 
-The **Test** button ([below](#testing-a-backup)) checks whether the running key can read a backup's encrypted values.
+The **Test** button ([below](#testing-a-backup)) checks whether the running key can read a backup's encrypted values, and the restore asks for a second confirmation when it cannot.
 
 ## Backing up now
 
@@ -43,13 +43,19 @@ When a backup fails - scheduled or not - the page shows a notice with the reason
 **Test** checks a backup the way a restore would, on a throwaway copy, without replacing anything:
 
 * **Integrity:** the file is a complete, undamaged database.
-* **Checksum:** the file is still exactly what was written (not for the copies taken before an update, which have no description).
-* **Version:** whether this backend can take it. A backup from an older version is fine - the missing migrations would be applied. A backup from a **newer** version cannot be used by this one. A backup from before versioned migrations is checked when the backend starts.
+* **Checksum:** the file is still exactly what was written (not for the copies taken before an update or an uploaded bare `.db`, which have no description).
+* **Version:** whether this backend can take it. A backup from an older version is fine - the missing migrations would be applied. A backup from a **newer** version cannot be used by this one. A backup from before versioned migrations cannot be restored from the page ([by hand](Troubleshooting#restoring-the-database-from-a-backup)).
 * **Key:** a sample of the encrypted values, decrypted with the running key. If any fail, the backup was written with another key.
 
 ## Downloading
 
 The download arrow gives a ZIP with the database and its description. The download link works once and only for a minute. Every download appears in the [Change Log](Change-Log), because a backup contains password hashes and encrypted credentials. Keep downloaded backups as private as the server itself.
+
+## Uploading a backup
+
+**Choose file** on the page takes a ZIP as the page downloads it, or a bare `.db` file, for example from another installation or one you kept elsewhere. It appears in the list as **Uploaded**, with the time it was taken when its description came along, and can then be tested and restored like any other. Anything else is refused and leaves nothing behind.
+
+The largest file the page takes is set right below the button (2 GB unless you change it; 4 GB at most). A reverse proxy of your own in front of the manager has its own limit for request sizes, which has to be at least as high, or it refuses the upload before the manager sees it - the page then says so ([Deployment](Deployment#what-to-back-up)). Twice the file's size has to be free on the volume.
 
 ## Where the backups are
 
@@ -63,7 +69,17 @@ Before the backend applies a database migration at start, it takes a copy on its
 
 ## Restoring
 
-How to put a backup back in place of the running database is described in [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup). Test the backup first.
+The **Restore** button (the circular arrow) on a backup opens the restore. It runs the same checks as **Test** and shows what will happen; restoring needs a tick that you understand the current database will be replaced, and a second one if the running key cannot read the backup's credentials ([The key](#the-key)). A damaged or changed backup, one from a newer backend version and one from before versioned migrations are refused.
+
+What happens then:
+
+1. The backend marks the backup and restarts. Until the start applies it, the page shows the marked restore with a **Cancel** button. Outside Docker, where nothing restarts the backend by itself, start it again yourself.
+2. At the start, the current state is saved first, as a backup of the kind **Before restore**. That is the way back if the restore was a mistake: restore that one.
+3. The backup takes the database's place in one step, so a start that is cut off half way ends either on the old or on the restored database, never on a mix, and the next start finishes the job.
+4. A backup from an older version is brought up to date by the migrations. If they fail, the state from before is put back automatically and the page says so.
+5. **Everybody is signed out** - you too - and devices remembered for two-factor sign-in are forgotten, because the sessions of the replaced state must not come back.
+
+Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.2, last edited 28.10.2026
+v0.3, last edited 29.10.2026

@@ -17,7 +17,7 @@ One row for every request that **changes** something - creating, editing, deleti
 
 **Denied** is a change the role check turned away: a Viewer trying something only an admin may do. It is kept on purpose - an attempt to do more than one's role allows is exactly what this page is there to show. The change itself did not happen.
 
-**Downloading a [backup](Backups)** is recorded too, although it changes nothing: a backup holds password hashes and encrypted credentials. So is a scheduled backup that failed, as a change by *system*.
+**Downloading a [backup](Backups)** is recorded too, although it changes nothing: a backup holds password hashes and encrypted credentials. So is a scheduled backup that failed, as a change by *system*, and a restore: the restored log gets an entry for it at the start.
 
 **A user's own account** is recorded too: changing their password, switching two-factor authentication on or off, and the interface language.
 
@@ -97,4 +97,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.4, last edited 28.10.2026
+v0.5, last edited 29.10.2026

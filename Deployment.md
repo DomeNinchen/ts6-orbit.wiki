@@ -164,9 +164,9 @@ The database and the media library:
 * the backend's `data/` directory (or its volume) — every setting, user, connection, bot flow and music bot
 * whatever `MUSIC_DIR` points at, if you care about uploaded audio and video
 
-The [Backups](Backups) page backs up the database on demand or on a schedule and downloads a backup as a ZIP. Those backups, and the automatic copies in `data/backups/` ([above](#what-the-backend-does-when-it-starts)), sit on the same volume as the database: they help after a mistake or an update that went wrong, not when the disk or the volume is lost. Download the ones that matter, or back up `data/` with your server's own backups, which includes them.
+The [Backups](Backups) page backs up the database on demand or on a schedule, downloads a backup as a ZIP, takes one back by upload, and restores one. Uploading goes through any reverse proxy of your own, whose request size limit has to allow the size of your backups. Those backups, and the automatic copies in `data/backups/` ([above](#what-the-backend-does-when-it-starts)), sit on the same volume as the database: they help after a mistake or an update that went wrong, not when the disk or the volume is lost. Download the ones that matter, or back up `data/` with your server's own backups, which includes them.
 
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.16, last edited 28.10.2026
+v0.17, last edited 29.10.2026

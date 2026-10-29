@@ -282,6 +282,7 @@
 * [Testing a backup](Backups#testing-a-backup)
 * [Downloading](Backups#downloading)
 * [Where the backups are](Backups#where-the-backups-are)
+* [Uploading a backup](Backups#uploading-a-backup)
 * [Copies taken before an update](Backups#copies-taken-before-an-update)
 * [Restoring](Backups#restoring)
 
