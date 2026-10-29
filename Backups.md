@@ -16,7 +16,7 @@ Not in it:
 * **the key.** The stored credentials and two-factor secrets are encrypted with `ENCRYPTION_KEY` from the `.env` (or `JWT_SECRET` when that is empty). The key is never part of a backup ([see below](#the-key)).
 * **the music and video files** in the music library. The backup has their entries, not the files; back up the music volume separately if you need it ([Deployment](Deployment#what-to-back-up)).
 * the YouTube cookie file and the downloaded country database, which can be put back or downloaded again,
-* **the TeamSpeak server itself**: its channels, groups and permissions. Those are saved with a snapshot on the [Server Maintenance](Server-Maintenance#snapshots) page.
+* **the TeamSpeak server itself**: its channels, groups and permissions - unless you switch on TeamSpeak snapshots ([below](#teamspeak-snapshots)), or take one on the [Server Maintenance](Server-Maintenance#snapshots) page.
 
 ## The key
 
@@ -37,6 +37,12 @@ Switch on **Back up automatically**, pick a time and the days. The time is the *
 **Keep** says how many scheduled backups stay (the newest 7 unless you change it); an optional **maximum age in days** removes older scheduled ones as well. Backups made with *Back up now* are not counted and stay until you delete them.
 
 When a backup fails - scheduled or not - the page shows a notice with the reason at the top. A failed scheduled run is also written to the [Change Log](Change-Log) as a change by *system*.
+
+## TeamSpeak snapshots
+
+Switch on **Include TeamSpeak snapshots** (off by default) and every backup - manual or scheduled - also holds a snapshot of each virtual server of every connection that has WebQuery: settings, channels, groups, permissions and the server's known client identities, not its files. Each server gets its own file, in the format the [Server Maintenance](Server-Maintenance#snapshots) page restores. A server that does not answer is noted in the backup's description and the backup goes on without it. The list shows how many snapshots a backup holds; they come with its ZIP (in a folder named after the backup) and are deleted with it.
+
+Restoring a backup on this page only replaces the manager's own database. A TeamSpeak snapshot is put back separately, on the Server Maintenance page, because that changes the TeamSpeak server itself.
 
 ## Testing a backup
 
@@ -82,4 +88,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.3, last edited 29.10.2026
+v0.4, last edited 29.10.2026
