@@ -1,6 +1,6 @@
 # Virtual Servers and Instance
 
-One TeamSpeak installation — the **instance** — can run several **virtual servers**, each with its own port, channels, groups and clients. Three admin-only pages deal with that structure: **Virtual Servers** (*Overview*) lists, starts, stops and creates them, **Instance** (*System*) shows and edits what is shared by all of them, and **Advanced Settings** (*System*) edits the settings of the one virtual server you have selected. The routine whole-server operations — a global message, snapshots, resetting permissions — are on [Server Maintenance](Server-Maintenance).
+One TeamSpeak installation — the **instance** — can run several **virtual servers**, each with its own port, channels, groups and clients. Three pages deal with that structure: **Virtual Servers** (*Overview*) lists, starts, stops and creates them, **Instance** (*System*) shows and edits what is shared by all of them - both for admins only - and **Advanced Settings** (*System*) edits the settings of the one virtual server you have selected, which server admins may do as well. The routine whole-server operations — a global message, snapshots, resetting permissions — are on [Server Maintenance](Server-Maintenance).
 
 Some installations run only one virtual server — a licence can limit it to one — and the pages then simply show that one.
 
@@ -60,4 +60,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.2, last edited 09.10.2026
+v0.3, last edited 30.10.2026

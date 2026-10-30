@@ -1,13 +1,17 @@
 # Users and Roles
 
-Four roles, all except Admin scoped to the server connections you assign them:
+Six roles, all except Admin scoped to the server connections you assign them:
 
 | Role | Can do |
 |---|---|
 | **Admin** | Everything, including settings and user management |
-| **Viewer** | Read-only, on assigned servers |
+| **Server Admin** | Everything on the assigned servers that is not instance- or app-wide, except Bot Flows |
+| **Moderator** | Viewer, plus poking, messaging, moving, kicking and banning clients, reading the ban list and handling complaints |
 | **Bot Operator** | Viewer, plus full control of Bot Flows and Music Bots on assigned servers |
 | **Music Operator** | Viewer, plus Music Bots only |
+| **Viewer** | Read-only, on assigned servers |
+
+Every TeamSpeak action of the web interface goes through the connection's own query login, so the TeamSpeak server cannot tell the web users apart: what a role may do is decided by this app alone, and it checks every request against the role.
 
 Assign which servers a non-admin may see per user, in **Settings → Users → Server Access**. Without at least one assigned server they will see nothing after logging in.
 
@@ -17,12 +21,18 @@ Assign which servers a non-admin may see per user, in **Settings → Users → S
 
 ## What each role sees
 
-The navigation only offers what a role may use, and the backend enforces the same limits itself: a page that is hidden from a role is refused to it on the API as well - reads included, not only changes - so a Viewer or an operator cannot get at it by calling the address directly.
+Each role is a fixed set of individual permissions, one per kind of action (kick clients, change group membership, manage privilege keys, ...). The navigation, the pages and their buttons only offer what the role holds, and the backend enforces the same limits itself: a request the role does not hold a permission for is refused on the API as well - reads included, not only changes - so nobody gets at it by calling the address directly. Anything no permission names stays with the admin.
 
 * **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
 * **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
 * **Bot Operator** — the same, plus **Bot Flows** ([Bot Flows](Bot-Flows)).
-* **Admin** — everything else: Virtual Servers, Statistics, the Client Database, groups, [Permissions](Permissions), bans, tokens, the [Connection Journal](Connection-Journal), the [Change Log](Change-Log), [Backups](Backups), Files, Complaints, Offline Messages, Server Logs, the [Query Console](Query-Console), Instance, Advanced Settings and the music request history, and all of Settings.
+* **Moderator** — the Viewer's pages, plus on [Clients](Clients) poke, message, move, kick and ban (single and for a selection), the ban list on **Bans** (reading only; adding and lifting rules is not part of it) and **Complaints** ([Moderation](Moderation)). Client details with the IP address, groups and permissions are not part of it.
+* **Server Admin** — on the assigned servers: everything of the Moderator, plus client details, the [Client Database](Client-Database), adding and lifting bans, creating, editing and deleting channels, server and channel groups and their members ([Server and Channel Groups](Server-and-Channel-Groups)), [Permissions](Permissions), [Tokens](Tokens-and-Passwords), [Files](Files), uploading and deleting icons, Offline Messages, **Advanced Settings** of the virtual server and the Music Bots.
+* **Admin** — everything else: Virtual Servers (create, start, stop, delete), Statistics, the [Connection Journal](Connection-Journal), the [Change Log](Change-Log), [Backups](Backups), Server Logs, the [Query Console](Query-Console), Instance, Automatic Groups, Server Maintenance, the music request history, the server connections with their API keys, the embed widgets and all of Settings.
+
+**Choose with care.** Several permissions let their holder raise privileges on the TeamSpeak server - group membership and group rights, permissions, privilege keys, files, and bot flows, which can send any query command. The user list marks them when you pick a role. They are part of Server Admin (bot flows of Bot Operator) and never of Moderator. A Moderator can kick, ban and move any client, including members of TeamSpeak admin groups, so give the role only to people you trust with that.
+
+The server log stays with the admin because it carries the clients' IP addresses. Requests on the instance itself (virtual server 0) are refused for every role but admin.
 
 Changes made through the interface, by any role, land in the [Change Log](Change-Log) - including attempts the role check refused, which show there as *denied* ([what is left out](Change-Log#what-is-recorded)). While it is switched on, a change to users, roles or server access is refused if its entry cannot be written.
 
@@ -33,7 +43,7 @@ A server connection added **without an API key** offers only the music bots and 
 **Settings → Users** (admins only) lists every account with its role, whether it is enabled, and when it last signed in. Accounts that come from single sign-on carry an *SSO* badge.
 
 * **Add User** asks for a username, a display name, a password and a role (Viewer by default).
-* **The role** is a menu in the row, **Enabled** a switch: a disabled account cannot sign in. On your own row both are locked.
+* **The role** is a menu in the row, **Enabled** a switch: a disabled account cannot sign in. On your own row both are locked. Picking another role first shows what it may do on the assigned servers, and the change is only saved once you confirm it; **Add User** shows the same list under the role field. A role change takes effect on the account's next request, without signing it out.
 * The row's buttons: **Edit** (username and display name), **Server access** (only for non-admins — an admin sees every server), **Sessions**, **Reset password** (at least 6 characters; it replaces the password at once) and **Delete**, which asks first and is permanent.
 * **Sessions** lists one entry per device or browser the account is signed in on. **Revoke** forces that device to sign in again; **Revoke All** does it for all of them. Revoking your own current session signs you out too.
 
@@ -62,4 +72,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.7, last edited 28.10.2026
+v0.8, last edited 30.10.2026

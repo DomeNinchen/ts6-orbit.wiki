@@ -1,6 +1,6 @@
 # Clients
 
-The **Clients** page lists everyone who is connected to the selected virtual server right now, and is where admins poke, kick, ban, move and describe them. Everyone with access to the server can look at the list; the actions need the admin role — see [Users and Roles](Users-and-Roles).
+The **Clients** page lists everyone who is connected to the selected virtual server right now, and is where they are poked, kicked, banned, moved and described. Everyone with access to the server can look at the list; poking, kicking, banning and moving need the Moderator role or higher, describing needs Server Admin or Admin. A role sees only the actions it may use — see [Users and Roles](Users-and-Roles#what-each-role-sees).
 
 For people who are *not* connected at the moment — or never were again — see the [Client Database](Client-Database).
 
@@ -39,4 +39,4 @@ A message at the end says how many clients were affected, or why it failed.
 A ban made here is TeamSpeak's own ban of a connected client: you choose the duration and the reason, but not which rules it creates. If you want to choose whether the ban covers the unique ID, the nickname or the last IP address, ban from the [Client Database](Client-Database#banning) instead, which offers that choice.
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 30.10.2026

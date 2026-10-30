@@ -1,6 +1,6 @@
 # Tokens and Passwords
 
-The **Tokens** page (*Security* in the navigation, admins only; the page itself is titled *Privilege Keys*) holds two separate things: **privilege keys**, which hand somebody a group, and **temporary server passwords**, which let somebody onto a password-protected server for a while.
+The **Tokens** page (*Security* in the navigation, admins and server admins; the page itself is titled *Privilege Keys*) holds two separate things: **privilege keys**, which hand somebody a group, and **temporary server passwords**, which let somebody onto a password-protected server for a while.
 
 Both are TeamSpeak's own, kept by the TeamSpeak server; the manager only lists, creates and deletes them. Creating them needs the matching permission on the account the manager connects with (`b_virtualserver_token_add` for keys, `b_virtualserver_modify_password` for temporary passwords).
 
@@ -33,4 +33,4 @@ A temporary password lets people onto a server that has a password, for a limite
 The list shows each password in clear (with a copy button), its description, the target channel, **how long it has left** (or *Expired*) and who created it. The bin deletes one without asking, so nobody can join with it any more. The search field looks through the descriptions.
 
 ***
-v0.3, last edited 09.10.2026
+v0.4, last edited 30.10.2026

@@ -1,6 +1,6 @@
 # Icons
 
-The **Icons** page (*Content* in the navigation) is the **icon browser** of a virtual server: it shows the server's **icon pool** — the images that channels, server groups, channel groups and the server itself can wear — and is where admins add images to it and remove them. Everyone with access to the server can look; uploading and deleting needs the admin role.
+The **Icons** page (*Content* in the navigation) is the **icon browser** of a virtual server: it shows the server's **icon pool** — the images that channels, server groups, channel groups and the server itself can wear — and is where images are added to it and removed. Everyone with access to the server can look; uploading and deleting needs the Server Admin or Admin role.
 
 The page only manages the pool. **Choosing** an icon for something happens where that thing is edited: for a channel in its [edit dialog](Channels#channel-icons), for a server or channel group through its `i_icon_id` permission on the [Permissions](Permissions) page (which has a visual picker over this pool).
 
@@ -31,4 +31,4 @@ Every icon is a tile with its picture, its ID (`#1234567890`) and its size, newe
 Deleting removes the icon from the pool, and **cannot be undone**. If a selected icon is still assigned, the confirmation names where; deleting it anyway leaves those assignments pointing at an icon that no longer exists — the thing then simply shows no icon. Remove it from the channel or group first if you want it clean.
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 30.10.2026

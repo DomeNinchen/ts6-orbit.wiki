@@ -1,6 +1,6 @@
 # Files
 
-The **Files** page (*Content* in the navigation, admins only) is a file browser for the **channel file repositories** of a virtual server. Every channel has a file area of its own in TeamSpeak, the place the clients' *Channel Files* window shows. Here you browse it, upload to it, download from it, make folders, preview pictures, move files between channels and delete.
+The **Files** page (*Content* in the navigation, admins and server admins) is a file browser for the **channel file repositories** of a virtual server. Every channel has a file area of its own in TeamSpeak, the place the clients' *Channel Files* window shows. Here you browse it, upload to it, download from it, make folders, preview pictures, move files between channels and delete.
 
 ## What it needs
 
@@ -54,4 +54,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 30.10.2026

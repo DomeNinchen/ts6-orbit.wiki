@@ -1,6 +1,6 @@
 # Moderation
 
-Three admin-only pages deal with people behaving badly on a virtual server, or with a message that has to reach a client who is not there: **Bans** (in *Security* in the navigation), **Complaints** and **Offline Messages** (both in *Content*). They show and change what the TeamSpeak server itself keeps — nothing here is stored by the manager.
+Three pages deal with people behaving badly on a virtual server, or with a message that has to reach a client who is not there: **Bans** (in *Security* in the navigation), **Complaints** and **Offline Messages** (both in *Content*). Moderators see the ban list without adding or lifting rules, and Complaints; server admins and admins get all three in full ([Users and Roles](Users-and-Roles#what-each-role-sees)). They show and change what the TeamSpeak server itself keeps — nothing here is stored by the manager.
 
 Kicking, banning and moving people who are connected right now is on the [Clients](Clients) page; banning someone from the list of everybody the server has seen is on the [Client Database](Client-Database#banning).
 
@@ -36,4 +36,4 @@ A short hint under the page's title says the same: the list is the inbox of the 
 Listing, opening, marking as read, composing and deleting use TeamSpeak's `messagelist`, `messageget`, `messageupdateflag`, `messageadd` and `messagedel`; the nickname comes from `clientgetnamefromuid`, which needs no permission.
 
 ***
-v0.3, last edited 10.10.2026
+v0.4, last edited 30.10.2026

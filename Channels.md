@@ -1,12 +1,12 @@
 # Channels
 
-The **Channels** page shows the channel tree of the selected virtual server, with the clients sitting in each channel, and is where channels are created, copied, edited, moved and deleted. Everyone with access to the server can look at it; changing anything needs the admin role — see [Users and Roles](Users-and-Roles).
+The **Channels** page shows the channel tree of the selected virtual server, with the clients sitting in each channel, and is where channels are created, copied, edited, moved and deleted. Everyone with access to the server can look at it; changing anything needs the Server Admin or Admin role — see [Users and Roles](Users-and-Roles).
 
 ## The tree
 
 - Each channel shows its **ID** (`#12`) next to its name, nested the way TeamSpeak has them. The header counts the channels and the clients online.
 - The clients in a channel are listed under it. Query connections (this app's own among them) carry a **Query** badge, and away and muted clients are marked.
-- **Drag a channel onto another one to move it below that one.** (Admins only.)
+- **Drag a channel onto another one to move it below that one.** (Server Admin and Admin.)
 - For admins, three small buttons appear when you point at a row: copy, edit and delete.
 
 ## Creating and copying
@@ -59,4 +59,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation, and there is no undo.
 
 ***
-v0.2, last edited 09.10.2026
+v0.3, last edited 30.10.2026

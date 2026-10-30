@@ -1,6 +1,6 @@
 # Client Database
 
-The **Client Database** page (*Management* in the navigation, admins only) lists **every profile the server has ever seen**, including clients that are offline and have not been back for years. It is where you look someone up, ban or delete a profile, switch server group memberships for many people in one table, and export the lot.
+The **Client Database** page (*Management* in the navigation, admins and server admins) lists **every profile the server has ever seen**, including clients that are offline and have not been back for years. It is where you look someone up, ban or delete a profile, switch server group memberships for many people in one table, and export the lot.
 
 The people who are connected right now are on the [Clients](Clients) page.
 
@@ -84,4 +84,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 30.10.2026
