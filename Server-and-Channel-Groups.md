@@ -8,6 +8,12 @@ Two pages that manage the groups themselves — creating, deleting, membership, 
 - **Create and delete** groups. Only real, assignable groups are shown for actions — TeamSpeak's built-in **template** groups (the ones new servers are seeded from) can't be assigned to clients and are filtered out, which is why one you expect to see may be missing; see [Tips and Pitfalls](Tips-and-Pitfalls).
 - **Icons** — each group shows its actual icon, not a generic glyph.
 
+### Protected groups
+
+Every action of the web interface reaches TeamSpeak through the connection's own query login, so TeamSpeak's own "needed power" cannot protect your admins from a Moderator or Server Admin of this app. Instead, an admin can switch **Protected** on for a group (next to *Add Member* once the group is picked); a shield marks it in the list. Members of a protected group can then be kicked, banned or moved only by an admin - from the [Clients](Clients#protected-clients) page as well as from the client database. The mark belongs to that virtual server, and deleting the group removes it.
+
+No group is protected until you mark one, so mark your admin and moderator groups before giving out those roles; the role dialog in [Users and Roles](Users-and-Roles#what-each-role-sees) warns about a connection without a protected group. A Server Admin can still change group membership, so for that role the protection is a guard against mistakes rather than a hard limit.
+
 ## Channel Groups
 
 Everything above, plus a second view:
@@ -23,4 +29,4 @@ Both pages let you tick several groups with checkboxes and **delete them in one 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.1, last edited 09.10.2026
+v1.2, last edited 30.10.2026

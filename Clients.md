@@ -13,7 +13,7 @@ For people who are *not* connected at the moment — or never were again — see
 
 ## One client
 
-For admins, the **⋯** menu at the end of a row offers three things:
+The **⋯** menu at the end of a row offers up to three things, depending on the role:
 
 | Action | What it does |
 |---|---|
@@ -25,7 +25,7 @@ Both the kick and the ban act immediately and **do not ask for confirmation**. F
 
 ## Several clients at once
 
-Admins get a checkbox in front of every row. Tick some and a bar appears above the list with the number selected and four actions; **Clear** drops the selection.
+A role that may act on clients gets a checkbox in front of every row. Tick some and a bar appears above the list with the number selected and the actions that role may use; **Clear** drops the selection.
 
 | Action | What you set |
 |---|---|
@@ -38,5 +38,9 @@ A message at the end says how many clients were affected, or why it failed.
 
 A ban made here is TeamSpeak's own ban of a connected client: you choose the duration and the reason, but not which rules it creates. If you want to choose whether the ban covers the unique ID, the nickname or the last IP address, ban from the [Client Database](Client-Database#banning) instead, which offers that choice.
 
+## Protected clients
+
+A client in a server group an admin marked as **protected** ([Server and Channel Groups](Server-and-Channel-Groups#protected-groups)) can only be kicked, banned or moved by an admin. A Moderator or Server Admin gets a message naming the client instead, and nothing happens; if a selection contains such a client, the whole action is refused. Poking stays possible.
+
 ***
-v0.2, last edited 30.10.2026
+v0.3, last edited 30.10.2026

@@ -97,6 +97,7 @@
 * [The list](Clients#the-list)
 * [One client](Clients#one-client)
 * [Several clients at once](Clients#several-clients-at-once)
+* [Protected clients](Clients#protected-clients)
 
 </details>
 
@@ -133,6 +134,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-and-Channel-Groups">Server and Channel Groups</a></summary>
 
 * [Server Groups](Server-and-Channel-Groups#server-groups)
+* [Protected groups](Server-and-Channel-Groups#protected-groups)
 * [Channel Groups & By Client](Server-and-Channel-Groups#channel-groups)
 * [Export and import](Server-and-Channel-Groups#export-and-import-between-servers)
 
