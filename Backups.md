@@ -55,11 +55,11 @@ Restoring a backup on this page only replaces the manager's own database. A Team
 
 ## Downloading
 
-The download arrow gives a ZIP with the database and its description. The download link works once and only for a minute. Every download appears in the [Change Log](Change-Log), because a backup contains password hashes and encrypted credentials. Keep downloaded backups as private as the server itself.
+The download arrow gives a ZIP with the database and its description. When a [passphrase](#the-passphrase) is set, the ZIP is encrypted with it (`.zip.enc`). The download link works once and only for a minute. Every download appears in the [Change Log](Change-Log), because a backup contains password hashes and encrypted credentials. Keep downloaded backups as private as the server itself.
 
 ## Uploading a backup
 
-**Choose file** on the page takes a ZIP as the page downloads it, or a bare `.db` file, for example from another installation or one you kept elsewhere. It appears in the list as **Uploaded**, with the time it was taken when its description came along, and can then be tested and restored like any other. Anything else is refused and leaves nothing behind.
+**Choose file** on the page takes a ZIP as the page downloads it (an encrypted `.zip.enc` too, which it opens with the [passphrase](#the-passphrase) set on the page), or a bare `.db` file, for example from another installation or one you kept elsewhere. It appears in the list as **Uploaded**, with the time it was taken when its description came along, and can then be tested and restored like any other. Anything else is refused and leaves nothing behind.
 
 The largest file the page takes is set right below the button (2 GB unless you change it; 4 GB at most). A reverse proxy of your own in front of the manager has its own limit for request sizes, which has to be at least as high, or it refuses the upload before the manager sees it - the page then says so ([Deployment](Deployment#what-to-back-up)). Twice the file's size has to be free on the volume.
 
@@ -67,7 +67,27 @@ The largest file the page takes is set right below the button (2 GB unless you c
 
 On the backend's data volume, next to the database: the page's own backups in `data/backups/managed/`, the copies taken before an update one level up in `data/backups/`. Only the backend's user can read them.
 
-**A backup on the volume is gone with the volume.** It helps after a mistake or a broken update, not when the disk or the server is lost: download the ones that matter, or include the volume in your server's own backups ([Deployment](Deployment#what-to-back-up)).
+**A backup on the volume is gone with the volume.** It helps after a mistake or a broken update, not when the disk or the server is lost: let the page copy every backup to a directory outside the volume ([below](#copies-outside-the-volume)), download the ones that matter, or include the volume in your server's own backups ([Deployment](Deployment#what-to-back-up)).
+
+## Copies outside the volume
+
+Under **Copies outside the volume** you enter a **target directory**: a path inside the backend container. The manager does not create or mount it; you mount a directory of your own there (a folder on another disk, a network share), for example with a `docker-compose.override.yml` of your own next to the compose file, so the compose file of the repository and the update command stay as they are. The directory has to be writable for the backend's user, uid `1000` ([Deployment](Deployment#running-unprivileged)).
+
+Saving checks the path: it has to be absolute, outside the data volume, an existing directory, and writable. If not, the page says why and keeps the old setting; once saved, it shows whether the directory is reachable and how much is free there. Saving the field empty switches the copies off.
+
+With a target directory, every backup - manual or scheduled - is also written there as one ZIP, the same one the download gives (with its TeamSpeak snapshots, if any). The copies taken before an update stay on the volume only. The list marks a backup that has a copy with *also in the target directory*. Deleting a backup deletes its copy, and the number of scheduled backups kept and their maximum age apply in the target directory as well.
+
+If the copy fails - the directory is no longer mounted, not writable, or full - the backup on the volume is still there; the page shows a warning with the reason ([Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup)).
+
+**When the volume is lost**, start the manager fresh, set up an admin, mount the same directory and enter it (and the passphrase) on the page again. The copies whose original is gone then appear in the list as **External**: test and restore them like any other backup. Restoring brings back the old users, so the admin you just set up is gone again afterwards. The [key](#the-key) still has to be the one the backup was written with.
+
+### The passphrase
+
+A **passphrase** (at least 12 characters) set on the page encrypts the copies in the target directory and every download. Without one, both stay unencrypted. It is stored encrypted in the database and never shown again: keep it somewhere else, like the key. **Without the passphrase an encrypted backup cannot be opened**, not even by the manager.
+
+The encryption is the standard format of `openssl enc` (AES-256 with a key derived from the passphrase by PBKDF2), so a copy can be opened without the manager on any machine with OpenSSL; the page shows the command. The page itself opens encrypted files with the passphrase that is set: in the list of external copies and when uploading. A file encrypted with an earlier passphrase needs that passphrase set again first.
+
+The passphrase and the `ENCRYPTION_KEY` are two different things: the passphrase protects the file outside the server, the key the credentials inside the database. A restore needs both.
 
 ## Copies taken before an update
 
@@ -88,4 +108,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.4, last edited 29.10.2026
+v0.5, last edited 30.10.2026

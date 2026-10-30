@@ -95,6 +95,14 @@ The `ENCRYPTION_KEY` (or `JWT_SECRET`) in your `.env` has to be the one the copy
 
 **The Backups page says "Not enough free space for a backup".** A backup needs twice the database's size free on the data volume, and the message says how much is free and how much is needed. Free space on the disk, delete old backups on the page, or lower the number of scheduled backups kept. Nothing was written.
 
+**Saving the target directory for copies is refused.** The message says why: the path has to be the path **inside the container** (absolute), outside the data volume, and the directory has to exist there - a directory on the host is only visible once it is mounted into the backend container. "The backend cannot write there … it runs as uid 1000" means the mounted directory belongs to another user: give it to uid `1000` on the host.
+
+**The Backups page says a backup was written, but not copied to the target directory.** The backup is on the volume; only the copy is missing, and the warning names the reason. Usually the directory is not mounted any more (after a restart without the override file, or a network share that dropped), is full, or the stored passphrase cannot be read. Fix that and the next backup is copied again; download the one that missed if you need it outside the volume.
+
+**"The passphrase does not open this file", or "This file is encrypted".** The file was encrypted with a passphrase, and the one set on the Backups page is a different one or none. Set the passphrase the file was written with, then upload or test it again. Without that passphrase the file cannot be opened.
+
+**"The backup passphrase cannot be decrypted with the current key".** The passphrase is stored encrypted with the key, and the key changed (or a backup from another installation was restored). Enter the passphrase again on the Backups page. Until then no copies are written, rather than written unencrypted.
+
 **Test says the backup is from a newer backend version.** It was written by a newer release than the one running; an older backend cannot take it. Update first, or pick a backup from this version or an older one.
 
 **Test says the running key cannot decrypt values.** The backup was written with another `ENCRYPTION_KEY` (or `JWT_SECRET`). Restore it only together with the key it was written with.
@@ -211,4 +219,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.28, last edited 29.10.2026
+v1.29, last edited 30.10.2026
