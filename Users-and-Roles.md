@@ -13,7 +13,7 @@ Six roles, all except Admin scoped to the server connections you assign them:
 
 Every TeamSpeak action of the web interface goes through the connection's own query login, so the TeamSpeak server cannot tell the web users apart: what a role may do is decided by this app alone, and it checks every request against the role.
 
-Assign which servers a non-admin may see per user, in **Settings → Users → Server Access**. Without at least one assigned server they will see nothing after logging in.
+Assign which server connections - and which virtual servers on them - a non-admin may use per user, in **Settings → Users → Server Access** ([Server access](#server-access)). Without at least one assigned server they will see nothing after logging in.
 
 **Safety rails, enforced on the server and not merely hidden in the UI:** an admin cannot remove their own admin role, disable or delete their own account, and the last remaining active admin cannot be demoted, disabled or deleted by anyone.
 
@@ -49,6 +49,16 @@ A server connection added **without an API key** offers only the music bots and 
 * The row's buttons: **Edit** (username and display name), **Server access** (only for non-admins — an admin sees every server), **Sessions**, **Reset password** (at least 6 characters; it replaces the password at once) and **Delete**, which asks first and is permanent.
 * **Sessions** lists one entry per device or browser the account is signed in on. **Revoke** forces that device to sign in again; **Revoke All** does it for all of them. Revoking your own current session signs you out too.
 
+## Server access
+
+The **Server access** button in a user's row opens the list of server connections. Switch a connection on, then tick its **virtual servers** one by one: the account reaches only the ticked ones - their pages, the bot flows that run on them, the music bots whose voice port belongs to them and the live updates about them - and the server selector at the top offers only those. A connection with WebQuery needs at least one ticked virtual server before the dialog saves.
+
+* **A virtual server added to the connection later is not covered** until you tick it here.
+* **A connection without WebQuery** has no list of virtual servers to pick from, so access to it covers the whole connection (in practice its music bots).
+* **Access granted before this existed** first keeps covering every virtual server of its connection. Shortly after the backend starts, and every few minutes after that, it reads each connection's list of virtual servers and turns such access into the virtual servers that exist at that moment; a connection that cannot be reached is tried again later. Until then the dialog shows all of them ticked.
+
+Admins are never limited by this - they reach every connection and virtual server.
+
 ## Your own account
 
 **Settings → Account**, for every role:
@@ -74,4 +84,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.9, last edited 30.10.2026
+v0.10, last edited 31.10.2026

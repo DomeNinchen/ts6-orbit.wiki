@@ -53,11 +53,11 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 ## After the connection works
 
 1. **Create your admin account** at `/setup` — there are no default credentials by design
-2. **Add users** if others need access, with the role that fits: Server Admin, Moderator, Bot Operator, Music Operator or Viewer, each scoped to the servers you assign. See [Users and Roles](Users-and-Roles)
+2. **Add users** if others need access, with the role that fits: Server Admin, Moderator, Bot Operator, Music Operator or Viewer, each scoped to the server connections and virtual servers you assign. See [Users and Roles](Users-and-Roles)
 3. **Consider a Bot Identity** (Settings → Connections → Bot Identity) before building bot flows, so automated actions appear under their own name in TeamSpeak's logs instead of sharing yours
 4. **Enable two-factor authentication** under Settings → Account if this installation is reachable from the internet
 
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.11, last edited 30.10.2026
+v0.12, last edited 31.10.2026

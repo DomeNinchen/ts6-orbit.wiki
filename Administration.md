@@ -48,7 +48,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 
 ## Users and sessions
 
-User accounts, roles, per-server access and active-session revocation are on the [Users and Roles](Users-and-Roles) page.
+User accounts, roles, access per server connection and virtual server, and active-session revocation are on the [Users and Roles](Users-and-Roles) page.
 
 ## Runtime debug toggles
 
@@ -73,4 +73,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.8, last edited 14.10.2026
+v0.9, last edited 31.10.2026
