@@ -52,6 +52,7 @@
 
 * [What each role sees](Users-and-Roles#what-each-role-sees)
 * [Managing users](Users-and-Roles#managing-users)
+* [Changing roles and adding your own](Users-and-Roles#changing-roles-and-adding-your-own)
 * [Server access](Users-and-Roles#server-access)
 * [Your own account (password, 2FA)](Users-and-Roles#your-own-account)
 * [Single Sign-On](Users-and-Roles#setting-up-single-sign-on)
