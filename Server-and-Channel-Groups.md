@@ -22,11 +22,11 @@ Everything above, plus a second view:
 
 ## Bulk selection
 
-Both pages let you tick several groups with checkboxes and **delete them in one step**, rather than one at a time.
+Both pages let you tick several groups with checkboxes and **delete them in one step**, rather than one at a time. If some cannot be deleted, a window lists them with the reason.
 
 ## Export and import between servers
 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.2, last edited 30.10.2026
+v1.3, last edited 31.10.2026

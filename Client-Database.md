@@ -50,7 +50,7 @@ A section TeamSpeak refuses to show says *Not available (TeamSpeak refused acces
 | **Nickname** | Bans exactly this nickname, in any capitalisation. (The rule is the nickname as an anchored pattern with its special characters escaped, so it does not catch nicknames that merely contain it.) |
 | **IP address** | Bans the last known address — and so everyone else who connects from it. (Again an exact, anchored pattern.) |
 
-An item is greyed out when none of the selected profiles has a value for it (no address on record, say); if only some have none, the dialog tells you how many get no rule. **Duration:** one hour (the default), one day, one week, 30 days or permanent; the reason is optional. A message afterwards says how many rules were created and, if any failed, why.
+An item is greyed out when none of the selected profiles has a value for it (no address on record, say); if only some have none, the dialog tells you how many get no rule. **Duration:** one hour (the default), one day, one week, 30 days or permanent; the reason is optional. Afterwards a short message confirms it; if a profile got no rule or a rule failed, a window lists each one with the reason.
 
 A ban from the [Connection Journal](Connection-Journal#banning-an-address) works the other way round: it starts from an address that was seen, not from a profile.
 
@@ -58,7 +58,7 @@ A ban from the [Connection Journal](Connection-Journal#banning-an-address) works
 
 *Delete* removes the profile from the server's database **together with** its custom info, avatar, server group memberships, channel group assignments and client permissions. A client that connects again afterwards is treated as new and gets a new database ID. **That cannot be undone**, and the dialog says so.
 
-Profiles whose client is connected right now cannot be deleted; they are skipped, and the button is disabled in their row. If you delete several at once, the dialog counts how many will be skipped, and afterwards how many were deleted or failed.
+Profiles whose client is connected right now cannot be deleted; they are skipped, and the button is disabled in their row. If you delete several at once, the dialog counts how many will be skipped, and afterwards a window lists every profile that was skipped or failed, with the reason.
 
 ## Group mode
 
@@ -84,4 +84,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.2, last edited 30.10.2026
+v0.3, last edited 31.10.2026

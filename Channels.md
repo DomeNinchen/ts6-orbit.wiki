@@ -11,7 +11,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 
 ## Creating and copying
 
-- **Create Channel** takes one name per line and makes a **permanent** channel for each, at the top level of the tree. Several lines create several channels at once; if some fail, the message says how many (for example "2/3 created, 1 failed"). Everything beyond the name is set afterwards by editing the channel.
+- **Create Channel** takes one name per line and makes a **permanent** channel for each, at the top level of the tree. Several lines create several channels at once; if some fail, a window shows how many were created and lists each failed name with TeamSpeak's reason. Everything beyond the name is set afterwards by editing the channel.
 - **Use as template** (the copy button on a row) makes a new channel under the same parent, with the name you give it and the original's topic, description, codec and codec quality, client limits, channel type and needed talk power. The password, the icon and any permissions set on the channel are **not** copied.
 
 ## Editing one channel
@@ -32,7 +32,7 @@ Two settings that are easy to misread:
 
 ## Editing several channels at once
 
-Tick the boxes in front of the channels and press **Edit Selected**. You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. If some channels refuse, the message says how many were updated.
+Tick the boxes in front of the channels and press **Edit Selected**. You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. If some channels refuse, a window lists them with the reason.
 
 ## Channel icons
 
@@ -59,4 +59,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation, and there is no undo.
 
 ***
-v0.3, last edited 30.10.2026
+v0.4, last edited 31.10.2026
