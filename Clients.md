@@ -34,6 +34,8 @@ A role that may act on clients gets a checkbox in front of every row. Tick some 
 | **Ban** | The duration **in seconds** (`0` is permanent — the default is 3600, one hour) and an optional reason. |
 | **Describe** | A description of up to 200 characters, written to the *description* field of every selected client. The button stays disabled while the text is empty. |
 
+With more than one client selected, the dialog first checks the action: the button reads **Check**, and the dialog then shows how many clients would be handled and which would be skipped, and why. Nothing has happened yet at that point; the next click runs the action. If every client would be skipped, the button stays disabled. Changing the target channel of a move drops the check, so it runs again.
+
 Each selected client is handled on its own, so one that cannot be acted on does not stop the others (up to 500 clients per action). If everything went through, a short message says so; otherwise a window shows how many were done and lists every client that was skipped or failed, with the reason: no longer connected, already in the target channel, protected, or TeamSpeak's own error message.
 
 A ban made here is TeamSpeak's own ban of a connected client: you choose the duration and the reason, but not which rules it creates. If you want to choose whether the ban covers the unique ID, the nickname or the last IP address, ban from the [Client Database](Client-Database#banning) instead, which offers that choice.
@@ -43,4 +45,4 @@ A ban made here is TeamSpeak's own ban of a connected client: you choose the dur
 A client in a server group an admin marked as **protected** ([Server and Channel Groups](Server-and-Channel-Groups#protected-groups)) can only be kicked, banned or moved by an admin. A Moderator or Server Admin gets a message naming the client instead, and nothing happens; in a selection, such a client is skipped and listed as protected in the result window, while the others are handled. Poking stays possible.
 
 ***
-v0.4, last edited 31.10.2026
+v0.5, last edited 31.10.2026

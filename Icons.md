@@ -28,7 +28,7 @@ Every icon is a tile with its picture, its ID (`#1234567890`) and its size, newe
 
 ## Deleting
 
-Deleting removes the icon from the pool, and **cannot be undone**. If a selected icon is still assigned, the confirmation names where; deleting it anyway leaves those assignments pointing at an icon that no longer exists — the thing then simply shows no icon. Remove it from the channel or group first if you want it clean. If some icons of a selection cannot be deleted, a window lists them with the reason; the others are deleted.
+Deleting removes the icon from the pool, and **cannot be undone**. If a selected icon is still assigned, the confirmation names where; deleting it anyway leaves those assignments pointing at an icon that no longer exists — the thing then simply shows no icon. Remove it from the channel or group first if you want it clean. When several icons are selected, the confirmation first checks them (**Check**): it shows how many would be deleted and which would be skipped, for example an icon that is no longer in the pool; the next click deletes. If some icons of a selection cannot be deleted, a window lists them with the reason; the others are deleted.
 
 ***
-v0.3, last edited 31.10.2026
+v0.4, last edited 31.10.2026
