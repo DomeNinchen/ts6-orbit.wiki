@@ -58,7 +58,7 @@ A ban from the [Connection Journal](Connection-Journal#banning-an-address) works
 
 *Delete* removes the profile from the server's database **together with** its custom info, avatar, server group memberships, channel group assignments and client permissions. A client that connects again afterwards is treated as new and gets a new database ID. **That cannot be undone**, and the dialog says so.
 
-Profiles whose client is connected right now cannot be deleted; they are skipped, and the button is disabled in their row. If you delete several at once, the dialog counts how many will be skipped and first checks the deletion (**Check**), which also catches a client that connected in the meantime; the next click deletes, and afterwards a window lists every profile that was skipped or failed, with the reason.
+Profiles whose client is connected right now cannot be deleted; they are skipped, and the button is disabled in their row. If you delete several at once, the dialog counts how many will be skipped and first checks the deletion (**Check**), which also catches a client that connected in the meantime; the next click deletes. From a set number of profiles at once (10 by default) a backup with a snapshot of the virtual server is taken first; below it the dialog shows the last one and offers **Back up now** ([Backups](Backups#before-a-deletion)). Afterwards a window lists every profile that was skipped or failed, with the reason.
 
 ## Group mode
 
@@ -84,4 +84,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.4, last edited 31.10.2026
+v0.5, last edited 31.10.2026

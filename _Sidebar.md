@@ -283,6 +283,7 @@
 * [Backing up now](Backups#backing-up-now)
 * [The schedule](Backups#the-schedule)
 * [TeamSpeak snapshots](Backups#teamspeak-snapshots)
+* [Before a deletion](Backups#before-a-deletion)
 * [Testing a backup](Backups#testing-a-backup)
 * [Downloading](Backups#downloading)
 * [Where the backups are](Backups#where-the-backups-are)

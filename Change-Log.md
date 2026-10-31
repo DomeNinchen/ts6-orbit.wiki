@@ -48,7 +48,7 @@ For these changes the row also says what was there before and what it is now, un
 
 **When the read does not work** - the server does not answer within 3 seconds, or refuses - the change goes ahead anyway, and its row says that the state before could not be read, and why.
 
-**Bulk actions.** Moving, kicking, banning or describing several online clients, banning or deleting several client-database profiles, and deleting several icons each make **one** row for the whole action. Under *Before / after* it says how many targets were done, skipped or failed, and lists the targets with their result and reason (the first 100, failed ones first). The **Check** before such an action changes nothing and leaves no row; a check the manager refuses (missing right, invalid input) is recorded like any refused request.
+**Bulk actions.** Moving, kicking, banning or describing several online clients, banning or deleting several client-database profiles, and deleting several icons each make **one** row for the whole action. Under *Before / after* it says how many targets were done, skipped or failed, and lists the targets with their result and reason (the first 100, failed ones first). The **Check** before such an action changes nothing and leaves no row; a check the manager refuses (missing right, invalid input) is recorded like any refused request. A deletion that went ahead after its backup failed ([Backups](Backups#before-a-deletion)) carries `skipBackup: true` in the values sent; **Back up now** in a delete dialog is a row of its own, area `bulk-backup`.
 
 Secrets stay out here as well: a password field reads `(changed)` on both sides, a deleted privilege key or temporary password is kept without it, and very long values keep only their length. Changes to the app's own data (accounts, roles, server access, connections, app settings) have no before/after.
 
@@ -99,4 +99,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.7, last edited 31.10.2026
+v0.8, last edited 31.10.2026

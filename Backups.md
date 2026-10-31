@@ -44,6 +44,16 @@ Switch on **Include TeamSpeak snapshots** (off by default) and every backup - ma
 
 Restoring a backup on this page only replaces the manager's own database. A TeamSpeak snapshot is put back separately, on the Server Maintenance page, because that changes the TeamSpeak server itself.
 
+## Before a deletion
+
+Some deletions are backed up automatically first: deleting a [server or channel group](Server-and-Channel-Groups#bulk-selection), a [channel](Channels#deleting), or many [client-database profiles](Client-Database#deleting) at once. Such a backup holds the database plus a snapshot of **that one virtual server**, whether or not *Include TeamSpeak snapshots* is on. It is listed as **Before deletion**, and the newest 10 of them stay, counted apart from the scheduled ones. When the page deletes several groups at once, they share one backup.
+
+From how many profiles on the backup is automatic is set on the card **Backup before deletions** (10 by default). Below that number the delete dialog shows the last backup that holds a snapshot of this server, with a **Back up now** button. Anyone allowed to run the deletion may use it; it only makes a backup of this kind.
+
+If the backup fails, for example because the account the manager connects with may not take snapshots, nothing is deleted. The dialog shows the reason and offers **Delete without a backup**, which the [Change Log](Change-Log) records. A backup without the server's snapshot is not kept, since it could not bring anything back.
+
+What it can bring back: deleted groups, channels and profiles, by putting the snapshot back on the [Server Maintenance](Server-Maintenance#snapshots) page. That replaces the **whole** virtual server with the state at the time of the backup, and channels get new IDs, so it is a way back after a mistake, not an undo button. Bans, icons, kicks and moves are not in a snapshot, so those actions have no backup step.
+
 ## Testing a backup
 
 **Test** checks a backup the way a restore would, on a throwaway copy, without replacing anything:
@@ -108,4 +118,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.5, last edited 30.10.2026
+v0.6, last edited 31.10.2026

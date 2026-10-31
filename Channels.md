@@ -56,7 +56,7 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 
 ## Deleting
 
-The delete button asks for confirmation, and there is no undo.
+The delete button asks for confirmation, and there is no undo. Before the channel goes, the manager takes a backup with a snapshot of the virtual server; putting that snapshot back can restore the channel, but it replaces the whole virtual server ([Backups](Backups#before-a-deletion)).
 
 ***
-v0.4, last edited 31.10.2026
+v0.5, last edited 31.10.2026
