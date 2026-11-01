@@ -69,6 +69,7 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 The containers run as unprivileged users ([Deployment](Deployment#running-unprivileged)); what used to work because everything ran as root can show up like this:
 
 - **The backend stops right at the start with `unable to open database file`** (or `permission denied` / `EACCES` in its log). The data directory is not writable for uid `1000`: a bind mount, a compose file of your own without the `volume-init` service, or a backup that was copied back in as root. Give the directory to `1000:1000` once. The named volumes of the compose files in the repository are handled by `docker compose up` itself.
+- **The backend restarts again and again, and its log shows `Cannot read package config /app/package.json: permission denied`.** Files in the checkout on the server are readable by their owner only - a restrictive umask, or a tool that wrote them that way - and images built before backend 2.88.2 took those modes over. Update as usual (pull, then rebuild): the images now make everything they take from the checkout readable. On an older version, give the checkout's files read permission for everyone and rebuild.
 - **`docker compose up` fails with a YAML error (`could not find expected ':'`) right after the update's `git pull`.** You had changed the frontend's port mapping (or another line the update touched) in `docker-compose.yml`. `git pull --autostash` reports the conflict but ends without an error and leaves conflict markers in the file; nothing was stopped or changed. [Deployment](Deployment#running-unprivileged) says how to resolve it.
 - **A reverse proxy or Coolify answers 502 after the update.** It still talks to the frontend container on port 80; nginx there listens on 8080 now. Change the port in the proxy's target or in Coolify's domain setting for the frontend. A proxy that talks to the published port 3000 is not affected.
 - **The "cookies stopped working" banner appears, or YouTube downloads fail, right after the update, and the cookies come from a file mounted through `YT_COOKIE_FILE`.** yt-dlp ends such a run with a `PermissionError` on that file when uid `1000` cannot write it (it rewrites the file after every run), even though the download itself worked. Make the file writable for uid `1000`, or upload the cookies under **Settings → YouTube** instead.
@@ -219,4 +220,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.29, last edited 30.10.2026
+v1.30, last edited 01.11.2026
