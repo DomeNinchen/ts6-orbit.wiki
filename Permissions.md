@@ -46,7 +46,7 @@ Note that skip does **not** protect against Tier 5 (Client in Channel) — the d
 
 ## The Permissions page
 
-Five tabs correspond to the five layers above, plus two tools that work across all of them. Admins get a third one, [Automatic Groups](#automatic-groups), which works differently from everything else on the page.
+Five tabs correspond to the five layers above, plus three tools that work across all of them. Admins get a third one, [Automatic Groups](#automatic-groups), which works differently from everything else on the page.
 
 ### Editing one entity
 
@@ -90,6 +90,25 @@ Pick a client **and** a channel, and see every permission that applies to them t
 
 Where several layers grant the same permission, the winning one is highlighted and the losing sources stay listed, struck through with their values. That is deliberate: TeamSpeak reports every contributing layer but never tells you which one it actually used, and there is no command that reveals the effective value for another client. The winner is therefore calculated here, following the tier rules above — so the raw sources stay visible for you to check.
 
+### Why?
+
+Answers one concrete question: *can this client do this to that client?* Pick who acts, the action and the target; both can be online or only in the client database.
+
+Actions: kick from the server or from the channel, ban (with a duration), move (with a destination channel), poke, send a private message, add to or remove from a server group.
+
+The answer is **Allowed**, **Denied** or **Not possible** (for example kicking someone who is offline, or adding someone to a group they are already in). Below it, every check TeamSpeak makes for that action is listed with both numbers — the power of the one who acts and the power the target asks for — the channel each value was read in, and the entry that sets it: which server group, which channel group in which channel, a client permission and so on. Click an entry to open it in the editor. A failed check comes with a suggestion of what to raise and where; nothing is changed from here, the editor stays the place to do that.
+
+What the check follows, all measured on a TeamSpeak 6 server:
+
+* **Equal is enough.** An action passes when the power is at least the needed power; a value that is not set counts as 0.
+* **The channel matters.** Kicking, banning, poking or messaging a connected client reads the power of the one who acts *in the target's channel*, so a channel group or channel permission elsewhere does not help. Moving needs the power in the target's channel *and* in the destination. Server group changes and banning someone who is offline read it in the acting client's own channel.
+* **Group changes need a second power.** Adding or removing a group member also compares the client permission modify power with what the target asks for.
+* **Bans have a time limit.** The maximum ban time must cover the duration you picked; a permanent ban needs it set to -1. Banning someone who is offline needs the permission to create bans instead of the ban power.
+* **Not judged:** whether the one who acts may also join the destination channel of a move (join power, permanent or temporary channel rights). TeamSpeak checks that too; the answer reminds you of it.
+* **Offline actor:** someone who is not connected is checked for the server's default channel, where a new connection usually starts. Values that only apply in another channel are not included, and the answer says so.
+
+This is about permissions *inside TeamSpeak*. Whether a user of this web interface may kick or ban through it is a separate matter: see [Users and Roles](Users-and-Roles). Anyone who can open the Permission Overview can use this tab.
+
 ### Automatic Groups
 
 **Admins only.** This is the one mode that does not edit a single entity: it adds permissions to, or removes them from, a whole kind of server group at once, on every virtual server of the TeamSpeak instance. It is TeamSpeak's own `servergroupautoaddperm` and `servergroupautodelperm`.
@@ -130,4 +149,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.7, last edited 06.10.2026
+v0.8, last edited 03.11.2026

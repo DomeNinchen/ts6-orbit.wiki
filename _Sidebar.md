@@ -127,6 +127,7 @@
 * [Compare](Permissions#compare)
 * [Find Permission](Permissions#find-permission)
 * [Permission Overview](Permissions#permission-overview)
+* [Why?](Permissions#why)
 * [Automatic Groups](Permissions#automatic-groups)
 * [Export and import groups](Permissions#exporting-and-importing-groups)
 
