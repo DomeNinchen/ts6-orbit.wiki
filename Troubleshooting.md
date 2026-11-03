@@ -19,10 +19,14 @@ Almost every section below is quicker to diagnose with ServerQuery Debug on.
 
 ## The connection won't establish
 
-The clearest signal is **Settings → Connections → Test Connection**, which now shows the real reason, not just success/fail. Match it to one of these:
+The clearest signal is **Settings → Connections → Test**. It names the cause in plain words with what to do about it, and shows the technical detail (the error code) below; a successful test shows the TeamSpeak version and the response time. The causes it tells apart:
 
 - **`ECONNREFUSED`, or "connection refused / reset".** Nothing is listening where the manager is looking. Three usual causes: **WebQuery isn't enabled** on the TeamSpeak server, the **port is wrong** (WebQuery defaults to `10080`, not the client port `9987`), or **"Host" isn't reachable from inside the backend container**. That last one catches almost everyone running in Docker: `localhost` means the backend container itself, not your TeamSpeak server — see [Setup](Setup-Same-Machine) and [Tips and Pitfalls](Tips-and-Pitfalls#connections).
 - **"invalid apikey" (error 5122).** The stored API key is wrong or has been rotated. Re-copy it from the TeamSpeak server and save it again. The server itself being up doesn't mean the key still matches — keys change independently.
+- **"No answer (timeout)".** Nothing came back within 15 seconds: a firewall, a missing port forwarding or a cloud security group drops the packets on the way. Check that the WebQuery port is open from the manager's host to the TeamSpeak server.
+- **"The server closed the connection at once" (`ECONNRESET`).** TeamSpeak gives the same answer to several different problems, so check them in turn: the **HTTPS switch does not match the port** (HTTP sent to the HTTPS port or the other way round), the manager's address is on the server's **query deny list**, or the server's **query flood protection** blocked the address for a moment. Putting the manager on the **query IP allowlist** exempts it from the flood protection.
+- **Certificate problems (HTTPS only).** "Does not match the host name": enter the name the certificate was issued for as the host, not an IP address. "Not trusted": the certificate comes from your own or an unknown authority; use a publicly trusted one, or allow self-signed certificates ([Configuration](Configuration)). "Expired": renew it and restart TeamSpeak, which reads the certificate only when it starts.
+- **"The answer did not come from TeamSpeak's WebQuery".** Something else answers on that port, usually a reverse proxy or another service. Check the port.
 - **The connection is accepted, then immediately reset, and TeamSpeak logs nothing.** The server's **query IP allowlist** is rejecting the manager's address. A connection arriving through Docker's published-port NAT appears to come from the Docker bridge gateway (typically `172.17.0.1`), not `127.0.0.1`, and the server drops it before it gets anywhere. Add the manager's real source range to the allowlist — this is covered in detail for both local and remote setups in [Setup: elsewhere / rented](Setup-Remote-or-Hosted#4-add-the-manager-to-the-query-ip-allowlist).
 - **"The query connection for this server is not active".** The manager answers this (HTTP 409) when a page or a bot flow action needs WebQuery on a connection that has none: the connection is **disabled**, or it was added **without an API key**. For a connection without a key the pages that need WebQuery are hidden in the sidebar, so you meet the message through a bookmark or a flow action. Enter the key under Settings → Connections → Edit, or enable the connection. Music bots keep working without a key ([what differs](Music-Bots#on-a-connection-without-webquery)).
 - **`ENOTFOUND` / DNS errors.** The hostname doesn't resolve from inside the container. Use an address the backend can actually resolve, or the container's gateway. A music bot reports the same thing as "Cannot resolve TeamSpeak server host" ([see below](#a-music-bot-wont-connect-or-play)).
@@ -220,4 +224,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.30, last edited 01.11.2026
+v1.31, last edited 03.11.2026
