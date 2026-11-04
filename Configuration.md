@@ -43,7 +43,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 
 > Looking for the stream's resolution, frame rate, bitrate or volume? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
 
-These are tuning knobs — none are required for a working setup. Defaults below are the sidecar's own built-in fallbacks, read from `packages/sidecar/main.go`. The shipped `docker-compose.yml` raises `VIDEO_QUEUE_SIZE` and `AUDIO_QUEUE_SIZE` to `8192`/`16384`, sized for the server this fork was tuned against rather than as a hard requirement.
+These are tuning knobs — none are required for a working setup, except `ICE_ANNOUNCE_IPS` when the manager runs on a home server or behind NAT. Defaults below are the sidecar's own built-in fallbacks, read from `packages/sidecar/main.go`. The shipped `docker-compose.yml` raises `VIDEO_QUEUE_SIZE` and `AUDIO_QUEUE_SIZE` to `8192`/`16384`, sized for the server this fork was tuned against rather than as a hard requirement.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -52,6 +52,7 @@ These are tuning knobs — none are required for a working setup. Defaults below
 | `SIDECAR_DEBUG_LOGS` | unset (off) | Set to `1` for verbose per-packet debug logging |
 | `STUN_SERVERS` | built-in public list | Comma-separated STUN server URLs, overriding the default list |
 | `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` | `50000` / `50100` | Fixed UDP port range for WebRTC ICE candidates, so it can be firewalled explicitly. Must match the published Docker port range. |
+| `ICE_ANNOUNCE_IPS` | unset | Comma-separated extra addresses the sidecar offers to viewers (sidecar 2.2.0 and later). In a container it only knows its container IP and, through STUN, the router's public IP; viewers on the same network as the host reach neither. Set the host's LAN IP here in `.env`. A server whose public IP sits on its own network card does not need it. |
 | `VIDEO_QUEUE_SIZE` | `1024` (compose: `8192`) | Video RTP queue between the UDP reader and the pacing goroutine |
 | `AUDIO_QUEUE_SIZE` | `2048` (compose: `16384`) | Audio RTP queue |
 | `VIDEO_RTP_READ_BUFFER` | `4194304` (4 MiB) | OS-level UDP socket read buffer for the video port |
@@ -85,4 +86,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.21, last edited 23.10.2026
+v0.22, last edited 04.11.2026

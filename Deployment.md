@@ -10,6 +10,8 @@ That is UDP traffic and cannot pass through an HTTP reverse proxy. It needs its 
 
 The port range is configurable via `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` (see [Configuration](Configuration)), but the published Docker ports and those variables must always agree. Nothing else of the sidecar is published: its HTTP API (port `9800`) is an internal interface of the stack, so the compose file leaves it inside the Docker network - do not add a `9800` mapping to your own copy. After an update, `docker port ts6-sidecar` should list only `udp` lines.
 
+On a home server or behind NAT, open ports are not enough: the sidecar also has to announce an address the viewers can reach. Set `ICE_ANNOUNCE_IPS` to the host's LAN IP ([Configuration](Configuration#sidecar-video-streaming)); otherwise the stream shows as live but stays black.
+
 ## Coolify
 
 Use [`docker-compose.coolify.yml`](https://github.com/DomeNinchen/ts6forkmanager/blob/main/docker-compose.coolify.yml) as a starting point. The differences from the standard compose file:
@@ -169,4 +171,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.18, last edited 30.10.2026
+v0.19, last edited 04.11.2026
