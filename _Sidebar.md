@@ -190,6 +190,7 @@
 * [Flow control](Bot-Flows#flow-control)
 * [Placeholders and expressions](Bot-Flows#placeholders-and-expressions)
 * [Template gallery](Bot-Flows#the-template-gallery)
+* [Testing a flow](Bot-Flows#testing-a-flow)
 * [Watching a flow run](Bot-Flows#watching-a-flow-run)
 * [When the backend restarts](Bot-Flows#when-the-backend-restarts)
 

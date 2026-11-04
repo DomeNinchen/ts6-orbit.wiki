@@ -21,7 +21,7 @@ Only event and command triggers need SSH, because those are the live server-side
 
 ### Calling a webhook
 
-A webhook trigger has a path, an HTTP method (or "any") and a secret. The URL is the manager's address followed by `/api/bots/webhook/` and the path; the caller sends the secret in an `X-Webhook-Secret` header (a `secret` query parameter works too, but ends up in proxy logs). A trigger without a secret never fires. Several flows may share one path; a call then starts every one of them whose secret matches.
+A webhook trigger has a path, an HTTP method (or "any") and a secret. The URL is the manager's address followed by `/api/bots/webhook/` and the path; the caller sends the secret in an `X-Webhook-Secret` header (a `secret` query parameter works too, but ends up in proxy logs). Either way the secret is not part of the event data: `{{event.webhook_query}}` holds only the other query parameters. A trigger without a secret never fires. Several flows may share one path; a call then starts every one of them whose secret matches.
 
 What the caller gets back:
 
@@ -67,6 +67,8 @@ Any text field in a node can contain `{{...}}` placeholders, resolved when the f
 
 Placeholders take a pipe **filter**: `{{...|uptime}}` formats a seconds count as `2d 3h 40m`, `{{...|round}}` and `{{...|floor}}` for numbers.
 
+A placeholder that finds nothing — a field the event does not carry, a typo in the path — becomes empty text, without an error. The [flow test](#testing-a-flow) lists every placeholder with its value and marks the empty ones, so check a new flow there before switching it on.
+
 **Condition** nodes use expression syntax (not placeholders) with these helpers: `contains`, `startsWith`, `endsWith`, `lower`, `upper`, `length`, `split`, plus two specific to this app — `hasGroup(clientGroups, groupId)` to test group membership, and `count(value)` to count the **rows** of a stored WebQuery result (a plain string length or `.length` would give the wrong answer on an array of row objects).
 
 ## Bot Identity
@@ -85,6 +87,26 @@ New flows can start from a ready-made template you then adjust — a much faster
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
+
+## Testing a flow
+
+**Test** in the flow editor's toolbar opens a side panel that runs the flow on a sample event and shows what it would do — without changing anything on the server. It runs the flow exactly as it is in the editor: unsaved edits included, and whether the flow is switched on or not.
+
+- **Pick the trigger** (when the flow has several) and **fill in the sample event**: field/value pairs for event and chat-command triggers (the usual fields such as the client ID, database ID and nickname are already listed), body, query and method for a webhook, nothing for a timer. **Use last real run** fills them from the newest real execution of that trigger type.
+- The sample goes through the same checks as a real event. If the trigger would ignore it — a filter that does not match, a message that is not this command, a command bound to another channel — the test says so and runs nothing.
+- **The result** is a list of the steps in the order they ran: which branch each condition took (and the error text when an expression could not be evaluated — such a condition counts as false), every placeholder with its value (empty ones highlighted), and for every action what it would have done. Below that: flow variables before and after, and the temp values at the end. Clicking a step jumps to its node; on the canvas, visited nodes carry their step numbers, unreached ones are dimmed and the connections taken are highlighted.
+
+What a test does and does not do:
+
+- **Reads are real.** Commands that only read (client list, channel list, group members, server info …) go to the server, so loops and conditions work on real data. A test makes at most 50 such queries and stops with a clear message beyond that — every query counts towards TeamSpeak's flood protection.
+- **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
+- **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
+- **Music bots are not touched**; the test shows what each voice action would tell which bot.
+- **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
+- **A Delay is not waited for**; the test notes how long it would wait and goes on. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
+- **A test leaves no trace**: no entry in the execution list, no log rows, no stored variables. Animated Channel nodes run on their own timer once the flow is on, so a test only notes them.
+
+Testing needs the same right as editing flows. The same test is available to scripts as `POST /api/bots/<id>/test`.
 
 ## Watching a flow run
 
@@ -113,4 +135,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.7, last edited 24.10.2026
+v1.8, last edited 04.11.2026

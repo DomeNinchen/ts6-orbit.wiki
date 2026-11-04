@@ -22,6 +22,8 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 
 **A newly created flow is disabled.** Every flow — whether built from scratch or from a template — starts inactive and has to be switched on. If a brand-new flow "does nothing", check this first.
 
+**A placeholder with a typo is silently empty.** `{{event.client_nickame}}` does not fail, it just becomes nothing — a message goes out with a gap, a Move gets no channel. Run the flow through [Test](Bot-Flows#testing-a-flow) before switching it on: it lists every placeholder and marks the empty ones, without changing anything on the server.
+
 **A WebQuery "Store As" result is a list, even for single-row commands.** Commands like `clientinfo` or `serverinfo` return one row, but the stored value is still an array. Read the first entry: `{{temp.name.0.field}}`, not `{{temp.name.field}}`. A flow built before this behaviour changed will render blank until the `.0.` is added.
 
 **Use `hasGroup()` rather than `contains()` for group IDs.** `contains()` is a plain substring match, so checking for group "1" also matches a client in groups "10" or "21". `hasGroup(csv, id)` compares IDs properly.
@@ -55,4 +57,4 @@ Things that look like bugs but aren't, and behaviour that is genuinely surprisin
 **Check Settings → Debug when something silently does nothing.** Runtime toggles for ServerQuery, voice bot and rank check logging can be switched on without a restart or an environment variable, and they show exactly which commands are being sent and what came back.
 
 ***
-v0.8, last edited 24.10.2026
+v0.9, last edited 04.11.2026
