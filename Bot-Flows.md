@@ -67,6 +67,26 @@ Any text field in a node can contain `{{...}}` placeholders, resolved when the f
 
 Placeholders take a pipe **filter**: `{{...|uptime}}` formats a seconds count as `2d 3h 40m`, `{{...|round}}` and `{{...|floor}}` for numbers.
 
+### What each event carries
+
+Which `{{event.…}}` fields exist depends on the event. Measured on TeamSpeak 6 (beta 13.1):
+
+| Event | Fields a flow gets |
+|---|---|
+| Client Connected | `clid`, `client_database_id`, `client_nickname`, `client_unique_identifier`, `client_servergroups`, `client_type`, `ctid` (the channel joined), `client_country` and about 30 more client properties — **no IP address** |
+| Client Disconnected | `clid`, `cfid`, `ctid`, `reasonid`, `reasonmsg` — no nickname, no database ID |
+| Client Moved | `clid`, `cfid` (from), `ctid` (to), `reasonid`, `invokerid`, `invokername`, `invokeruid` |
+| Server Edited | `invokerid`, `invokername`, `invokeruid` and every changed setting under its own name |
+| Channel Edited | `cid`, `reasonid`, invoker fields and every changed setting under its own name |
+| Channel Created | `cid`, `cpid` (parent), `channel_name`, `channel_order`, the flags that were set, invoker fields |
+| Channel Deleted | `cid`, invoker fields |
+| Channel Moved | `cid`, `cpid`, `order`, `reasonid`, invoker fields |
+| Channel Description / Password Changed | `cid` only |
+| Text Message | `msg`, `targetmode`, `invokerid`, `invokername`, `invokeruid` — the sender is the invoker, there is no `clid` |
+| Privilege Key Used | not measured |
+
+A chat command arrives as a text message; its trigger adds `command_name`, `command_args` (and the split forms) and sets `clid` to the sender. What an event does not carry has to be looked up — for a client who left, for example, a WebQuery action can only find what is still stored about them.
+
 A placeholder that finds nothing — a field the event does not carry, a typo in the path — becomes empty text, without an error. The [flow test](#testing-a-flow) lists every placeholder with its value and marks the empty ones, so check a new flow there before switching it on.
 
 **Condition** nodes use expression syntax (not placeholders) with these helpers: `contains`, `startsWith`, `endsWith`, `lower`, `upper`, `length`, `split`, plus two specific to this app — `hasGroup(clientGroups, groupId)` to test group membership, and `count(value)` to count the **rows** of a stored WebQuery result (a plain string length or `.length` would give the wrong answer on an array of row objects).
@@ -92,9 +112,11 @@ The templates are laid out as a reference for building your own: the main path r
 
 **Test** in the flow editor's toolbar opens a side panel that runs the flow on a sample event and shows what it would do — without changing anything on the server. It runs the flow exactly as it is in the editor: unsaved edits included, and whether the flow is switched on or not.
 
-- **Pick the trigger** (when the flow has several) and **fill in the sample event**: field/value pairs for event and chat-command triggers (the usual fields such as the client ID, database ID and nickname are already listed), body, query and method for a webhook, nothing for a timer. **Use last real run** fills them from the newest real execution of that trigger type.
-- The sample goes through the same checks as a real event. If the trigger would ignore it — a filter that does not match, a message that is not this command, a command bound to another channel — the test says so and runs nothing.
+- **Pick the trigger** (when the flow has several) and **fill in the sample event**: field/value pairs for event and chat-command triggers — the form starts with the main fields the chosen event really carries (see [What each event carries](#what-each-event-carries)) and suggests the others as you type a field name —, body, query and method for a webhook, nothing for a timer. **Use last real run** fills them from the newest real execution of that trigger type.
+- The sample goes through the same checks as a real event. Each filter of an event trigger is listed as matching or not, with the sample's value. If the trigger would ignore the sample — a filter that does not match, a message that is not this command, a command bound to another channel — the test says so and runs nothing.
 - **The result** is a list of the steps in the order they ran: which branch each condition took (and the error text when an expression could not be evaluated — such a condition counts as false), every placeholder with its value (empty ones highlighted), and for every action what it would have done. Below that: flow variables before and after, and the temp values at the end. Clicking a step jumps to its node; on the canvas, visited nodes carry their step numbers, unreached ones are dimmed and the connections taken are highlighted.
+- **Testing the other branch:** each condition in the result offers **Test as true** / **Test as false**. The test runs again with that condition taking the chosen branch whatever its expression says (it is still evaluated, so an error in it stays visible); such a step is marked *forced*, and **Reset all** goes back to the expressions. A forced condition inside a loop takes that branch in every pass.
+- **Animated channels:** every Animated Channel node of the flow — whichever trigger you test — shows the channel names one cycle would set, as of now (time placeholders filled in). A name that would consist only of spaces is skipped by TeamSpeak's rules; the preview marks it.
 
 What a test does and does not do:
 
@@ -104,7 +126,7 @@ What a test does and does not do:
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
 - **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
 - **A Delay is not waited for**; the test notes how long it would wait and goes on. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
-- **A test leaves no trace**: no entry in the execution list, no log rows, no stored variables. Animated Channel nodes run on their own timer once the flow is on, so a test only notes them.
+- **A test leaves no trace**: no entry in the execution list, no log rows, no stored variables. Animated Channel nodes run on their own timer once the flow is on; a test only previews their names and renames nothing.
 
 Testing needs the same right as editing flows. The same test is available to scripts as `POST /api/bots/<id>/test`.
 
@@ -135,4 +157,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.8, last edited 04.11.2026
+v1.9, last edited 04.11.2026
