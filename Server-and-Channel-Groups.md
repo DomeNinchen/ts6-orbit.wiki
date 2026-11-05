@@ -14,6 +14,21 @@ Every action of the web interface reaches TeamSpeak through the connection's own
 
 No group is protected until you mark one, so mark your admin and moderator groups before giving out those roles; the role dialog in [Users and Roles](Users-and-Roles#what-each-role-sees) warns about a connection without a protected group. A Server Admin can still change group membership, so for that role the protection is a guard against mistakes rather than a hard limit.
 
+### Temporary memberships
+
+A client can be put into a server group **until a deadline** - VIP for 30 days, a trial for a week. TeamSpeak itself has no expiry for a membership, so the manager keeps the deadline and takes the group away again once it has passed. It needs the same right as giving a group for good.
+
+- **Giving a group for a limited time:** in *Add Member*, use **Temporary** instead of *Add* next to the client. The deadline is either **for** a number of minutes, hours or days, or **until** a date and time in your own time zone; the dialog shows when it ends. It can lie between one minute and five years ahead. "30 days" means 30 x 24 hours, so a change to or from daylight saving time does not move it.
+- **A member who is already in the group** gets a deadline with **Set deadline** next to their name. The dialog says so plainly: the existing membership then ends with the deadline. Giving the group "for a limited time" to someone who is already a permanent member is refused, so a deadline never removes a membership by surprise.
+- **The Temporary tab** lists every running deadline of the virtual server: who, which group, given when and by whom, when it ends (in your time zone) and how long is left, plus its state. Members with a deadline show it in the member list too, and the [Client Database](Client-Database) marks them with a clock.
+- **Change** moves the deadline: *extend by* adds to the current end while it still lies ahead, or counts from now once it has passed (the dialog shows both dates and which one applies); *until* sets a new end, also an earlier one. **Make permanent** drops the deadline and leaves the client in the group. **Remove now** takes the group away at once.
+- **When the time is up**, the group is removed within a minute - also when the backend was stopped or restarting at that moment: anything that ran out in the meantime is removed right after the next start. The removal appears in the [Change Log](Change-Log) as a change by *system*.
+- **If it cannot be removed**, the entry stays open and says why, and the manager tries again with growing pauses (from 30 seconds up to 30 minutes, so TeamSpeak's flood protection is not provoked). *Waiting for connection* means the server connection is switched off or unreachable. *Error* means TeamSpeak refused, usually because the connection that gave the group lacks the power to remove members from it (`i_group_member_remove_power` against the group's needed power) - which happens when a powerful group such as an admin group is given for a limited time. Raise the power and the next try (or *Remove now*) succeeds.
+- **The same connection removes it that gave it**, and before removing, the manager checks that the client's database entry still belongs to the same identity. If the client is no longer in the group (removed by hand, in the TeamSpeak client or another tool), the group or the client's database entry is gone, or the entry now belongs to someone else, nothing is removed and the entry ends as *Already removed*. Changes made outside the manager are only noticed at that moment; the list does not follow them live.
+- **History:** ended entries (removed, already removed, made permanent) stay under *History* for 90 days; an admin can change that number there. Deleting a group here also deletes its deadlines.
+
+Only server groups can be temporary; channel groups cannot.
+
 ## Channel Groups
 
 Everything above, plus a second view:
@@ -29,4 +44,4 @@ Both pages let you tick several groups with checkboxes and **delete them in one 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.4, last edited 31.10.2026
+v1.5, last edited 05.11.2026

@@ -115,7 +115,7 @@ What happens then:
 4. A backup from an older version is brought up to date by the migrations. If they fail, the state from before is put back automatically and the page says so.
 5. **Everybody is signed out** - you too - and devices remembered for two-factor sign-in are forgotten, because the sessions of the replaced state must not come back.
 
-Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
+Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. [Temporary group memberships](Server-and-Channel-Groups#temporary-memberships) come back as the backup knew them, while the groups themselves live on the TeamSpeak server: a deadline that ran out since the backup is removed right after the start, and a deadline given after the backup is no longer known, so that client keeps the group until you remove it or set a new deadline. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.6, last edited 31.10.2026
+v0.7, last edited 05.11.2026

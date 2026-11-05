@@ -13,7 +13,7 @@ TeamSpeak hands the profiles over in blocks, and so does the page: it loads the 
 - **Click a row** to open its profile; **⋯** at the end of a row offers *Details*, *Ban* and *Delete*.
 - **Refresh** reloads the list and the ban list.
 
-**The status column** carries up to two marks: a red ban symbol on a profile that an active ban rule covers (the whole row is tinted red too), and a green dot on a profile that is **connected right now**. Hover for the explanation. Whether a ban rule covers a profile is worked out by the page from the server's ban list, the way TeamSpeak 6 evaluates it: a rule can name a unique ID (compared exactly), a nickname and an address (both patterns that must match the *whole* value, ignoring capitalisation), and when it names several of them **all** must match. A rule that also names a myTeamSpeak ID can only be judged by the server, so the page does not mark such a rule's profiles.
+**The status column** carries up to three marks: a clock on a profile with a running [temporary group membership](Server-and-Channel-Groups#temporary-memberships) (hover for the group and its end; only for users who may manage group members), a red ban symbol on a profile that an active ban rule covers (the whole row is tinted red too), and a green dot on a profile that is **connected right now**. Hover for the explanation. Whether a ban rule covers a profile is worked out by the page from the server's ban list, the way TeamSpeak 6 evaluates it: a rule can name a unique ID (compared exactly), a nickname and an address (both patterns that must match the *whole* value, ignoring capitalisation), and when it names several of them **all** must match. A rule that also names a myTeamSpeak ID can only be judged by the server, so the page does not mark such a rule's profiles.
 
 ## Searching the whole database
 
@@ -84,4 +84,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.5, last edited 31.10.2026
+v0.6, last edited 05.11.2026

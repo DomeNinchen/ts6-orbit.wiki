@@ -138,6 +138,7 @@
 
 * [Server Groups](Server-and-Channel-Groups#server-groups)
 * [Protected groups](Server-and-Channel-Groups#protected-groups)
+* [Temporary memberships](Server-and-Channel-Groups#temporary-memberships)
 * [Channel Groups & By Client](Server-and-Channel-Groups#channel-groups)
 * [Export and import](Server-and-Channel-Groups#export-and-import-between-servers)
 
