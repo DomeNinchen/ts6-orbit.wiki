@@ -207,6 +207,7 @@
 * [Pausing when nobody is there](Music-Bots#pausing-when-nobody-is-there)
 * [The media library](Music-Bots#the-media-library)
 * [Video streaming](Music-Bots#video-streaming)
+* [Video length limit](Music-Bots#video-length-limit)
 * [The stream queue](Music-Bots#the-stream-queue)
 * [Quality](Music-Bots#quality)
 * [Ending an unwatched stream](Music-Bots#ending-a-stream-nobody-is-watching)

@@ -74,8 +74,9 @@ Video is the one feature with a third moving part — the Go **sidecar** — so 
 
 - **"Sidecar health check timeout".** The backend can't reach the sidecar. Check the sidecar container is running and that `SIDECAR_URL` points at it ([Configuration](Configuration#sidecar-video-streaming)). The connection test has a sidecar line that asks the same question without starting a stream; without `SIDECAR_URL` it is not checked, because then a sidecar process starts with each stream.
 - **The stream starts but the player stays black, or nobody sees video.** Almost always the sidecar's **UDP ports aren't reachable**, or the **shared volume between backend and sidecar is missing** so the sidecar can't read the downloaded file. Both are covered as the single most common streaming failure in [Deployment](Deployment). Shows "LIVE" but stays black only for viewers on the same network as the host (home server, NAT)? Set `ICE_ANNOUNCE_IPS` to the host's LAN IP ([Configuration](Configuration#sidecar-video-streaming)); the link or file is then not the cause, because ffmpeg handles every source the same way.
-- **The web preview works, the viewer is listed under Viewers, but "Watch Stream" stays black in the TeamSpeak client.** The client's answer then most likely never reaches the sidecar. Turn on **Stream Signaling Debug**, open the stream in the client again and read the backend's `[StreamSignaling]` lines: does an answer and do ICE candidates come back from the client at all, and are they passed to the sidecar or dropped (the line says why)? Compare with the sidecar's own log: a peer that never reports an ICE state never got the answer. Turn the switch off again afterwards.
-- **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the duration limit) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
+- **The web preview works, the viewer is listed under Viewers, but "Watch Stream" stays black in the TeamSpeak client.** The client's answer then most likely never reaches the sidecar. Before backend 2.99.0 this happened as soon as a bot had started a stream more than once on the same connection (each viewer got several offers), so update first. If it persists, turn on **Stream Signaling Debug**, open the stream in the client again and read the backend's `[StreamSignaling]` lines: does an answer and do ICE candidates come back from the client at all, and are they passed to the sidecar or dropped (the line says why)? Compare with the sidecar's own log: a peer that never reports an ICE state never got the answer. Turn the switch off again afterwards.
+- **"The video is longer than … minutes".** YouTube and Twitch videos are limited to 15 minutes by default; an admin can raise the limit under Settings → Streaming, up to 240 minutes ([Music Bots](Music-Bots#video-length-limit)). Before backend 2.99.0 the same case showed only "Request failed with status code 500".
+- **A queued video is skipped.** Expected if the link went stale (deleted, region-locked, over the [length limit](Music-Bots#video-length-limit)) — the queue logs it and carries on ([Music Bots](Music-Bots#the-stream-queue)).
 
 ## Something broke after the containers started running unprivileged
 
@@ -233,4 +234,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.34, last edited 06.11.2026
+v1.35, last edited 06.11.2026

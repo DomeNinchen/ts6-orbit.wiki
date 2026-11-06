@@ -112,13 +112,17 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 Sources can be YouTube, Twitch, a direct URL, or a video already in your library. YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
+### Video length limit
+
+YouTube and Twitch videos are limited to **15 minutes by default**. An admin can raise that under **Settings → Streaming → Longest video for a stream (minutes)**, from 1 up to 240 minutes (backend 2.99.0 and frontend 3.116.0 or later; before that the 15 minutes were fixed). A longer video is refused with a message that names the limit and where to raise it. Because the whole video is downloaded before it plays, a long one takes correspondingly longer to start; the time the download may take grows with the limit. Library files and direct URLs are not affected by the limit.
+
 ### The stream queue
 
 `!stream` behaves like `!play`: if nothing is streaming it starts one, and if something already is, the new video is **lined up behind it** rather than cutting off whatever everyone is currently watching. The reply tells you the position. When a video plays through, the next one takes over without the stream going down — viewers stay connected and keep watching. Only an empty queue stops the stream.
 
 `!streamqueue` prints what is playing and what follows; `!streamskip` moves on early. Removing a single entry, and switching over immediately instead of queueing, are done in the web interface: the source field there offers both **Queue** and **Switch now**, and the **Up Next** panel lists the queue with a remove button per entry and a skip button.
 
-A queued link is only fetched when its turn comes, so queueing ten videos does not download ten files up front. The flip side is that a link can have gone stale by then — deleted, region-locked, or longer than the duration limit. Such an entry is skipped with a log line and the queue carries on; it does not end the stream.
+A queued link is only fetched when its turn comes, so queueing ten videos does not download ten files up front. The flip side is that a link can have gone stale by then — deleted, region-locked, or longer than the [length limit](#video-length-limit). Such an entry is skipped with a log line and the queue carries on; it does not end the stream.
 
 > Queueing is per stream, not per bot. `!stopstream` is an explicit "that's enough" and discards anything still queued.
 
@@ -126,7 +130,7 @@ A queued link is only fetched when its turn comes, so queueing ten videos does n
 
 Presets are 480p (1500k, 30fps), 720p (4000k, 60fps) and 1080p (6000k, 60fps). A preset sets resolution, frame rate and bitrate together.
 
-What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. The same tab sets when a stream nobody watches ends, see [below](#ending-a-stream-nobody-is-watching). Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. The same tab sets when a stream nobody watches ends, see [below](#ending-a-stream-nobody-is-watching), and the [longest video](#video-length-limit) a stream accepts. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
 
 ### Ending a stream nobody is watching
 
@@ -188,4 +192,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.18, last edited 22.10.2026
+v0.19, last edited 06.11.2026

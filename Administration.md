@@ -12,7 +12,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 | **Users** | admins | Accounts, roles, server access and sessions — [Users and Roles](Users-and-Roles#managing-users) |
 | **Roles** | admins | What each role may do, and roles of your own — [Users and Roles](Users-and-Roles#changing-roles-and-adding-your-own) |
 | **YouTube** | admins | Cookies for age-restricted video, and whether songs played from chat are kept — [Music Bots](Music-Bots#age-restricted-and-members-only-content) |
-| **Streaming** | admins | The resolution, frame rate, bitrate and volume a video stream starts with, and when an unwatched one ends — [Music Bots](Music-Bots#quality) |
+| **Streaming** | admins | The resolution, frame rate, bitrate and volume a video stream starts with, when an unwatched one ends, and the longest YouTube/Twitch video it accepts (15 minutes by default, up to 240) — [Music Bots](Music-Bots#quality) |
 | **Network** | admins | Which visitor address the backend sees — [below](#visitor-address) |
 | **Debug** | admins | Logging switches, and a danger zone — [below](#runtime-debug-toggles) |
 | **Restart** | admins | Scheduled restarts — [below](#scheduled-restarts) |
@@ -74,4 +74,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.11, last edited 06.11.2026
+v0.12, last edited 06.11.2026
