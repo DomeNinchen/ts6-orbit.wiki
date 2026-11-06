@@ -53,7 +53,7 @@ User accounts, roles, access per server connection and virtual server, and activ
 
 ## Runtime debug toggles
 
-**Settings → Debug** has three logging switches that take effect immediately, no restart or environment variable needed — ServerQuery, Voice Bot and Rank Check logging. What they're for and how to read the output is in [Troubleshooting](Troubleshooting#start-here-turn-on-debug-logging). Leave them off during normal operation; they can produce a lot of output.
+**Settings → Debug** has four logging switches that take effect immediately, no restart or environment variable needed — ServerQuery, Voice Bot, Rank Check and Stream Signaling logging. What they're for and how to read the output is in [Troubleshooting](Troubleshooting#start-here-turn-on-debug-logging). Leave them off during normal operation; they can produce a lot of output.
 
 Under them sits a **Danger Zone** with two buttons, **Reset Radio Station IDs** and **Reset Music Bot IDs**. They do not reset a counter and nothing else: the first **deletes every radio station on every server connection**, the second **stops and deletes every music bot on every server connection**, so that the next one starts again at #1. Each asks for confirmation first, and neither can be undone.
 
@@ -74,4 +74,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.10, last edited 31.10.2026
+v0.11, last edited 06.11.2026

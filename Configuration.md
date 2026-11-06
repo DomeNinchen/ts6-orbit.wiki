@@ -37,6 +37,7 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `VOICE_DEBUG` | unset (off) | Legacy. Verbose voice-bot/audio-pipeline logging. Only read once, on first boot, to seed the database-backed setting if it has never been saved — after that **Settings → Debug** is authoritative and this variable is ignored. |
 | `RANK_CHECK_DEBUG` | unset (off) | Legacy. As above, for per-client Rank Check detail. Promotions, errors and the per-run summary always log regardless. Prefer **Settings → Debug**, which toggles at runtime without a restart. |
 | `QUERY_DEBUG` | unset (off) | Legacy. As above, for logging every ServerQuery command and its answer (credentials written as `***`). Set to `1` to seed the switch; **Settings → Debug → ServerQuery Debug** is authoritative after that. |
+| `STREAM_SIGNALING_DEBUG` | unset (off) | As above, for logging the video stream signaling between TeamSpeak clients and stream bots (IP addresses masked; backend 2.98.0 and later). Set to `1` to seed the switch; **Settings → Debug → Stream Signaling Debug** is authoritative after that. |
 | `NODE_ENV` | `development` | Set to `production` in Docker; enables the startup guard that refuses a default `JWT_SECRET`. |
 
 ## Sidecar (video streaming)
@@ -86,4 +87,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.22, last edited 04.11.2026
+v0.23, last edited 06.11.2026
