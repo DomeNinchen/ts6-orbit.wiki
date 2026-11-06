@@ -29,6 +29,16 @@ A client can be put into a server group **until a deadline** - VIP for 30 days, 
 
 Only server groups can be temporary; channel groups cannot.
 
+#### Telling clients about their deadline
+
+Clients are warned before their group ends and told when it has been taken away. Out of the box this is on, with a warning 7 days and 1 day before and short English texts. An admin changes it per virtual server under *Temporary* -> **Notifications to clients**:
+
+- **When:** the warning times (for example `7d, 1d, 12h, 30m`, up to five), and whether the end is announced too. Each warning goes out once. A warning that had already passed when the deadline was set is skipped (a three-day deadline gets no "seven days left" warning); after downtime only the closest one is sent. Changing a deadline starts its warnings over. *Make permanent* and *Remove now* send nothing.
+- **How:** a client who is online gets a **private message**, and a **poke** if you switch that on (pokes are cut to 100 characters). A client who is offline gets an **offline message** at once - TeamSpeak does not point it out when they connect, it just sits in their inbox - and the private message/poke as soon as they are online again: a warning until the deadline, the end notice for up to 30 days.
+- **What:** one text for warnings, one for the end. The manager does not know a client's language, so write them in the one your users read. Placeholders: `{client}` (nickname), `{group}`, `{expires}` (date and time in the time zone you set, written with the zone name, e.g. `2026-11-07 10:00 Europe/Berlin`), `{days}` and `{hours}` left. The form shows a preview.
+
+The messages come from the server connection's query login, so its nickname is the sender the client sees. Under the state of each entry the list shows the last notice: what, when, which ways it went out, and whether something is still waiting for the client - including TeamSpeak's reason if a way failed.
+
 ## Channel Groups
 
 Everything above, plus a second view:
@@ -44,4 +54,4 @@ Both pages let you tick several groups with checkboxes and **delete them in one 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.5, last edited 05.11.2026
+v1.6, last edited 06.11.2026
