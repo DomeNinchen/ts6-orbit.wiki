@@ -104,6 +104,17 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Support-Queue">Support Queue</a></summary>
+
+* [Setting it up](Support-Queue#setting-it-up)
+* [How a case moves](Support-Queue#how-a-case-moves)
+* [On the page](Support-Queue#on-the-page)
+* [When TeamSpeak is not reachable](Support-Queue#when-teamspeak-is-not-reachable)
+* [Who can do what](Support-Queue#who-can-do-what)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Client-Database">Client Database</a></summary>
 
 * [The list](Client-Database#the-list)

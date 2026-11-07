@@ -2,7 +2,7 @@
 
 The **Clients** page lists everyone who is connected to the selected virtual server right now, and is where they are poked, kicked, banned, moved and described. Everyone with access to the server can look at the list; poking, kicking, banning and moving need the Moderator role or higher, describing needs Server Admin or Admin. A role sees only the actions it may use — see [Users and Roles](Users-and-Roles#what-each-role-sees).
 
-For people who are *not* connected at the moment — or never were again — see the [Client Database](Client-Database).
+For people who are *not* connected at the moment — or never were again — see the [Client Database](Client-Database). For a waiting line in a support channel, see the [Support Queue](Support-Queue).
 
 ## The list
 
@@ -45,4 +45,4 @@ A ban made here is TeamSpeak's own ban of a connected client: you choose the dur
 A client in a server group an admin marked as **protected** ([Server and Channel Groups](Server-and-Channel-Groups#protected-groups)) can only be kicked, banned or moved by an admin. A Moderator or Server Admin gets a message naming the client instead, and nothing happens; in a selection, such a client is skipped and listed as protected in the result window, while the others are handled. Poking stays possible.
 
 ***
-v0.5, last edited 31.10.2026
+v0.6, last edited 07.11.2026

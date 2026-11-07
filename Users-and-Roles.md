@@ -25,10 +25,10 @@ Assign which server connections - and which virtual servers on them - a non-admi
 
 Each role is a set of individual permissions, one per kind of action (kick clients, change group membership, manage privilege keys, ...); the list below is what the built-in roles hold until you change them. The navigation, the pages and their buttons only offer what the role holds, and the backend enforces the same limits itself: a request the role does not hold a permission for is refused on the API as well - reads included, not only changes - so nobody gets at it by calling the address directly. Anything no permission names stays with the admin.
 
-* **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
+* **Viewer** — the [Dashboard](Dashboard), [Channels](Channels), [Clients](Clients), [Support Queue](Support-Queue) and [Icons](Icons) pages, all read-only, and their own **Settings → Account** and **WebGui** tabs.
 * **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
 * **Bot Operator** — the same, plus **Bot Flows** ([Bot Flows](Bot-Flows)).
-* **Moderator** — the Viewer's pages, plus on [Clients](Clients) poke, message, move, kick and ban (single and for a selection), the ban list on **Bans** (reading only; adding and lifting rules is not part of it) and **Complaints** ([Moderation](Moderation)). Client details with the IP address, groups and permissions are not part of it.
+* **Moderator** — the Viewer's pages, plus on [Clients](Clients) poke, message, move, kick and ban (single and for a selection), taking, removing and closing cases in the [Support Queue](Support-Queue), the ban list on **Bans** (reading only; adding and lifting rules is not part of it) and **Complaints** ([Moderation](Moderation)). Client details with the IP address, groups and permissions are not part of it.
 * **Server Admin** — on the assigned servers: everything of the Moderator, plus client details, the [Client Database](Client-Database), adding and lifting bans, creating, editing and deleting channels, server and channel groups and their members ([Server and Channel Groups](Server-and-Channel-Groups)), [Permissions](Permissions), [Tokens](Tokens-and-Passwords), [Files](Files), uploading and deleting icons, Offline Messages, **Advanced Settings** of the virtual server and the Music Bots.
 * **Admin** — everything else: Virtual Servers (create, start, stop, delete), Statistics, the [Connection Journal](Connection-Journal), the [Change Log](Change-Log), [Backups](Backups), Server Logs, the [Query Console](Query-Console), Instance, Automatic Groups, Server Maintenance, the music request history, the server connections with their API keys, the embed widgets and all of Settings.
 
@@ -95,4 +95,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.11, last edited 31.10.2026
+v0.12, last edited 07.11.2026

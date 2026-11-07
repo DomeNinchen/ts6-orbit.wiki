@@ -15,6 +15,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | See my server's live stats, bandwidth and ping at a glance | [Dashboard](Dashboard) |
 | Hide, move or resize the tiles on my dashboard | [Dashboard → Arranging the tiles](Dashboard#arranging-the-tiles) |
 | See who is connected right now, and kick, ban, move or poke them | [Clients](Clients) |
+| Run a support waiting room where people line up and supporters take the next one | [Support Queue](Support-Queue) |
 | Look up every client the server has ever seen, ban or delete a profile, change group memberships in bulk, export the list | [Client Database](Client-Database) |
 | Give someone access without making them an admin, or turn on two-factor authentication | [Users and Roles](Users-and-Roles) |
 | Understand why a permission isn't doing what I expect | [Permissions](Permissions) |
@@ -66,4 +67,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.20, last edited 03.11.2026
+v0.21, last edited 07.11.2026
