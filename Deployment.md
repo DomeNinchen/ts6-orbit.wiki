@@ -10,7 +10,7 @@ That is UDP traffic and cannot pass through an HTTP reverse proxy. It needs its 
 
 The port range is configurable via `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` (see [Configuration](Configuration)), but the published Docker ports and those variables must always agree. Nothing else of the sidecar is published: its HTTP API (port `9800`) is an internal interface of the stack, so the compose file leaves it inside the Docker network - do not add a `9800` mapping to your own copy. After an update, `docker port ts6-sidecar` should list only `udp` lines.
 
-On a home server or behind NAT, open ports are not enough: the sidecar also has to announce an address the viewers can reach. Set `ICE_ANNOUNCE_IPS` to the host's LAN IP ([Configuration](Configuration#sidecar-video-streaming)); otherwise the stream shows as live but stays black.
+On a home server or behind NAT, open ports are not enough: the sidecar also has to announce an address the viewers can reach. Set `ICE_ANNOUNCE_IPS` to the host's LAN IP ([Configuration](Configuration#sidecar-video-streaming)); otherwise the stream shows as live but stays black. With a LAN address of its own for the sidecar, none of this applies the same way: see [Own LAN IPs per container](#own-lan-ips-per-container).
 
 ## Coolify
 
@@ -40,6 +40,28 @@ networks:
 ```
 
 Then use the TeamSpeak container's name as the host when adding the connection. Remember that the host field is resolved **from inside the backend container** — see [Getting Started](Getting-Started).
+
+Put this into a `docker-compose.override.yml`, not into `docker-compose.yml` ([below](#own-lan-ips-per-container)). Without the `!override` tag the list is added to the one in the compose file, which is what you want here: the backend keeps `ts6-network` and gains the second network.
+
+## Own LAN IPs per container
+
+On a NAS or home server (Unraid, for example) you may want each container to appear in your LAN as a device of its own: its own IP address, a fixed MAC for a DHCP reservation, a name in your router, firewall rules per device. Docker does that with a **macvlan** (or **ipvlan**) network attached to the host's network card.
+
+**Keep it out of `docker-compose.yml`.** Changing that file, or forking the repository for it, means a conflict with every update that touches the same lines. Compose reads a `docker-compose.override.yml` next to it automatically, and git ignores that file. The repository ships [`docker-compose.override.example.yml`](https://github.com/DomeNinchen/ts6forkmanager/blob/main/docker-compose.override.example.yml) for exactly this setup: copy it to `docker-compose.override.yml`, replace every value marked `CHANGE ME`, and check the result with `docker compose config` before `docker compose up -d`.
+
+* **`!override` is the important part.** Without it Compose merges the network list of the override with the one in the compose file, and the containers end up on `ts6-network` *and* the LAN network. With it the list is replaced. It needs **Docker Compose 2.24.4 or later** (`docker compose version`; [Docker's documentation](https://docs.docker.com/reference/compose-file/merge/#replace-value)).
+* **`ts6-network` no longer has to exist** once no service uses it. `volume-init` has no network at all and needs no change.
+* **`dns` and `mac_address` are optional.** Container names keep working with a `dns` entry of your own: Docker keeps its internal resolver and only passes other names on to the server you set.
+
+**The network itself.** Unraid brings one along (`br0`), so the example's name fits as it is. Elsewhere you create it once on the host, with the subnet and gateway of your LAN and the host's network card as the parent - roughly `docker network create -d macvlan --subnet <LAN subnet> --gateway <router> -o parent=<card> br0`. Pick container addresses your router's DHCP does not hand out.
+
+**What changes with own IPs:**
+
+* **Port mappings no longer apply.** The web interface is at `http://<frontend IP>:8080`, not on port 3000 of the host, and the sidecar's media ports (`50000-50100/udp`) sit directly on the sidecar's address: a port forwarding in your router points at the sidecar, not at the host.
+* **Video streaming.** The sidecar offers its own address to viewers, and on the LAN network that address is reachable from the LAN, so viewers there need no [`ICE_ANNOUNCE_IPS`](#the-one-thing-that-always-bites). If you set it anyway, use the sidecar's IP, not the host's.
+* **The backend and the sidecar become reachable from your whole LAN.** In the standard setup the backend port (3001) is open on the host only and the sidecar's HTTP API (9800) not at all; the sidecar API has no sign-in, and a backend reached directly believes whatever `X-Forwarded-For` a visitor sends. Limit both to the frontend and the backend on your firewall or router. Alternatively give only the frontend a LAN address and leave it on `ts6-network` as well (list both under `networks: !override`), so the backend and the sidecar stay internal.
+* **`TRUST_PROXY` stays at `1`** as long as visitors reach the frontend container directly: its nginx is still the only proxy. A reverse proxy of your own in front of it counts as one more, as [below](#the-visitors-address-behind-a-reverse-proxy).
+* **The host cannot reach its own macvlan containers.** Linux keeps a macvlan parent interface and its containers apart, so the Docker host (and a reverse proxy running on it) gets no answer from the containers' addresses, while every other device in the LAN does. ipvlan in L2 mode has the same restriction. Docker's documentation names two ways around it: a macvlan interface on the host itself with an address of its own in the same subnet (often called a shim), or attaching the container to a bridge network as well.
 
 ## Behind nginx, Traefik or Caddy
 
@@ -104,13 +126,15 @@ None of the three containers runs as root. The backend and the sidecar run as ui
 * **Bind mounts and compose files of your own.** The service only knows the two named volumes. If you replaced them with directories on the host, or run the images without these compose files, give the directories to uid `1000` once (`chown -R 1000:1000 <directory>`). Forget it and the backend stops right at the start with `unable to open database file`.
 * **Files that come from outside.** Whatever the containers have to *write* must be writable for uid `1000`. That includes a `cookies.txt` mounted through `YT_COOKIE_FILE`: yt-dlp rewrites it after a run and ends with a `PermissionError` if it cannot, so make it writable for uid `1000` or upload the cookies under **Settings → YouTube** instead (they then live in the data volume). A media folder you share with another application only has to be readable for the sidecar; the backend needs to write into it to add or delete files.
 * **The frontend listens on 8080 inside its container.** An unprivileged nginx may not bind a port below 1024 on every container runtime. The compose file publishes it as `3000:8080`, so whoever uses port 3000 notices nothing: a host nginx in front of it keeps pointing at `127.0.0.1:3000`. Whoever reaches the container directly (Coolify's domain setting, a proxy on the Docker network) has to use `8080` now.
-* **If you had changed the port mapping in your `docker-compose.yml`** (to `127.0.0.1:3000:80`, say, or another host port), the update changes the same line. `git pull --autostash` then reports a conflict in that file, but ends without an error and leaves conflict markers (`<<<<<<<`) in it; the `docker compose up` after it refuses the file with a YAML error and changes nothing, so the old stack keeps running. Resolve the conflict in the file (keep your host side, write `8080` as the container side), mark it resolved with `git add`, drop the leftover entry of `git stash list`, and run the update command again. The same applies to any other line of that file that you changed and the update changed too.
+* **If you had changed the port mapping in your `docker-compose.yml`** (to `127.0.0.1:3000:80`, say, or another host port), the update changes the same line. `git pull --autostash` then reports a conflict in that file, but ends without an error and leaves conflict markers (`<<<<<<<`) in it; the `docker compose up` after it refuses the file with a YAML error and changes nothing, so the old stack keeps running. Resolve the conflict in the file (keep your host side, write `8080` as the container side), mark it resolved with `git add`, drop the leftover entry of `git stash list`, and run the update command again. The same applies to any other line of that file that you changed and the update changed too. Moving such changes into a `docker-compose.override.yml` ([Updating](#updating)) avoids this for good.
 
 ## Updating
 
 **Settings → Update Status** shows the current and latest version for backend, sidecar and frontend, when it last checked, and a button to check again. It also rechecks on every login, so what you see straight after signing in is fresh rather than whatever the six-hourly background check last cached.
 
 Updating itself is a rebuild and restart of the stack — the app never updates itself, deliberately: doing so would require giving the backend access to the Docker socket, which is effectively root on the host.
+
+**Local changes belong in `docker-compose.override.yml`**, not in `docker-compose.yml` and not in a fork of the repository. An update pulls a new `docker-compose.yml`; a changed copy of it runs into conflicts, and a fork does not get updates until you sync it yourself. The override file is read automatically on every `docker compose` command and ignored by git, so it survives every update: other ports, extra environment variables, another network, [own LAN IPs](#own-lan-ips-per-container). Use `!override` where a list such as `ports:` or `networks:` has to be replaced rather than extended, and check the merged result with `docker compose config`. If you changed `docker-compose.yml` before, move those changes into the override and restore the original file with `git checkout docker-compose.yml`.
 
 ### What the backend does when it starts
 
@@ -171,4 +195,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.19, last edited 04.11.2026
+v0.20, last edited 10.11.2026

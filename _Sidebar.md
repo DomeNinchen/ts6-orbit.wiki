@@ -350,6 +350,7 @@
 * [The one thing that always bites](Deployment#the-one-thing-that-always-bites)
 * [Coolify](Deployment#coolify)
 * [TeamSpeak in another Docker network](Deployment#reaching-a-teamspeak-server-in-another-docker-network)
+* [Own LAN IPs per container](Deployment#own-lan-ips-per-container)
 * [Behind nginx, Traefik or Caddy](Deployment#behind-nginx-traefik-or-caddy)
 * [File uploads behind a proxy](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)
 * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
