@@ -168,6 +168,19 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Raid-Protection">Raid Protection</a></summary>
+
+* [Setting it up](Raid-Protection#setting-it-up)
+* [The rules](Raid-Protection#the-rules)
+* [Who never counts](Raid-Protection#who-never-counts)
+* [After a restart or an outage](Raid-Protection#after-a-restart-or-an-outage)
+* [Incidents](Raid-Protection#incidents)
+* [Notifications](Raid-Protection#notifications)
+* [Who can do what](Raid-Protection#who-can-do-what)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Tokens-and-Passwords">Tokens and Passwords</a></summary>
 
 * [Privilege keys](Tokens-and-Passwords#privilege-keys)

@@ -42,6 +42,8 @@ Not recorded by default, each with a switch on the page's *Settings* tab:
 
 The journal's own SSH sessions are never recorded.
 
+[Raid Protection](Raid-Protection) reads its joins from here, so it only sees connections whose joins the journal records. For that it also keeps each client's server groups and when TeamSpeak created the identity.
+
 When the app restarts, clients that stayed keep their row; the ones that left meanwhile are closed as "the end was not seen". If recording is switched off for a connection (or the whole journal) while clients are on it, their rows are closed as "still there when recording stopped".
 
 ## Reading it
@@ -118,4 +120,4 @@ The **Settings** tab of the page:
 Addresses are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-sign-ins) lists everything the app stores.
 
 ***
-v0.4, last edited 09.10.2026
+v0.5, last edited 10.11.2026
