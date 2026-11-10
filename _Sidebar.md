@@ -108,6 +108,7 @@
 
 * [Setting it up](Support-Queue#setting-it-up)
 * [How a case moves](Support-Queue#how-a-case-moves)
+* [Messages](Support-Queue#messages)
 * [On the page](Support-Queue#on-the-page)
 * [When TeamSpeak is not reachable](Support-Queue#when-teamspeak-is-not-reachable)
 * [Who can do what](Support-Queue#who-can-do-what)
