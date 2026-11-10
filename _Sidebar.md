@@ -110,6 +110,7 @@
 * [How a case moves](Support-Queue#how-a-case-moves)
 * [Messages](Support-Queue#messages)
 * [On the page](Support-Queue#on-the-page)
+* [On the dashboard and in bot flows](Support-Queue#on-the-dashboard-and-in-bot-flows)
 * [When TeamSpeak is not reachable](Support-Queue#when-teamspeak-is-not-reachable)
 * [Who can do what](Support-Queue#who-can-do-what)
 

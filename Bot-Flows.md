@@ -16,8 +16,9 @@ Every flow starts with exactly one trigger and flows left to right through whate
 | **Cron** | A schedule you give in cron syntax comes round | — |
 | **Webhook** | An external system calls this flow's webhook URL with its secret ([details](#calling-a-webhook)) | — |
 | **Chat command** | Someone types a `!command` you define | SSH, same as events |
+| **Support Case Taken** | A supporter takes a waiting client of a [support queue](Support-Queue), in TeamSpeak or on the page — for every queue of the virtual server or one you pick ([fields](#what-each-event-carries)) | — |
 
-Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron and webhook flows work on a WebQuery-only connection.
+Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron, webhook and support-queue flows work on a WebQuery-only connection.
 
 ### Calling a webhook
 
@@ -45,6 +46,7 @@ The editor groups them; the full set:
 - **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job; each Animated Channel node animates its own channel at its own speed, with a time zone for `{{time.*}}` in the text, and renames through the Bot Identity when one is set). TeamSpeak puts the connection that creates a channel into it; the flow's connection leaves again once a Move action puts someone in, or when the run ends, so a temporary channel is deleted as soon as its last user leaves. Until then, other runs on the same virtual server wait before creating a channel of their own. If the backend stops while the connection still sits in such a channel, the next start moves it out.
 - **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
+- **Support** — Queue for Support: moves the client of the event into the waiting channel of the [support queue](Support-Queue) you pick, which then queues them like anyone who walks in. It does nothing for a client who is already there, and skips with a warning in the execution log when the queue is off, the client is one of its supporters, or the queue takes nobody while no supporter is available.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
 
 ## Flow control
@@ -84,6 +86,7 @@ Which `{{event.…}}` fields exist depends on the event. Measured on TeamSpeak 6
 | Channel Description / Password Changed | `cid` only |
 | Text Message | `msg`, `targetmode`, `invokerid`, `invokername`, `invokeruid` — the sender is the invoker, there is no `clid` |
 | Privilege Key Used | not measured |
+| Support Case Taken | `case_id`, `queue_id`, `queue_name`, `clid` (empty when the client is offline), `client_nickname`, `client_unique_identifier`, `client_database_id`, `supporter_nicknames`, `supporter_uids`, `taken_via` (`teamspeak` or `web`), `wait_seconds`, `vip` (`1` or `0`) |
 
 A chat command arrives as a text message; its trigger adds `command_name`, `command_args` (and the split forms) and sets `clid` to the sender. What an event does not carry has to be looked up — for a client who left, for example, a WebQuery action can only find what is still stored about them.
 
@@ -159,4 +162,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.10, last edited 07.11.2026
+v1.11, last edited 10.11.2026

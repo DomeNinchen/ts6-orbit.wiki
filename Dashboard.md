@@ -4,13 +4,14 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 ## What it shows
 
-The dashboard is made of eight **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
+The dashboard is made of nine **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
 - **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online).
 - **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
 - **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
 - **Server capacity**, and the **bot flows** of this server (that tile only appears when the server has any).
+- **Support** — waiting clients, available supporters and the longest current wait of the [support queues](Support-Queue), one line per queue when there are several, refreshed every 10 seconds. It only appears while the virtual server has a queue switched on, and only for users who may see the server's client list.
 
 Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
 
@@ -73,4 +74,4 @@ By default it times a connection to the same host the manager already uses to re
 There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth and ping described [above](#history-over-days-and-weeks).
 
 ***
-v0.8, last edited 16.10.2026
+v0.9, last edited 10.11.2026
