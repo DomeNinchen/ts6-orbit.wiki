@@ -2,7 +2,7 @@
 
 A raid is many clients joining a virtual server within a short time, usually with fresh identities and often from the same network or with similar names. TeamSpeak's own flood protection works per address: it stops one address from opening many connections, but a raid spread over many addresses gets past it.
 
-Raid protection watches the joins of a virtual server, records an **incident** when they spike, and can tell your admins in TeamSpeak. **For now it only watches:** it never kicks, bans, moves or restricts anyone.
+Raid protection watches the joins of a virtual server, records an **incident** when they spike, and can tell your admins in TeamSpeak. It starts out only watching; once an admin switches a virtual server to **acting**, it can warn, restrict, kick or ban the clients of a raid.
 
 Open it under **Security → Raid Protection**.
 
@@ -15,7 +15,7 @@ It reads the joins from the [Connection Journal](Connection-Journal), so the jou
 * **With an SSH login** joins arrive at once (*Live*).
 * **Without SSH** the client list is read every 15 seconds (*Delayed*): a spike is noticed up to 15 seconds late, and a client who comes and goes in between is not seen.
 
-The first time it is switched on, an **observe-only time** starts (7 days by default, changeable before that first switch-on). It is meant as the time to see what your normal joins look like before raid protection does more than watch.
+The first time it is switched on, an **observe-only time** starts (7 days by default, changeable before that first switch-on). It is meant as the time to see what your normal joins look like before raid protection does more than watch. Raid protection never acts on its own: a virtual server stays on observing until an admin switches it to acting (see [Acting on a raid](#acting-on-a-raid)).
 
 ## The rules
 
@@ -62,6 +62,39 @@ The list on the page shows each incident with its start, the rules that fired ("
 
 A running incident survives a restart of the manager: it goes on afterwards, and nobody is notified twice.
 
+## Acting on a raid
+
+Every rule has an **action**. When several rules catch the same client, the highest action counts:
+
+| Action | What happens |
+|---|---|
+| **Only record** | nothing, the client is only listed |
+| **Warn** | a private message with your text |
+| **Restrict** | a server group of your choice for a set number of minutes; it is taken away again like a [temporary group](Server-and-Channel-Groups#temporary-memberships) |
+| **Kick** | the client is kicked with your reason |
+| **Ban** | the identity is banned for 10 to 60 minutes |
+
+A ban covers the identity only. Banning the address as well is possible, but many people can share one address (mobile networks, carrier-grade NAT, offices, dormitories), so it can lock out people who had nothing to do with the raid.
+
+**Only clients who joined during the spike** are touched, and only those who counted for a rule - the exempt clients above never do. Exempt groups are checked once more right before acting, so a client somebody gave such a group in the meantime is left alone. Clients who were already online stay untouched.
+
+While a virtual server is **observing**, each incident shows what acting would have done ("acting would have done: 8 × kick"). Use that during the observe-only time to see whether your rules and actions fit.
+
+**Switching to acting** is for admins, on the page. Before the observe-only time is over, the page asks for an extra confirmation.
+
+Further safeguards:
+
+* At most a set number of actions per minute and virtual server (20 by default); the rest follows in the next minute, so a big raid does not trip TeamSpeak's flood protection.
+* Each action is done once. After a restart of the manager, an action that was interrupted is not repeated, and the incident shows it.
+* Every action is in the [change log](Change-Log) as *system*, failures as errors.
+* The manager acts under the [bot identity](Bot-Flows#bot-identity) if one is set up, otherwise under the main connection. If TeamSpeak refuses (for example the identity lacks the power to give the restricting group), the page shows the error and the missing permission, and the incident marks the client as failed.
+
+## Emergency stop
+
+**Emergency stop** on the page puts the virtual server back to observing at once; actions still waiting are dropped. The page shows who stopped it and when. Anyone who may see the page can press it.
+
+For all servers at once there is a switch in the backend's environment: with it set, raid protection only observes everywhere, whatever the page says (see [Configuration](Configuration)).
+
 ## Notifications
 
 On a new incident the manager can **poke** or **send a private message** to the members of chosen server groups who are online at that moment (at most 10). The text can use `{server}`, `{rules}` and `{clients}`; a poke is cut to 100 characters. The message goes out under the [bot identity](Bot-Flows#bot-identity) if one is set up, otherwise under the main connection. The incident shows how many were reached and, if nobody was, why.
@@ -74,7 +107,8 @@ Closed incidents are kept for 90 days by default; the number of days is set unde
 
 * Seeing the page and the incidents needs the permission to **kick clients** (Moderator, Server Admin, Admin by default), and access to that virtual server ([Users and Roles](Users-and-Roles#server-access)).
 * Client addresses and the networks a rule fired for are only shown to users who may see client details.
-* Switching it on and changing the settings is for admins only.
+* The **emergency stop** needs the same permission as the page.
+* Switching it on, switching to acting and changing the settings is for admins only.
 
 ***
-v0.1, last edited 10.11.2026
+v0.2, last edited 12.11.2026

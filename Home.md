@@ -26,7 +26,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | Play music or stream video into a channel | [Music Bots](Music-Bots) |
 | Put a live server status banner on my website or forum | [Server Widgets](Widgets) |
 | Manage bans, read complaints, send an offline message | [Moderation](Moderation) |
-| Notice when many clients join at once (a raid) and get told in TeamSpeak | [Raid Protection](Raid-Protection) |
+| Notice when many clients join at once (a raid), get told in TeamSpeak and act on it | [Raid Protection](Raid-Protection) |
 | Browse, upload and download the files of a channel | [Files](Files) |
 | Manage the server's icon pool | [Icons](Icons) |
 | Hand someone admin rights, or set up a temporary server password | [Tokens and Passwords](Tokens-and-Passwords) |
@@ -68,4 +68,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.22, last edited 10.11.2026
+v0.23, last edited 12.11.2026
