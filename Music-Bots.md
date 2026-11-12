@@ -83,6 +83,20 @@ Pause and Resume also work on a radio station now: Pause stops the stream and Re
 
 Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the bot paused a minute after the last person left and carried on the moment somebody entered.
 
+## Live streams
+
+A music bot can play the **sound** of a channel that is live right now: a Twitch channel, a YouTube live, or anything else yt-dlp reports as live. Use `!play <link>` / `!queue <link>` in the channel chat or play the link from the web interface, the same way as a song.
+
+* **It plays until it is stopped or skipped.** A live entry has no length, so it holds the queue: what comes after it starts once someone skips or stops it, or the channel ends its broadcast.
+* **Short dropouts are bridged.** If the connection breaks, the bot looks the stream up again, up to three times in a row. If the stream delivers too little sound for a while, the bot pauses until a few seconds are buffered instead of stuttering.
+* **When the channel goes offline,** the bot stops, says so in its channel and goes on with the queue. Asking for a channel that is not live is answered with *The channel is not live right now*.
+* **Switch and time limit.** Under **Settings → Streaming** an admin can switch live streams off (on by default) and set a limit in minutes after which a live stream ends (0 = no limit). [Pausing when nobody is there](#pausing-when-nobody-is-there) applies to live streams as well.
+* **Signed-in content** (subscriber-only, age-restricted) uses the same cookie file as YouTube, see [Age-restricted and members-only content](#age-restricted-and-members-only-content).
+* **Not for the library.** A live link cannot be downloaded into the media library; that request is refused with a message.
+* **As a video stream** (`!stream`) a live channel is refused for now, with a message that says so.
+
+A live stream is continuous load: it keeps one ffmpeg process and the stream's bandwidth busy for as long as it runs. Only stream content you are allowed to pass on.
+
 ## Flood protection on the TeamSpeak server
 
 The server's anti-flood protection treats a bot like any other client. A bot that sends many commands in a short time is throttled: the server refuses most of them with `client is flooding` (error 524) instead of carrying them out. Keep that off your bots:
@@ -110,7 +124,7 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 ## Video streaming
 
-Sources can be YouTube, Twitch, a direct URL, or a video already in your library. YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
+Sources can be YouTube, Twitch, a direct URL, or a video already in your library. A channel that is live right now is refused as a video stream; its sound can be played instead, see [Live streams](#live-streams). YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
 ### Video length limit
 
@@ -192,4 +206,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.19, last edited 06.11.2026
+v0.20, last edited 12.11.2026
