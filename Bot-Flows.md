@@ -113,6 +113,35 @@ Templates with settings (channel IDs, groups, messages) ask for them in a setup 
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
 
+## Sharing flows as template files
+
+A flow can be passed to another manager as a file. **Export as template** (in the flow list) saves it as a `.ts6flow.json` file with a name, an id, a version (major.minor.patch) and an optional author and description. Anyone who may edit flows can export.
+
+**What the export changes:**
+
+- **Server objects become inputs.** Channels, server and channel groups and music bots that the flow's nodes point at become inputs, which the importer fills in for their own server. The file keeps the object names, so the import can suggest objects with the same name.
+- **Secrets are removed.** That covers webhook secrets, HTTP header values, passwords, and tokens in URLs and bodies. The import lists where they have to be entered again.
+- **Some places are only listed.** IDs inside conditions, event filters or raw WebQuery commands cannot be turned into inputs. The export lists them; check them after the import.
+
+**Importing** is for admins only. It always creates a new, disabled flow and runs in three steps:
+
+1. **File.** The file is checked: format, known node types, at most 1 MB and 500 nodes. The dialog then lists what the flow can do, for example kick, ban, move, send HTTP requests (with the hosts) or run changing ServerQuery commands. Read this list before you go on: an imported flow is someone else's code.
+2. **Map.** Pick this server's object for every input. IDs of the exporting server are never used. Lists such as exempt groups may stay empty.
+3. **Test.** The new flow runs in [test mode](Bot-Flows#testing-a-flow) inside the dialog. After a test run it can be switched on from there, or left disabled and opened in the editor. The first time an imported flow is switched on, an admin has to do it.
+
+### Updating an imported flow
+
+The manager keeps every template file it imported, by id and version. If you import a file and a flow on the same virtual server came from an earlier version of that template, the first step shows an update panel:
+
+- the installed and the new version, with a note when the file is not newer;
+- what the new version can do that the installed flow cannot;
+- what the author changed since the installed version;
+- how the new version differs from the flow as it is now, including your own edits, which the update does not carry over.
+
+The update takes over the installed flow's mapping, unless the major version changed; then the inputs have to be mapped again. An update is always imported as a new, disabled flow named after the installed one plus the version. The installed flow keeps running unchanged until you switch over and delete it. Flows imported before versions were kept show only the comparison with the installed flow.
+
+Secrets never appear in these comparisons. Flows from the built-in template gallery have no versions and no update panel; use **Configure template** for them.
+
 ## Testing a flow
 
 **Test** in the flow editor's toolbar opens a side panel that runs the flow on a sample event and shows what it would do — without changing anything on the server. It runs the flow exactly as it is in the editor: unsaved edits included, and whether the flow is switched on or not.
@@ -162,4 +191,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.11, last edited 10.11.2026
+v1.12, last edited 12.11.2026

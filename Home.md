@@ -23,6 +23,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | Create, copy, edit, move or delete channels, or give one an icon | [Channels](Channels) |
 | Work on server or channel groups, copy them between servers | [Server and Channel Groups](Server-and-Channel-Groups) |
 | Automate something (welcome messages, temp channels, cleanup) | [Bot Flows](Bot-Flows) |
+| Share a flow with another manager, or update one imported from a file | [Bot Flows → Template files](Bot-Flows#sharing-flows-as-template-files) |
 | Play music or stream video into a channel | [Music Bots](Music-Bots) |
 | Put a live server status banner on my website or forum | [Server Widgets](Widgets) |
 | Manage bans, read complaints, send an offline message | [Moderation](Moderation) |
@@ -68,4 +69,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.23, last edited 12.11.2026
+v0.24, last edited 12.11.2026
