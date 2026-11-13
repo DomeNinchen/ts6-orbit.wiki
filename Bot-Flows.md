@@ -127,7 +127,13 @@ A flow can be passed to another manager as a file. **Export as template** (in th
 
 1. **File.** The file is checked: format, known node types, at most 1 MB and 500 nodes. The dialog then lists what the flow can do, for example kick, ban, move, send HTTP requests (with the hosts) or run changing ServerQuery commands. Read this list before you go on: an imported flow is someone else's code.
 2. **Map.** Pick this server's object for every input. IDs of the exporting server are never used. Lists such as exempt groups may stay empty.
-3. **Test.** The new flow runs in [test mode](Bot-Flows#testing-a-flow) inside the dialog. After a test run it can be switched on from there, or left disabled and opened in the editor. The first time an imported flow is switched on, an admin has to do it.
+3. **Test.** The new flow runs in [test mode](Bot-Flows#testing-a-flow) inside the dialog. After a test run it can be switched on from there, or left disabled and opened in the editor. The first time an imported flow is switched on, an admin has to do it (see below).
+
+### Approving an imported flow
+
+An imported flow runs only after an admin approved it, and an admin approves it by switching it on. Until then its card on the Bot Flows page shows **Approval pending**, and anyone else who tries to switch it on is told that an admin has to. Afterwards the card shows who approved it and when; users who may edit flows can then switch it off and on again like any other flow.
+
+The approval belongs to what the flow does. If someone who is not an admin changes it - adds or removes a node, changes a node's settings or how the nodes are connected - the approval is withdrawn, the flow is switched off and an admin has to switch it on again; the editor says so when saving. Moving or renaming nodes does not count, and changes by an admin keep the approval. The approval and the link to the template are kept by the manager itself, not in the flow, so neither can be changed by editing or re-saving the flow. Imported flows that were already approved before this rule kept their approval and show "Approved" without a name.
 
 ### Updating an imported flow
 
@@ -191,4 +197,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.12, last edited 12.11.2026
+v1.13, last edited 14.11.2026

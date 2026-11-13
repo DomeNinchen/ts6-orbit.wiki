@@ -73,6 +73,13 @@ Users who may move clients also get the actions:
 | **Take** | Pick an available supporter; a room is created and the client and the supporter are moved into it. |
 | **Remove** | After a confirmation, the waiting client leaves the queue and is moved to the server's default channel (staying in the waiting channel would queue them again). |
 | **Mark done** | Ends a case in progress, for example when client and supporter stay together after the help is over. |
+| **Bring back** | Only shown after a take failed and the client could not be moved back (see below): moves the client into the waiting channel and removes the room left from that try if it is empty. |
+
+### When a take fails
+
+If TeamSpeak refuses a step of **Take** (for example the manager's query login may not move that supporter), the take is undone: the client goes back into the waiting channel and keeps their place, and the room made for the case is removed again if nobody is in it. The message names the step that failed and what TeamSpeak answered, which usually points at a missing permission of the query login (or the bot identity, if one is set up). A second try reuses an empty room from the failed one instead of creating another.
+
+If moving the client back fails as well, the case stays waiting and shows where the client was afterwards and whether the room still exists, with a **Bring back** action. Fix the cause first (the message names it), then bring the client back or take the case again. If nobody does, the case ends after the grace period like any client who left the waiting channel.
 
 ## On the dashboard and in bot flows
 
@@ -90,10 +97,10 @@ A restart of the manager works the same way: open cases are kept, and whoever jo
 | | Needs |
 |---|---|
 | See the queue and the recent cases | The same right as the [client list](Clients) |
-| Take, remove, mark done | The right to move clients (Moderator, Server Admin, Admin by default) |
+| Take, bring back, remove, mark done | The right to move clients (Moderator, Server Admin, Admin by default) |
 | Add, set up and delete queues | Admin only |
 
 Which web user took, removed or closed a case is shown only to users who may do that themselves. Take, remove, mark done and saving the settings appear in the [Change Log](Change-Log); a case moving along on its own does not, since it changes nothing on the server.
 
 ***
-v0.3, last edited 10.11.2026
+v0.4, last edited 14.11.2026
