@@ -93,7 +93,7 @@ A music bot can play the **sound** of a channel that is live right now: a Twitch
 * **Switch and time limit.** Under **Settings → Streaming** an admin can switch live streams off (on by default) and set a limit in minutes after which a live stream ends (0 = no limit). [Pausing when nobody is there](#pausing-when-nobody-is-there) applies to live streams as well.
 * **Signed-in content** (subscriber-only, age-restricted) uses the same cookie file as YouTube, see [Age-restricted and members-only content](#age-restricted-and-members-only-content).
 * **Not for the library.** A live link cannot be downloaded into the media library; that request is refused with a message.
-* **As a video stream** (`!stream`) a live channel is refused for now, with a message that says so.
+* **As a video stream** (`!stream` or the Video tab) a live channel plays with picture and sound, see [Video streaming](#video-streaming). That is a separate switch, off by default.
 
 A live stream is continuous load: it keeps one ffmpeg process and the stream's bandwidth busy for as long as it runs. Only stream content you are allowed to pass on.
 
@@ -124,7 +124,7 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 ## Video streaming
 
-Sources can be YouTube, Twitch, a direct URL, or a video already in your library. A channel that is live right now is refused as a video stream; its sound can be played instead, see [Live streams](#live-streams). YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
+Sources can be YouTube, Twitch, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
 ### Video length limit
 
@@ -206,4 +206,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.20, last edited 12.11.2026
+v0.21, last edited 13.11.2026
