@@ -85,7 +85,7 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the 
 
 ## Live streams
 
-A music bot can play the **sound** of a channel that is live right now: a Twitch channel, a YouTube live, or anything else yt-dlp reports as live. Use `!play <link>` / `!queue <link>` in the channel chat or play the link from the web interface, the same way as a song.
+A music bot can play the **sound** of a channel that is live right now: a Twitch or Kick channel, a YouTube live, or anything else yt-dlp reports as live. Use `!play <link>` / `!queue <link>` in the channel chat or play the link from the web interface, the same way as a song.
 
 * **It plays until it is stopped or skipped.** A live entry has no length, so it holds the queue: what comes after it starts once someone skips or stops it, or the channel ends its broadcast.
 * **Short dropouts are bridged.** If the connection breaks, the bot looks the stream up again, up to three times in a row. If the stream delivers too little sound for a while, the bot pauses until a few seconds are buffered instead of stuttering.
@@ -94,6 +94,7 @@ A music bot can play the **sound** of a channel that is live right now: a Twitch
 * **Signed-in content** (subscriber-only, age-restricted) uses the same cookie file as YouTube, see [Age-restricted and members-only content](#age-restricted-and-members-only-content).
 * **Not for the library.** A live link cannot be downloaded into the media library; that request is refused with a message.
 * **As a video stream** (`!stream` or the Video tab) a live channel plays with picture and sound, see [Video streaming](#video-streaming). That is a separate switch, off by default.
+* **Title and preview picture.** The bot shows the stream's own title (what the broadcaster set, not just the channel name) with the channel as the artist, and looks both up again every few minutes, so its nickname, its description and the web interface follow a renamed stream. The bot card and the Video tab show the stream's preview picture; the manager's backend loads it, so the platform does not see who views the manager.
 * **In the web interface** a live entry carries a red **LIVE** badge instead of a length (bot card, Queue tab, Video tab, request history). Whoever has the bot open gets a short notice when a live stream ends and why (channel offline, time limit, no longer reachable). If live streams are switched off, the web interface says so and offers admins a way to the setting.
 
 A live stream is continuous load: it keeps one ffmpeg process and the stream's bandwidth busy for as long as it runs. Only stream content you are allowed to pass on.
@@ -125,11 +126,11 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 ## Video streaming
 
-Sources can be YouTube, Twitch, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube and Twitch sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
+Sources can be YouTube, Twitch, Kick, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube, Twitch and Kick sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
 ### Video length limit
 
-YouTube and Twitch videos are limited to **15 minutes by default**. An admin can raise that under **Settings → Streaming → Longest video for a stream (minutes)**, from 1 up to 240 minutes (backend 2.99.0 and frontend 3.116.0 or later; before that the 15 minutes were fixed). A longer video is refused with a message that names the limit and where to raise it. Because the whole video is downloaded before it plays, a long one takes correspondingly longer to start; the time the download may take grows with the limit. Library files and direct URLs are not affected by the limit.
+YouTube, Twitch and Kick videos are limited to **15 minutes by default**. An admin can raise that under **Settings → Streaming → Longest video for a stream (minutes)**, from 1 up to 240 minutes (backend 2.99.0 and frontend 3.116.0 or later; before that the 15 minutes were fixed). A longer video is refused with a message that names the limit and where to raise it. Because the whole video is downloaded before it plays, a long one takes correspondingly longer to start; the time the download may take grows with the limit. Library files and direct URLs are not affected by the limit.
 
 ### The stream queue
 
@@ -208,4 +209,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.22, last edited 13.11.2026
+v0.23, last edited 13.11.2026
