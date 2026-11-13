@@ -94,6 +94,7 @@ A music bot can play the **sound** of a channel that is live right now: a Twitch
 * **Signed-in content** (subscriber-only, age-restricted) uses the same cookie file as YouTube, see [Age-restricted and members-only content](#age-restricted-and-members-only-content).
 * **Not for the library.** A live link cannot be downloaded into the media library; that request is refused with a message.
 * **As a video stream** (`!stream` or the Video tab) a live channel plays with picture and sound, see [Video streaming](#video-streaming). That is a separate switch, off by default.
+* **In the web interface** a live entry carries a red **LIVE** badge instead of a length (bot card, Queue tab, Video tab, request history). Whoever has the bot open gets a short notice when a live stream ends and why (channel offline, time limit, no longer reachable). If live streams are switched off, the web interface says so and offers admins a way to the setting.
 
 A live stream is continuous load: it keeps one ffmpeg process and the stream's bandwidth busy for as long as it runs. Only stream content you are allowed to pass on.
 
@@ -197,6 +198,7 @@ The description refreshes whenever something actually changes, plus roughly ever
 * **The same list in the play dialog:** a bot's **Play…** dialog has a **History** tab with these entries and the same two buttons, for that bot.
 * **Loading takes a moment:** a song that is not downloaded yet is fetched first, which can take several seconds. The clicked button shows a spinner until the song starts.
 * **What is recorded:** a song that is fetched from a link or a search — through `!play` and `!queue` in the chat, or the same actions in the web interface. Radio stations, tracks that are already in the library and video streams (`!stream`) are not.
+* **Live channels** are marked **LIVE** (from frontend 3.130.0 on; older entries have no badge). Playing one again starts the channel anew, so it only works while the channel is live.
 * **One row per link.** Asking for the same song again does not add a second row; it moves the existing one to the top with the new time.
 * **Per server connection, newest 25.** The list belongs to the selected connection (all its virtual servers and bots together). Only the latest 25 entries are kept; older ones are deleted when a new song is requested. It records the song, not who asked.
 * There is nothing to delete or clear by hand, and it does not need WebQuery, so it is also there on a connection added [without an API key](#on-a-connection-without-webquery).
@@ -206,4 +208,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.21, last edited 13.11.2026
+v0.22, last edited 13.11.2026
