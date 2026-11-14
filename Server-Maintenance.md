@@ -24,9 +24,20 @@ Restoring is a heavy operation that reshapes the target server to match the file
 - **Files in the channels are dropped** unless **Keep the files in the channels** stays ticked (it is by default); with it they move to the restored channels.
 - **TeamSpeak does not check permissions while restoring**, so a snapshot can hand out permissions nobody would otherwise have. Only restore snapshots from a source you trust. Note this is the *TeamSpeak server's* structure; it is not the same as backing up **this app's** own data, which the [Backups](Backups) page does (and the `data/` volume covered in [Deployment](Deployment#what-to-back-up)).
 
+### Comparing a snapshot with the server
+
+**Compare with server** opens the snapshot comparison (admins only). It shows what differs between a snapshot and the virtual server as it is now, and changes nothing - a good look before restoring anything.
+
+- **Source:** a [backup](Backups#teamspeak-snapshots) that holds a snapshot of this virtual server, or a snapshot file like the ones **Create** downloads. Snapshots protected with a password cannot be compared.
+- **What is compared:** server groups, channel groups and channels, each with its permissions. Every object that differs is listed as **new** (only on the server now), **removed** (only in the snapshot) or **changed**, with the fields and permissions side by side: in the snapshot, and now. A permission shows its value and whether it is negated or skipped. For channels this includes the parent channel and the position (the channel it is sorted below).
+- **Matched by ID:** a group that was deleted and created again under the same name is a different group to TeamSpeak, so it shows up as removed *and* new. After a full restore every channel has a new ID, so an older snapshot then shows all channels as removed and new.
+- **Not compared:** server settings, client permissions and memberships. Server keys, password hashes and client identities in the snapshot are never shown.
+- The current state is read as a fresh snapshot for the comparison and is not stored. A comparison does not appear in the [Change Log](Change-Log).
+- Search (name, ID or permission), a filter by kind and pages keep a long list readable.
+
 ## Danger Zone
 
 **Reset all permissions** returns the virtual server's permissions to TeamSpeak's defaults. It asks for confirmation because it is exactly as destructive as it sounds — every custom permission you've set across every group and channel is gone. Take a snapshot first. There is no undo beyond restoring one.
 
 ***
-v0.4, last edited 29.10.2026
+v0.5, last edited 14.11.2026

@@ -266,6 +266,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-Maintenance">Server Maintenance</a></summary>
 
 * [Snapshots](Server-Maintenance#snapshots)
+* [Comparing a snapshot](Server-Maintenance#comparing-a-snapshot-with-the-server)
 * [Danger Zone](Server-Maintenance#danger-zone)
 
 </details>

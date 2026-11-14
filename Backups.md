@@ -52,7 +52,7 @@ From how many profiles on the backup is automatic is set on the card **Backup be
 
 If the backup fails, for example because the account the manager connects with may not take snapshots, nothing is deleted. The dialog shows the reason and offers **Delete without a backup**, which the [Change Log](Change-Log) records. A backup without the server's snapshot is not kept, since it could not bring anything back.
 
-What it can bring back: deleted groups, channels and profiles, by putting the snapshot back on the [Server Maintenance](Server-Maintenance#snapshots) page. That replaces the **whole** virtual server with the state at the time of the backup, and channels get new IDs, so it is a way back after a mistake, not an undo button. Bans, icons, kicks and moves are not in a snapshot, so those actions have no backup step.
+What it can bring back: deleted groups, channels and profiles, by putting the snapshot back on the [Server Maintenance](Server-Maintenance#snapshots) page. That replaces the **whole** virtual server with the state at the time of the backup, and channels get new IDs, so it is a way back after a mistake, not an undo button. To see first what differs between the backup's snapshot and the server now, [compare them](Server-Maintenance#comparing-a-snapshot-with-the-server). Bans, icons, kicks and moves are not in a snapshot, so those actions have no backup step.
 
 ## Testing a backup
 
@@ -118,4 +118,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. [Temporary group memberships](Server-and-Channel-Groups#temporary-memberships) come back as the backup knew them, while the groups themselves live on the TeamSpeak server: a deadline that ran out since the backup is removed right after the start, and a deadline given after the backup is no longer known, so that client keeps the group until you remove it or set a new deadline. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.7, last edited 05.11.2026
+v0.8, last edited 14.11.2026
