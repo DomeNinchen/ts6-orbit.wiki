@@ -46,7 +46,7 @@ Restoring a backup on this page only replaces the manager's own database. A Team
 
 ## Before a deletion
 
-Some deletions are backed up automatically first: deleting a [server or channel group](Server-and-Channel-Groups#bulk-selection), a [channel](Channels#deleting), or many [client-database profiles](Client-Database#deleting) at once. Such a backup holds the database plus a snapshot of **that one virtual server**, whether or not *Include TeamSpeak snapshots* is on. It is listed as **Before deletion**, and the newest 10 of them stay, counted apart from the scheduled ones. When the page deletes several groups at once, they share one backup.
+Some deletions are backed up automatically first: deleting a [server or channel group](Server-and-Channel-Groups#bulk-selection), a [channel](Channels#deleting), many [client-database profiles](Client-Database#deleting) at once, or a whole [virtual server](Virtual-Servers-and-Instance#deleting-a-virtual-server) (always a fresh backup). Such a backup holds the database plus a snapshot of **that one virtual server**, whether or not *Include TeamSpeak snapshots* is on. It is listed as **Before deletion**, and the newest 10 of them stay, counted apart from the scheduled ones. When the page deletes several groups at once, they share one backup.
 
 From how many profiles on the backup is automatic is set on the card **Backup before deletions** (10 by default). Below that number the delete dialog shows the last backup that holds a snapshot of this server, with a **Back up now** button. Anyone allowed to run the deletion may use it; it only makes a backup of this kind.
 
@@ -118,4 +118,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. [Temporary group memberships](Server-and-Channel-Groups#temporary-memberships) come back as the backup knew them, while the groups themselves live on the TeamSpeak server: a deadline that ran out since the backup is removed right after the start, and a deadline given after the backup is no longer known, so that client keeps the group until you remove it or set a new deadline. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.9, last edited 14.11.2026
+v0.10, last edited 14.11.2026

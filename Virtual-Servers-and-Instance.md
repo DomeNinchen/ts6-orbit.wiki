@@ -19,7 +19,17 @@ The page opens with four counters — **Servers** (online + offline), **Autostar
 
 **Delete** works only on a **stopped** virtual server; on a running one the button is greyed out and says to stop it first. So deleting is always two steps: **Stop** (which disconnects everybody), then **Delete**.
 
-The dialog says what goes with the server: its channels and their files, server and channel groups, permissions, the client database, bans, icons and tokens. It cannot be undone. A snapshot ([Server Maintenance](Server-Maintenance)) brings back only part of it — groups, channels and client profiles, but no bans, icons or channel files — so take one first if you might need the server again. To confirm, type the server's name. When it is the instance's first server (SID 1) or the last one left, the dialog warns about that too; without any virtual server nobody can connect until a new one is created.
+The dialog says what goes with the server: its channels and their files, server and channel groups, permissions, the client database, bans, icons and tokens. It cannot be undone. To confirm, type the server's name. When it is the instance's first server (SID 1) or the last one left, the dialog warns about that too; without any virtual server nobody can connect until a new one is created.
+
+**Backup first.** Before deleting, the manager takes a backup: its database plus a snapshot of that virtual server, listed on the [Backups](Backups#before-a-deletion) page as *Before deletion*. If the backup fails, nothing is deleted; the dialog shows why and offers **Delete without a backup**. The snapshot brings back only part of the server — groups, channels and client profiles, but no bans, icons or channel files. To use it, create a new virtual server and put the snapshot back there ([Server Maintenance](Server-Maintenance#snapshots)).
+
+**The manager's own data for that server** is tidied up right after the deletion, and the dialog lists what was done:
+
+* removed: users' access to this virtual server ([Users and Roles](Users-and-Roles)), protected groups, raid protection settings and the notice settings of temporary groups;
+* ended: open temporary group memberships (they stay in the list as history);
+* switched off: its support queues and its bot flows, so they do not fail on every run;
+* left as they are: embed widgets that show this server — the dialog names them, edit or delete them yourself;
+* kept until their retention ends: change log, statistics, connection journal, raid incidents and support cases.
 
 Good to know:
 
@@ -75,4 +85,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.4, last edited 14.11.2026
+v0.5, last edited 14.11.2026
