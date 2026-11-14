@@ -1,6 +1,6 @@
 # Virtual Servers and Instance
 
-One TeamSpeak installation — the **instance** — can run several **virtual servers**, each with its own port, channels, groups and clients. Three pages deal with that structure: **Virtual Servers** (*Overview*) lists, starts, stops and creates them, **Instance** (*System*) shows and edits what is shared by all of them - both for admins only - and **Advanced Settings** (*System*) edits the settings of the one virtual server you have selected, which server admins may do as well. The routine whole-server operations — a global message, snapshots, resetting permissions — are on [Server Maintenance](Server-Maintenance).
+One TeamSpeak installation — the **instance** — can run several **virtual servers**, each with its own port, channels, groups and clients. Three pages deal with that structure: **Virtual Servers** (*Overview*) lists, starts, stops, creates and deletes them, **Instance** (*System*) shows and edits what is shared by all of them - both for admins only - and **Advanced Settings** (*System*) edits the settings of the one virtual server you have selected, which server admins may do as well. The routine whole-server operations — a global message, snapshots, resetting permissions — are on [Server Maintenance](Server-Maintenance).
 
 Some installations run only one virtual server — a licence can limit it to one — and the pages then simply show that one.
 
@@ -11,8 +11,23 @@ The page opens with four counters — **Servers** (online + offline), **Autostar
 * the name, an **ONLINE** or **OFFLINE** badge, its **SID** (the virtual server ID that appears in the Query Console's `use sid=…`), its port and, while it runs, the **users / slots** and the uptime. Users are all connected clients without the ServerQuery connections, the same figure as on the [Dashboard](Dashboard#history-over-days-and-weeks);
 * **Select** makes it the virtual server the rest of the app works on (the Dashboard, Channels, Clients and so on follow it); **Deselect** lets go again. The selected one is marked. The selection is also in the header.
 * **Start** and **Stop**. **Stop does not ask for confirmation** and disconnects everybody on that virtual server.
+* **Delete**, see [below](#deleting-a-virtual-server).
 
-**Create Server** asks for a name, the number of slots (32 by default), optionally a port (empty means the first free one) and whether it should start together with the instance. The page has no delete button: removing a virtual server is a job for the [Query Console](Query-Console) (`serverdelete`, which the console treats as dangerous and asks you to confirm by name).
+**Create Server** asks for a name, the number of slots (32 by default), optionally a port (empty means the first free one) and whether it should start together with the instance.
+
+### Deleting a virtual server
+
+**Delete** works only on a **stopped** virtual server; on a running one the button is greyed out and says to stop it first. So deleting is always two steps: **Stop** (which disconnects everybody), then **Delete**.
+
+The dialog says what goes with the server: its channels and their files, server and channel groups, permissions, the client database, bans, icons and tokens. It cannot be undone. A snapshot ([Server Maintenance](Server-Maintenance)) brings back only part of it — groups, channels and client profiles, but no bans, icons or channel files — so take one first if you might need the server again. To confirm, type the server's name. When it is the instance's first server (SID 1) or the last one left, the dialog warns about that too; without any virtual server nobody can connect until a new one is created.
+
+Good to know:
+
+* TeamSpeak never hands out the SID of a deleted server again; a new server always gets a new number.
+* The port is free again right away and can be given to a new server.
+* A stopped server can show up as **ONLINE VIRTUAL**: TeamSpeak keeps it open in the background because a query connection (such as the manager's own statistics) asked it something. It has no clients and counts as stopped; **Delete** works on it.
+* If the server was started again or deleted elsewhere while the dialog was open, the page says so and refreshes the list. If the manager's query account lacks the TeamSpeak right to delete virtual servers, the page names that right.
+* Only admins can delete a virtual server. The [Query Console](Query-Console) can still do it too (`serverdelete`, which it treats as dangerous).
 
 The Autostart Slots figure is left as "—" when TeamSpeak does not report the slots of a stopped autostart server, because a partial sum would be wrong.
 
@@ -60,4 +75,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.3, last edited 30.10.2026
+v0.4, last edited 14.11.2026

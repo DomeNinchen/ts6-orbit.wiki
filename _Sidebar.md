@@ -77,6 +77,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Virtual-Servers-and-Instance">Virtual Servers and Instance</a></summary>
 
 * [Virtual Servers](Virtual-Servers-and-Instance#virtual-servers)
+* [Deleting a virtual server](Virtual-Servers-and-Instance#deleting-a-virtual-server)
 * [Instance](Virtual-Servers-and-Instance#instance)
 * [Advanced Settings](Virtual-Servers-and-Instance#advanced-settings)
 
