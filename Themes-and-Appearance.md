@@ -20,12 +20,13 @@ Petrol and Chalk were made for Lounge but work with both layouts, as do all the 
 
 ## Finding a page quickly
 
-The **Search** button in the header opens a search over the pages and the Settings tabs; the keyboard shortcut is **Ctrl+K** (**Cmd+K** on a Mac), from any page. In Cockpit on a phone the button sits at the top of the menu drawer instead of the header.
+The **Search** button in the header opens a search over the pages, the Settings tabs and the objects of the selected server; the keyboard shortcut is **Ctrl+K** (**Cmd+K** on a Mac), from any page. In Cockpit on a phone the button sits at the top of the menu drawer instead of the header.
 
 - **Type part of a name** in the interface language or in English; case, accents and umlauts written out (`ae`, `oe`, `ue`) do not matter, and several words narrow the list down.
-- **It lists only what you may open**: exactly the pages your navigation shows for your role and the selected server, and the Settings tabs your role has. It is a shortcut, not a way around a permission.
-- **Arrow keys, Enter and Escape** move, open and close it; with an empty search field it shows the last pages you opened from it. That short list is kept in this browser only (see [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser)).
-- Typing asks the server nothing; the search runs in the browser.
+- **Server objects** appear once you type: online clients, channels, server and channel groups, bot flows of the selected virtual server and music bots of the selected connection, a handful of each kind. Picking one opens its page right at it: the client list filtered to that name, the channel unfolded and outlined, the server group selected, the channel group or music bot outlined, the flow in its editor.
+- **It lists only what you may open**: exactly the pages your navigation shows for your role and the selected server, the Settings tabs your role has, and only the kinds of objects whose page you may open. It is a shortcut, not a way around a permission. On a connection without WebQuery, clients, channels and groups are left out and the search says so.
+- **Arrow keys, Enter and Escape** move, open and close it; with an empty search field it shows what you last opened from it, pages and objects alike (an object that no longer exists drops out). That short list is kept in this browser only (see [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser)).
+- Opening the search loads the lists it needs once; typing asks the server nothing.
 
 ## Installation default vs. personal choice
 
@@ -48,4 +49,4 @@ The interface is available in **English, German and French**. **Settings → Web
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.5, last edited 14.11.2026
+v0.6, last edited 14.11.2026

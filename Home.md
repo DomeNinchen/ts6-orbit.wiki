@@ -39,7 +39,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 | See who changed what through the web interface, with which values and result, and who tried more than their role allows | [Change Log](Change-Log) |
 | Back up this app's database now or on a schedule, test a backup, download it, or restore one | [Backups](Backups) |
 | Change the theme, the accent colour or the language | [Themes and Appearance](Themes-and-Appearance) |
-| Jump to any page or settings tab by typing its name (Ctrl+K) | [Themes and Appearance → Finding a page quickly](Themes-and-Appearance#finding-a-page-quickly) |
+| Jump to any page, settings tab, client, channel, group, flow or music bot by typing its name (Ctrl+K) | [Themes and Appearance → Finding a page quickly](Themes-and-Appearance#finding-a-page-quickly) |
 | Find a setting, schedule restarts, or check whether an update is out | [Administration](Administration) |
 | Find out why something silently isn't happening | [Troubleshooting](Troubleshooting) |
 | Look up an environment variable | [Configuration](Configuration) |
@@ -70,4 +70,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.25, last edited 14.11.2026
+v0.26, last edited 14.11.2026
