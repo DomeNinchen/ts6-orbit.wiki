@@ -40,7 +40,7 @@ When a backup fails - scheduled or not - the page shows a notice with the reason
 
 ## TeamSpeak snapshots
 
-Switch on **Include TeamSpeak snapshots** (off by default) and every backup - manual or scheduled - also holds a snapshot of each virtual server of every connection that has WebQuery: settings, channels, groups, permissions and the server's known client identities, not its files. Each server gets its own file, in the format the [Server Maintenance](Server-Maintenance#snapshots) page restores. A server that does not answer is noted in the backup's description and the backup goes on without it. The list shows how many snapshots a backup holds; they come with its ZIP (in a folder named after the backup) and are deleted with it.
+Switch on **Include TeamSpeak snapshots** (off by default) and every backup - manual or scheduled - also holds a snapshot of each virtual server of every connection that has WebQuery: settings, channels, groups, permissions and the server's known client identities, not its files. Each server gets its own file, in the format the [Server Maintenance](Server-Maintenance#snapshots) page restores. A server that does not answer is noted in the backup's description and the backup goes on without it. The list shows how many snapshots a backup holds; they come with its ZIP (in a folder named after the backup) and are deleted with it. **Compare** next to such a backup shows what differs between its snapshot and the server now, or another backup ([Comparing a snapshot](Server-Maintenance#comparing-a-snapshot-with-the-server)); for a backup with snapshots of several virtual servers it asks which one.
 
 Restoring a backup on this page only replaces the manager's own database. A TeamSpeak snapshot is put back separately, on the Server Maintenance page, because that changes the TeamSpeak server itself.
 
@@ -118,4 +118,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. [Temporary group memberships](Server-and-Channel-Groups#temporary-memberships) come back as the backup knew them, while the groups themselves live on the TeamSpeak server: a deadline that ran out since the backup is removed right after the start, and a deadline given after the backup is no longer known, so that client keeps the group until you remove it or set a new deadline. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.8, last edited 14.11.2026
+v0.9, last edited 14.11.2026

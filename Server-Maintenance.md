@@ -26,10 +26,10 @@ Restoring is a heavy operation that reshapes the target server to match the file
 
 ### Comparing a snapshot with the server
 
-**Compare with server** opens the snapshot comparison (admins only). It shows what differs between a snapshot and the virtual server as it is now, and changes nothing - a good look before restoring anything.
+**Compare with server** opens the snapshot comparison (admins only); **Compare** next to a backup on the [Backups](Backups#teamspeak-snapshots) page opens it with that backup already chosen. It shows what differs between two states of the virtual server and changes nothing - a good look before restoring anything.
 
-- **Source:** a [backup](Backups#teamspeak-snapshots) that holds a snapshot of this virtual server, or a snapshot file like the ones **Create** downloads. Snapshots protected with a password cannot be compared.
-- **What is compared:** server groups, channel groups and channels, each with its permissions. Every object that differs is listed as **new** (only on the server now), **removed** (only in the snapshot) or **changed**, with the fields and permissions side by side: in the snapshot, and now. A permission shows its value and whether it is negated or skipped. For channels this includes the parent channel and the position (the channel it is sorted below).
+- **Before and after:** each side is a [backup](Backups#teamspeak-snapshots) that holds a snapshot of this virtual server or a snapshot file like the ones **Create** downloads; the after side can also be the server as it is now (the default). So you can compare a backup with the server, or two backups (or a file and a backup) with each other. Snapshots protected with a password cannot be compared.
+- **What is compared:** server groups, channel groups and channels, each with its permissions. Every object that differs is listed as **new** (only on the after side), **removed** (only on the before side) or **changed**, with the fields and permissions side by side under the names of the two sides. A permission shows its value and whether it is negated or skipped. For channels this includes the parent channel and the position (the channel it is sorted below).
 - **Matched by ID:** a group that was deleted and created again under the same name is a different group to TeamSpeak, so it shows up as removed *and* new. After a full restore every channel has a new ID, so an older snapshot then shows all channels as removed and new.
 - **Not compared:** server settings, client permissions and memberships. Server keys, password hashes and client identities in the snapshot are never shown.
 - The current state is read as a fresh snapshot for the comparison and is not stored. A comparison does not appear in the [Change Log](Change-Log).
@@ -40,4 +40,4 @@ Restoring is a heavy operation that reshapes the target server to match the file
 **Reset all permissions** returns the virtual server's permissions to TeamSpeak's defaults. It asks for confirmation because it is exactly as destructive as it sounds — every custom permission you've set across every group and channel is gone. Take a snapshot first. There is no undo beyond restoring one.
 
 ***
-v0.5, last edited 14.11.2026
+v0.6, last edited 14.11.2026
