@@ -109,6 +109,18 @@ What the check follows, all measured on a TeamSpeak 6 server:
 
 This is about permissions *inside TeamSpeak*. Whether a user of this web interface may kick or ban through it is a separate matter: see [Users and Roles](Users-and-Roles). Anyone who can open the Permission Overview can use this tab.
 
+#### What if
+
+The same question can be asked for a planned change before it is saved: the answer is computed once with the current rights and once as if the change were already made, side by side with every check. Nothing is changed on the server, and the preview leaves no entry in the change log. For now this is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
+
+What can be planned, up to 20 changes at once:
+
+* **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back.
+* **A server group's value** of a permission: set, change or remove it. It counts for whoever is a member after the planned changes, the one who acts and the target alike.
+* **A client's own value** of a permission (client permissions): set, change or remove it.
+
+Channel groups and channel permissions are not part of it yet. Changes that cannot happen (adding a client to a group it is already in, to the default group or to a template or query group, the same entry changed twice) are refused with a reason instead of being guessed.
+
 ### Automatic Groups
 
 **Admins only.** This is the one mode that does not edit a single entity: it adds permissions to, or removes them from, a whole kind of server group at once, on every virtual server of the TeamSpeak instance. It is TeamSpeak's own `servergroupautoaddperm` and `servergroupautodelperm`.
@@ -149,4 +161,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.8, last edited 03.11.2026
+v0.9, last edited 14.11.2026

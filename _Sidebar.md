@@ -144,6 +144,7 @@
 * [Find Permission](Permissions#find-permission)
 * [Permission Overview](Permissions#permission-overview)
 * [Why?](Permissions#why)
+* [What if](Permissions#what-if)
 * [Automatic Groups](Permissions#automatic-groups)
 * [Export and import groups](Permissions#exporting-and-importing-groups)
 
