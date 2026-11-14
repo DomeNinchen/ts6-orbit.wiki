@@ -118,6 +118,14 @@ The [Query Console's live events](Query-Console#live-events) arrive as one long-
 * **A proxy of your own in front of that** has to do the same. Traefik, Caddy and CDNs have not been tested here; if events arrive in bursts or not at all while everything else works, check response buffering and idle timeouts for that path first.
 * The page treats a stream that has been silent for 45 seconds as dead and opens a new one, so a proxy that drops idle connections only costs a short gap.
 
+## Webhooks behind a reverse proxy
+
+[Bot flow webhooks](Bot-Flows#calling-a-webhook) are the one part of the manager that outside systems call without signing in, so two things about the proxies in front matter:
+
+* **Callers send the secret in the `X-Webhook-Secret` header.** Proxies write the full address of every request into their access logs, query string included, but usually not the request headers. A secret in the address (`?secret=...`) therefore ends up in every proxy log on the way and in anything that collects those logs. The Bot Flows page shows which flows still get calls of that form.
+* **The smallest body limit on the way wins.** The manager accepts webhook bodies up to its own limit (1 MB by default, adjustable on the Bot Flows page). The frontend container's nginx lets far more through, but a proxy of your own may stop earlier: nginx, for example, refuses anything above its default of 1 MB with its own 413 page before the manager sees it. If a caller needs more, raise the limit in both places (in nginx that is `client_max_body_size`, which can be set for the webhook path alone).
+* **Rate limits count per visitor address**, so `TRUST_PROXY` has to be right ([above](#the-visitors-address-behind-a-reverse-proxy)); otherwise every caller shares the proxy's address and its limit.
+
 ## Running unprivileged
 
 None of the three containers runs as root. The backend and the sidecar run as uid/gid `1000` (they share the music volume, so they have to agree), the frontend's nginx as uid `101`.
@@ -195,4 +203,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.20, last edited 10.11.2026
+v0.21, last edited 14.11.2026

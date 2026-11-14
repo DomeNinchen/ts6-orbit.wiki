@@ -22,7 +22,11 @@ Only event and command triggers need SSH, because those are the live server-side
 
 ### Calling a webhook
 
-A webhook trigger has a path, an HTTP method (or "any") and a secret. The URL is the manager's address followed by `/api/bots/webhook/` and the path; the caller sends the secret in an `X-Webhook-Secret` header (a `secret` query parameter works too, but ends up in proxy logs). Either way the secret is not part of the event data: `{{event.webhook_query}}` holds only the other query parameters. A trigger without a secret never fires. Several flows may share one path; a call then starts every one of them whose secret matches.
+A webhook trigger has a path, an HTTP method (or "any") and a secret. The URL is the manager's address followed by `/api/bots/webhook/` and the path; the caller sends the secret in the **`X-Webhook-Secret` header**. The trigger's settings in the editor show an example call with the real URL, the secret left as a placeholder. A trigger without a secret never fires, and the webhook templates ask for one. Several flows may share one path; a call then starts every one of them whose secret matches. The secret is never part of the event data.
+
+The older form with the secret in the address (`?secret=...`) still works while the admin setting **Allow ?secret= in the address** (Bot Flows page, **Webhooks** card) is on, which it is by default. Addresses end up in the access logs of every proxy on the way, headers usually don't, so each flow counts the calls that still use the address: the flow's card shows a badge with the number, and the webhook trigger in the editor a warning with the time of the last one. Switch those callers to the header; once no flow shows the badge any more, the setting can be turned off, and such calls then get 404. `{{event.webhook_query}}` holds only the other query parameters.
+
+Before a call reaches any flow, the manager checks its size and how often the caller's address has called (the same **Webhooks** card, admin only): a body of at most **1 MB**, at most **120** calls with a matching secret and **10** failed calls (unknown path or wrong secret) per address and minute. Failed calls are counted apart and much more strictly, so somebody guessing secrets is stopped long before a real caller from another address notices, and the [Connection Journal](Connection-Journal) records the address once a minute while it is held back. Behind a reverse proxy the address is only right with the right `TRUST_PROXY` ([Deployment](Deployment#the-visitors-address-behind-a-reverse-proxy)). A proxy in front can have a smaller body limit of its own ([Deployment](Deployment#webhooks-behind-a-reverse-proxy)).
 
 What the caller gets back:
 
@@ -31,12 +35,18 @@ What the caller gets back:
 | **200** `{"triggered": n, "dropped": m}` | `n` flows started; `m` were already running their maximum number of executions and did not start this time |
 | **429** `{"triggered": 0, "dropped": m}` with `Retry-After` | Every matching flow was busy; nothing ran. Try again after the given seconds |
 | **404** `{"error": "Not found"}` | Unknown path, wrong method or wrong secret — deliberately the same answer for all three, so nobody can probe for valid paths |
+| **413** `{"error": "Request body is too large"}` | The body is above the size limit; nothing ran |
+| **429** `{"error": "Too many ..."}` with `Retry-After` | This address made too many calls (or too many failed ones) this minute; nothing ran |
 
 A caller that must not lose an event should retry on 429: nothing ran. A 200 with `dropped` above 0 means only some of the flows on that path ran; retrying the same call would start the others again, so give a flow that must never miss a call a path of its own.
 
 ### How many runs at once
 
 One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the flow's [execution list](#watching-a-flow-run) has an entry for them, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). Executions still running when a flow is switched off or saved keep counting until they end (one that waits in a Delay ends as [cancelled](#when-the-backend-restarts) once its Delay is over, if the flow is still off), and executions that go on after a backend restart count again. The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
+
+### How long one run may take
+
+A run ends as **failed** with the reason "Time limit" once it has run longer than a set time in total — by default **30 minutes**, counted from its start, also across a [backend restart](#when-the-backend-restarts). The check happens before every node and when a Delay ends: a run waiting in a Delay is not woken early, it ends when the Delay is over, and a WebQuery command or HTTP request already under way still finishes. The value is set on the same **Executions: retention and limit** card (0 to 1440 minutes, 0 = no limit) and applies to running executions too. Most flows finish in seconds; a flow built to wait on purpose, with many Delays in a row, needs a higher value. The [test mode](#testing-a-flow) is never limited.
 
 ## Actions
 
@@ -172,13 +182,13 @@ Testing needs the same right as editing flows. The same test is available to scr
 
 ## Watching a flow run
 
-Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, [waiting](#when-the-backend-restarts) in a Delay (with the time it ends), completed (with how long it took), failed (with the error), [interrupted](#when-the-backend-restarts) by a backend restart (with the reason and the node it had started last), [cancelled](#when-the-backend-restarts) because the flow was switched off while it waited, or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
+Each execution is recorded with its per-node log — the place to look when a flow "did nothing." In the flow editor, **Executions** in the toolbar opens a side panel with the flow's last 50 runs: running, [waiting](#when-the-backend-restarts) in a Delay (with the time it ends), completed (with how long it took), failed (with the error, including runs stopped at the [time limit](#how-long-one-run-may-take)), [interrupted](#when-the-backend-restarts) by a backend restart (with the reason and the node it had started last), [cancelled](#when-the-backend-restarts) because the flow was switched off while it waited, or [dropped](#how-many-runs-at-once) at the concurrency limit, with how many triggers that entry stands for (the count is final once that minute is over). Click a run to see its log line by line, with level and node name. The panel refreshes itself every few seconds while it is open, so you can leave it open, trigger the flow, and watch the run appear. Admins and bot operators see it, like the editor itself. Combined with **Settings → Debug → ServerQuery Debug** (which logs the exact command sent and TeamSpeak's exact answer, see [Troubleshooting](Troubleshooting)), it's usually quick to tell a trigger problem from an action problem.
 
 ### When the backend restarts
 
 A run lives in the backend process. What happens to it when that process ends — an update, a restart, a crash — depends on where the run is at that moment:
 
-- **Waiting in a Delay with nothing else pending** — no other branch of the flow still to run behind it, not inside a Loop, and not sitting in a channel the run created: the run keeps its place. The execution list shows it as **Waiting**, with the time its Delay ends. After the restart it waits out the rest, then goes on with its variables, and its next action runs once. If the backend only comes back more than 5 minutes after the Delay ended, the run is **Interrupted** instead: its moment has passed.
+- **Waiting in a Delay with nothing else pending** — no other branch of the flow still to run behind it, not inside a Loop, and not sitting in a channel the run created: the run keeps its place. The execution list shows it as **Waiting**, with the time its Delay ends. After the restart it waits out the rest, then goes on with its variables, and its next action runs once. If the backend only comes back more than 5 minutes after the Delay ended, the run is **Interrupted** instead: its moment has passed. Its [time limit](#how-long-one-run-may-take) keeps counting from the original start, not from the restart.
 - **Anywhere else** — busy with a node, or in a Delay inside a Loop or with another branch still pending: the run is cut off and shown as **Interrupted**, with the reason and the node it had started last. Open its log to see how far it got.
 
 How much time there is depends on how the backend stops:
@@ -197,4 +207,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.13, last edited 14.11.2026
+v1.14, last edited 14.11.2026
