@@ -18,6 +18,15 @@ Petrol and Chalk were made for Lounge but work with both layouts, as do all the 
 
 **Red accent:** with red as the accent, delete buttons, delete icons and error colours turn orange, so a delete action never looks like a main action.
 
+## Finding a page quickly
+
+The **Search** button in the header opens a search over the pages and the Settings tabs; the keyboard shortcut is **Ctrl+K** (**Cmd+K** on a Mac), from any page. In Cockpit on a phone the button sits at the top of the menu drawer instead of the header.
+
+- **Type part of a name** in the interface language or in English; case, accents and umlauts written out (`ae`, `oe`, `ue`) do not matter, and several words narrow the list down.
+- **It lists only what you may open**: exactly the pages your navigation shows for your role and the selected server, and the Settings tabs your role has. It is a shortcut, not a way around a permission.
+- **Arrow keys, Enter and Escape** move, open and close it; with an empty search field it shows the last pages you opened from it. That short list is kept in this browser only (see [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser)).
+- Typing asks the server nothing; the search runs in the browser.
+
 ## Installation default vs. personal choice
 
 There are two layers, and it's worth knowing which is which:
@@ -39,4 +48,4 @@ The interface is available in **English, German and French**. **Settings → Web
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.4, last edited 28.10.2026
+v0.5, last edited 14.11.2026

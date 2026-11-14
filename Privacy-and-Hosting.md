@@ -26,6 +26,7 @@ The application sets **no HTTP cookies**. What it keeps is in the browser's `loc
 | `ts6-flow-editor-help-seen` | that the Bot Flow editor's usage dialog is not to be shown again |
 | `ts6-history-timezone`, `ts6-history-show-slots`, `ts6-history-metric` | display choices of the statistics History tab |
 | `ts6-2fa-device-<username>` | the "remember this device" token for two-factor login |
+| `ts6-search-recent:<id>` | the last five pages opened from the [global search](Themes-and-Appearance#finding-a-page-quickly), one list per user account |
 | `ts6-console-events-<id>`, `ts6-console-history-<id>` | the Query console's chosen event categories and its command history, one pair per user account (a command carrying a password is never kept) |
 
 The public widget page (`/widget/<token>`), which is meant to sit in an iframe on other sites, stores nothing at all and does not show the storage notice.
@@ -92,4 +93,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.10, last edited 27.10.2026
+v0.11, last edited 14.11.2026

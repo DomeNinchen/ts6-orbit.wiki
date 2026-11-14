@@ -337,6 +337,7 @@
 <details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Themes-and-Appearance">Themes and Appearance</a></summary>
 
+* [Finding a page quickly](Themes-and-Appearance#finding-a-page-quickly)
 * [Installation default vs. personal](Themes-and-Appearance#installation-default-vs-personal-choice)
 * [Language](Themes-and-Appearance#language)
 
