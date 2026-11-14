@@ -111,7 +111,7 @@ This is about permissions *inside TeamSpeak*. Whether a user of this web interfa
 
 #### What if
 
-The same question can be asked for a planned change before it is saved. Below the pickers of the Why? tab, the **What if** section collects planned changes in a list; the check button then compares instead of checking. The answer is shown twice, **Now** and **With the planned changes**, side by side with every check, together with a line saying whether the answer changes and which server groups each client ends up in. Nothing is changed on the server, and the preview leaves no entry in the change log. The planned side gives no fix suggestion, since it is not the state of the server; its entries still open the group in the editor. The same comparison is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
+The same question can be asked for a planned change before it is saved. Below the pickers of the Why? tab, the **What if** section collects planned changes in a list; the check button then compares instead of checking. The answer is shown twice, **Now** and **With the planned changes**, side by side with every check, together with a line saying whether the answer changes and which server groups each client ends up in. Nothing is changed on the server, and the preview leaves no entry in the change log. The planned side gives no fix suggestion, since it is not the state of the server; its entries still open the group in the editor. Unsaved edits of one server group or one client in the editor can be taken over directly: next to **Save**, **Why? with these changes** opens the tab with them as planned changes (for a client, choose whether it is the one who acts or the target; it is then preselected). The edits stay unsaved in the editor. The same comparison is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
 
 What can be planned, up to 20 changes at once:
 
@@ -161,4 +161,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.10, last edited 14.11.2026
+v0.11, last edited 15.11.2026
