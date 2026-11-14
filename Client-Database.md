@@ -29,6 +29,8 @@ The search bar asks TeamSpeak itself, which is the only way to reach profiles th
 
 **TeamSpeak returns at most 50 matches** for a nickname or unique ID search, so a broad search can hide more — the page says so and asks you to narrow it. **Back to the list** returns to the loaded profiles.
 
+The [global search](Themes-and-Appearance#finding-a-page-quickly) (Ctrl+K) runs the same nickname or unique ID search from any page and opens a profile's details directly.
+
 ## One profile
 
 The profile dialog shows what TeamSpeak keeps about it:
@@ -84,4 +86,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.6, last edited 05.11.2026
+v0.7, last edited 14.11.2026
