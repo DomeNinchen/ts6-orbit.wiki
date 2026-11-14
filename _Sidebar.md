@@ -270,6 +270,7 @@
 
 * [Snapshots](Server-Maintenance#snapshots)
 * [Comparing a snapshot](Server-Maintenance#comparing-a-snapshot-with-the-server)
+* [Restoring single groups](Server-Maintenance#restoring-single-groups)
 * [Danger Zone](Server-Maintenance#danger-zone)
 
 </details>

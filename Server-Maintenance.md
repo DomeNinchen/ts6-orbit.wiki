@@ -35,9 +35,19 @@ Restoring is a heavy operation that reshapes the target server to match the file
 - The current state is read as a fresh snapshot for the comparison and is not stored. A comparison does not appear in the [Change Log](Change-Log).
 - Search (name, ID or permission), a filter by kind and pages keep a long list readable.
 
+### Restoring single groups
+
+When the before side is a backup or a snapshot file and the after side is the current server, every server or channel group that is **only in the snapshot** (deleted since) can be ticked and brought back with **Restore selected** - without putting the whole snapshot back.
+
+- **Preview first.** It lists each group with its number of permissions and members, and changes nothing. If the server already has a group with that name, you choose per group: skip it, or create it under another name (at most 30 characters). Optionally the server group members are added again - only clients that are still in the client database.
+- **A backup first.** Before anything is created, a backup of this virtual server is taken automatically (the same kind as [before a deletion](Backups#before-a-deletion)). If it fails, nothing is restored and the dialog offers to restore without a backup.
+- **New groups with new IDs.** The groups are created with the manager's own TeamSpeak rights, like any group made on the Server Groups page - unlike a full snapshot restore, TeamSpeak checks permissions here. A permission the manager may not set is reported, and the group is kept.
+- **The result** shows per group the old and the new ID, which permissions could not be set, what was skipped and why, and every place in the manager that still names the old ID: protected groups, running temporary groups, support queues, raid protection, chat command rights and bot flows. Those are **not** changed - switch them to the new ID where you want them. Bring the same group back twice and the second time it is skipped (its name is taken).
+- Each restore is one entry in the [Change Log](Change-Log) with a line per group. Channels and single permissions are not restored this way.
+
 ## Danger Zone
 
 **Reset all permissions** returns the virtual server's permissions to TeamSpeak's defaults. It asks for confirmation because it is exactly as destructive as it sounds — every custom permission you've set across every group and channel is gone. Take a snapshot first. There is no undo beyond restoring one.
 
 ***
-v0.6, last edited 14.11.2026
+v0.7, last edited 14.11.2026
