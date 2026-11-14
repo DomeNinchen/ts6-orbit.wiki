@@ -57,7 +57,7 @@ Work down this list — it's ordered by how often each is the answer:
 4. **"out of scope" errors** mean the Bot Identity's key was issued with too little access. Settings → Connections → Bot Identity → **Fix Permissions** reissues it ([Tips](Tips-and-Pitfalls#bot-flows)).
 5. **A placeholder renders blank** — usually the WebQuery-result-is-a-list gotcha: use `{{temp.name.0.field}}`, not `{{temp.name.field}}` ([Tips](Tips-and-Pitfalls#bot-flows)).
 6. **A run stops halfway as failed with "Time limit"** — it ran longer than the longest runtime set on the Bot Flows page (30 minutes by default, counted from its start). Raise it there for a flow that waits on purpose ([Bot Flows](Bot-Flows#how-long-one-run-may-take)).
-7. **A webhook call gets 404, 413 or 429** — 404 is an unknown path, wrong method or wrong secret (the secret belongs in the `X-Webhook-Secret` header); 413 a body above the limit, from the manager (a short JSON answer) or from a proxy in front (its own error page); 429 too many calls from that address this minute. The answers are listed under [Calling a webhook](Bot-Flows#calling-a-webhook), the proxy side under [Deployment](Deployment#webhooks-behind-a-reverse-proxy).
+7. **A webhook call gets 404, 413 or 429** — 404 is an unknown path, wrong method or wrong secret (the secret belongs in the `X-Webhook-Secret` header), or for a [signed call](Bot-Flows#signed-webhook-calls) a wrong signature, a timestamp more than 5 minutes off (the backend log says so) or a signature used before, or the bare secret on a trigger that requires a signature; 413 a body above the limit, from the manager (a short JSON answer) or from a proxy in front (its own error page); 429 too many calls from that address this minute. The answers are listed under [Calling a webhook](Bot-Flows#calling-a-webhook), the proxy side under [Deployment](Deployment#webhooks-behind-a-reverse-proxy).
 
 ## A music bot won't connect or play
 
@@ -240,4 +240,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.44, last edited 14.11.2026
+v1.45, last edited 14.11.2026

@@ -40,6 +40,17 @@ What the caller gets back:
 
 A caller that must not lose an event should retry on 429: nothing ran. A 200 with `dropped` above 0 means only some of the flows on that path ran; retrying the same call would start the others again, so give a flow that must never miss a call a path of its own.
 
+### Signed webhook calls
+
+A caller that can compute an HMAC can sign its calls instead of sending the secret. A signed call is accepted only once and only shortly after it was made:
+
+- **`X-Webhook-Timestamp`** — the current time in Unix seconds.
+- **`X-Webhook-Signature`** — `sha256=` followed by the hex HMAC-SHA256 of the timestamp, a dot and the body exactly as sent (`<timestamp>.<body>`; for a call without a body, the timestamp and the dot), with the trigger's secret as the key.
+
+The manager accepts a signed call when the timestamp is at most **5 minutes** off its own clock and the same signature has not been used on that trigger before. The secret itself never travels. A call with a signature is judged by the signature alone; a wrong or stale one gets the same 404 as a wrong secret, and the backend log names a stale timestamp or a repeated signature when the signature itself was right — the usual cause is a caller whose clock is off. Used signatures are remembered in memory, so right after a backend restart one repeat inside those 5 minutes would still get through.
+
+Signed calls are accepted on every webhook trigger. The trigger's switch **Require a signature** (off by default) makes them the only way in: the bare secret in the header or the address no longer fires it. Switch the caller to signing first, then turn the switch on. With the switch on, the editor's example call shows how to sign with common command-line tools.
+
 ### How many runs at once
 
 One flow runs at most **20 executions at the same time** by default; this matters mostly for flows that wait (a Delay node) and fire often. A trigger beyond that is not queued: it is dropped, whatever started it — event, chat command, schedule or webhook. Dropped triggers are not silent: the flow's card on the Bot Flows page shows a warning badge with how many were dropped in the last 24 hours, the flow's [execution list](#watching-a-flow-run) has an entry for them, the backend log names the flow and the trigger type, and a webhook says so in its answer (above). Executions still running when a flow is switched off or saved keep counting until they end (one that waits in a Delay ends as [cancelled](#when-the-backend-restarts) once its Delay is over, if the flow is still off), and executions that go on after a backend restart count again. The limit is an instance-wide admin setting on the **Executions: retention and limit** card at the bottom of the Bot Flows page (1 to 200); a change applies at once. Raise it only if the flow's actions can cope — every running execution may be talking to TeamSpeak at the same time.
@@ -207,4 +218,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.14, last edited 14.11.2026
+v1.15, last edited 14.11.2026
