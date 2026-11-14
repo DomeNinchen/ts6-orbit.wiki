@@ -111,11 +111,11 @@ This is about permissions *inside TeamSpeak*. Whether a user of this web interfa
 
 #### What if
 
-The same question can be asked for a planned change before it is saved: the answer is computed once with the current rights and once as if the change were already made, side by side with every check. Nothing is changed on the server, and the preview leaves no entry in the change log. For now this is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
+The same question can be asked for a planned change before it is saved. Below the pickers of the Why? tab, the **What if** section collects planned changes in a list; the check button then compares instead of checking. The answer is shown twice, **Now** and **With the planned changes**, side by side with every check, together with a line saying whether the answer changes and which server groups each client ends up in. Nothing is changed on the server, and the preview leaves no entry in the change log. The planned side gives no fix suggestion, since it is not the state of the server; its entries still open the group in the editor. The same comparison is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
 
 What can be planned, up to 20 changes at once:
 
-* **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back.
+* **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back. When the client has a [temporary membership](Server-and-Channel-Groups) in the group being removed, the list says until when; the comparison itself does not depend on it.
 * **A server group's value** of a permission: set, change or remove it. It counts for whoever is a member after the planned changes, the one who acts and the target alike.
 * **A client's own value** of a permission (client permissions): set, change or remove it.
 
@@ -161,4 +161,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.9, last edited 14.11.2026
+v0.10, last edited 14.11.2026
