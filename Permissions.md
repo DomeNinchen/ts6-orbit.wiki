@@ -115,7 +115,7 @@ The same question can be asked for a planned change before it is saved. Below th
 
 What can be planned, up to 20 changes at once:
 
-* **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back. When the client has a [temporary membership](Server-and-Channel-Groups) in the group being removed, the list says until when; the comparison itself does not depend on it.
+* **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back. When the client has a [temporary membership](Server-and-Channel-Groups#temporary-memberships) in the group being removed, the list says until when; the comparison itself does not depend on it.
 * **A server group's value** of a permission: set, change or remove it. It counts for whoever is a member after the planned changes, the one who acts and the target alike.
 * **A client's own value** of a permission (client permissions): set, change or remove it.
 
