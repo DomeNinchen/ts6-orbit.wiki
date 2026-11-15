@@ -240,6 +240,7 @@
 * [Chat commands](Music-Bots#chat-commands)
 * [Command permissions](Music-Bots#command-permissions)
 * [Pausing when nobody is there](Music-Bots#pausing-when-nobody-is-there)
+* [Voting to skip a track](Music-Bots#voting-to-skip-a-track)
 * [Live streams](Music-Bots#live-streams)
 * [The media library](Music-Bots#the-media-library)
 * [Video streaming](Music-Bots#video-streaming)

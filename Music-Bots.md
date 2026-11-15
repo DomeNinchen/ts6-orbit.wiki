@@ -16,6 +16,7 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!stop` | Stop playback — replies "Nothing was playing." if there wasn't any |
 | `!pause` | Toggle pause and resume |
 | `!skip` / `!next` | Next track in the queue |
+| `!voteskip` | Vote to skip the current track; it is skipped once enough people in the channel voted — see [Voting to skip a track](#voting-to-skip-a-track) |
 | `!prev` | Previous track |
 | `!vol` (alias `!volume`) | Show the current volume |
 | `!vol <0-100>` | Set the volume |
@@ -36,7 +37,7 @@ By default anyone in the bot's channel can type any command. The **Permissions**
 
 The default isn't the same for every command, deliberately:
 
-- **Open to everyone until you say otherwise:** `!play`, `!stream` and `!np`/`!nowplaying` — the commands a fresh install expects everyone to use.
+- **Open to everyone until you say otherwise:** `!play`, `!stream`, `!np`/`!nowplaying` and `!voteskip` — the commands a fresh install expects everyone to use.
 - **Closed until you grant a group:** everything else (`!stop`, `!skip`, `!vol`, `!queue`, `!radio`, the stream controls…). A command in this state shows a **"No group assigned — unusable"** badge and, in chat, tells the caller nobody has been granted access yet. This is the point of the feature: privileged controls shouldn't sit open until an admin remembers to lock them down.
 
 The caller's groups are only looked up (via WebQuery) when a command actually has a restriction, so if you use none of this, the bots pay no extra round-trip.
@@ -82,6 +83,17 @@ A radio bot that plays to an empty channel all day still uses bandwidth and CPU.
 Pause and Resume also work on a radio station now: Pause stops the stream and Resume tunes it in again. Before, a paused station kept buffering in the background and Resume ended it.
 
 Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the bot paused a minute after the last person left and carried on the moment somebody entered.
+
+## Voting to skip a track
+
+`!skip` is closed by default, so ordinary listeners can't move the bot on — and handing it out lets a single person skip whatever everyone else is listening to. `!voteskip` sits in between (backend 2.131.0 or later): the people in the bot's channel vote, and the track is skipped once enough of them agree.
+
+- **How many votes.** More than a set share of the people in the channel, and at least a set minimum. The defaults are *more than 50 %* and *at least 1*: with 2 people both have to vote, with 3 or 4 it takes 2 or 3, and somebody alone in the channel skips with their own vote. Both values are set per bot; a higher minimum stops a single listener from ever skipping alone.
+- **Who counts.** The same people as for [pausing when nobody is there](#pausing-when-nobody-is-there): every voice client in the bot's channel except the bot itself and your other bots; ServerQuery clients don't count. Somebody outside the channel can't vote.
+- **One vote per person and track.** Typing it again only repeats the current count. A vote lapses when its owner leaves the channel, and fewer people in the channel can be enough to reach the threshold with the votes already there. Every new track — however it started — begins with no votes.
+- **What you see.** The count (for example *Skip: 1/2 votes*) and the result go to the channel chat, so everybody knows how many votes are still missing. Refusals (vote skip switched off, not in the channel, already voted) only go to the person who typed it. `!voteskip` works from the channel chat and from a private message to the bot.
+- **What a passed vote does.** Exactly what `!skip` does: the next track in the queue starts, and on the last one playback stops.
+- **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. A switch for it in the bot's Create/Edit dialog follows in a later update. Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
 
 ## Live streams
 
@@ -209,4 +221,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.23, last edited 13.11.2026
+v0.24, last edited 15.11.2026
