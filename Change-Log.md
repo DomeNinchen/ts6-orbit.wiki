@@ -40,6 +40,7 @@ For these changes the row also says what was there before and what it is now, un
 | Renaming a server or channel group | the old and the new name |
 | Setting or removing a permission of a server group, channel group, channel, channel-client pair or client | only the permissions the change names: value, plus *negated* and *skip* when set - *not set* on the side where it did not exist |
 | Virtual server settings, instance settings | the settings that changed, only those the app actually passes on to TeamSpeak |
+| Deleting a virtual server ([Virtual Servers](Virtual-Servers-and-Instance#deleting-a-virtual-server)) | the server as the server list showed it (name, port, slots, status, autostart), the backup taken before (or `skipped`), how many channels and server and channel groups that backup's snapshot holds, and what the manager cleaned up (access, protected groups, raid protection, temporary groups, support queues and flows switched off, widgets left) |
 | Deleting a ban | the ban as it was (address, name or unique ID, reason, duration, who set it) |
 | Deleting all bans | how many there were, and the first 100 |
 | Deleting a privilege key or a temporary server password | the entry as it was - group, description, times - without the key or password itself |
@@ -99,4 +100,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.9, last edited 05.11.2026
+v0.10, last edited 15.11.2026
