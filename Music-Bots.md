@@ -93,7 +93,7 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the 
 - **One vote per person and track.** Typing it again only repeats the current count. A vote lapses when its owner leaves the channel, and fewer people in the channel can be enough to reach the threshold with the votes already there. Every new track — however it started — begins with no votes.
 - **What you see.** The count (for example *Skip: 1/2 votes*) and the result go to the channel chat, so everybody knows how many votes are still missing. Refusals (vote skip switched off, not in the channel, already voted) only go to the person who typed it. `!voteskip` works from the channel chat and from a private message to the bot.
 - **What a passed vote does.** Exactly what `!skip` does: the next track in the queue starts, and on the last one playback stops.
-- **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. A switch for it in the bot's Create/Edit dialog follows in a later update. Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
+- **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. The **Create/Edit** dialog has a switch **Vote skip (!voteskip)** below *Pause when alone* (frontend 3.154.0 or later); switched on, it shows the two values as **More than (% of people)** (0–100) and **At least (votes)** (1–100). Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
 
 ## Live streams
 
@@ -221,4 +221,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.24, last edited 15.11.2026
+v0.25, last edited 15.11.2026
