@@ -271,6 +271,7 @@
 * [Snapshots](Server-Maintenance#snapshots)
 * [Comparing a snapshot](Server-Maintenance#comparing-a-snapshot-with-the-server)
 * [Restoring groups and channels](Server-Maintenance#restoring-single-groups-and-channels)
+* [Setting rows back](Server-Maintenance#setting-single-permissions-and-fields-back)
 * [Danger Zone](Server-Maintenance#danger-zone)
 
 </details>

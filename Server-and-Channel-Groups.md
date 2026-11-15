@@ -47,11 +47,11 @@ Everything above, plus a second view:
 
 ## Bulk selection
 
-Both pages let you tick several groups with checkboxes and **delete them in one step**, rather than one at a time. If some cannot be deleted, a window lists them with the reason. Before a group is deleted - one or several - the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)).
+Both pages let you tick several groups with checkboxes and **delete them in one step**, rather than one at a time. If some cannot be deleted, a window lists them with the reason. Before a group is deleted - one or several - the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)). For admins the "deleted" notice offers **Bring back from the backup**: it opens the snapshot comparison with that backup and the deleted groups already ticked, so they can be [brought back on their own](Server-Maintenance#restoring-single-groups-and-channels), with new IDs.
 
 ## Export and import between servers
 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.6, last edited 06.11.2026
+v1.7, last edited 15.11.2026

@@ -46,9 +46,17 @@ When the before side is a backup or a snapshot file and the after side is the cu
 - **The result** shows per object the old and the new ID, which permissions could not be set, whether a channel got a new password, what was skipped and why, and every place in the manager that still names the old ID: protected groups, running temporary groups, support queues, raid protection, chat command rights, a music bot's default channel and bot flows. Those are **not** changed - switch them to the new ID where you want them. Bring the same object back twice and the second time it is skipped (its name is taken).
 - Each restore is one entry in the [Change Log](Change-Log) with a line per object.
 
+### Setting single permissions and fields back
+
+For a group or channel that still exists but has changed since the snapshot (again: before = a backup or snapshot file, after = the current server), each changed row can be ticked: names, channel fields such as topic, description, limits and codec, and permissions. **Set selected back** gives them the value they have in the snapshot; a permission the snapshot's object did not have is removed.
+
+- A preview lists each row with the value it will get, and changes nothing. A backup of the virtual server is taken first, as above.
+- Not possible this way: the place in the channel tree (move the channel instead), a channel password (only a hash of it is in the snapshot) and the default channel.
+- It runs with the manager's own TeamSpeak rights; the result shows one line per row - set, skipped and why, or TeamSpeak's error - and the run is one entry in the [Change Log](Change-Log).
+
 ## Danger Zone
 
 **Reset all permissions** returns the virtual server's permissions to TeamSpeak's defaults. It asks for confirmation because it is exactly as destructive as it sounds — every custom permission you've set across every group and channel is gone. Take a snapshot first. There is no undo beyond restoring one.
 
 ***
-v0.8, last edited 15.11.2026
+v0.9, last edited 15.11.2026
