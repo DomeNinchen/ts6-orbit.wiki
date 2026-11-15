@@ -109,6 +109,8 @@ What the check follows, all measured on a TeamSpeak 6 server:
 
 **Several actors at once.** Tick **Compare several actors** to pick up to ten clients who act, against one target and one action. The answer becomes a table with one row per actor (with planned changes: now and planned), rows whose answer changes are highlighted, and **Reasons** opens the usual single answer for that actor. Planned changes for the one who acts apply to each actor in turn. Each actor is checked on its own, so ten actors cost about ten times the TeamSpeak queries of a single check.
 
+**Keeping an answer.** Above every answer, **Copy as text** puts it on the clipboard in your language (with the planned changes and every check), and **Download JSON** saves it as a file with the question, the planned changes and the full answer per actor. Both are made in the browser from the answer already shown; nothing is asked again.
+
 This is about permissions *inside TeamSpeak*. Whether a user of this web interface may kick or ban through it is a separate matter: see [Users and Roles](Users-and-Roles). Anyone who can open the Permission Overview can use this tab.
 
 #### What if
@@ -165,4 +167,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.13, last edited 15.11.2026
+v0.14, last edited 15.11.2026
