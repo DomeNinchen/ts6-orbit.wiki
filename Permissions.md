@@ -111,15 +111,17 @@ This is about permissions *inside TeamSpeak*. Whether a user of this web interfa
 
 #### What if
 
-The same question can be asked for a planned change before it is saved. Below the pickers of the Why? tab, the **What if** section collects planned changes in a list; the check button then compares instead of checking. The answer is shown twice, **Now** and **With the planned changes**, side by side with every check, together with a line saying whether the answer changes and which server groups each client ends up in. Nothing is changed on the server, and the preview leaves no entry in the change log. The planned side gives no fix suggestion, since it is not the state of the server; its entries still open the group in the editor. Unsaved edits of one server group or one client in the editor can be taken over directly: next to **Save**, **Why? with these changes** opens the tab with them as planned changes (for a client, choose whether it is the one who acts or the target; it is then preselected). The edits stay unsaved in the editor. The same comparison is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
+The same question can be asked for a planned change before it is saved. Below the pickers of the Why? tab, the **What if** section collects planned changes in a list; the check button then compares instead of checking. The answer is shown twice, **Now** and **With the planned changes**, side by side with every check, together with a line saying whether the answer changes and which server groups each client ends up in. Nothing is changed on the server, and the preview leaves no entry in the change log. The planned side gives no fix suggestion, since it is not the state of the server; its entries still open the group in the editor. Unsaved edits of one entry in the editor (a server group, a client, a channel group, a channel or a client in a channel) can be taken over directly: next to **Save**, **Why? with these changes** opens the tab with them as planned changes (for a client or a client in a channel, choose whether it is the one who acts or the target; it is then preselected). The edits stay unsaved in the editor. The same comparison is available through the API (`explain-whatif` next to `explain` under the virtual server's permissions), with the same access as Why?.
 
 What can be planned, up to 20 changes at once:
 
 * **Server group membership** of the one who acts or of the target: add to a group or remove from one. As in TeamSpeak, a client without any group is in the server's default group; adding the first group takes it out of there, removing the last one puts it back. When the client has a [temporary membership](Server-and-Channel-Groups#temporary-memberships) in the group being removed, the list says until when; the comparison itself does not depend on it.
 * **A server group's value** of a permission: set, change or remove it. It counts for whoever is a member after the planned changes, the one who acts and the target alike.
 * **A client's own value** of a permission (client permissions): set, change or remove it.
+* **A client's channel group in a channel**: a client has exactly one channel group per channel, so giving it another one replaces the old one there; giving it the server's default channel group means "no own channel group" again.
+* **A channel group's value**, **a channel's value** and **a client's value in a channel** (Client in Channel): set, change or remove it. A channel group value counts in every channel where the one who acts or the target has that group after the planned changes.
 
-Channel groups and channel permissions are not part of it yet. Changes that cannot happen (adding a client to a group it is already in, to the default group or to a template or query group, the same entry changed twice) are refused with a reason instead of being guessed.
+Channel changes only matter in the channels the answer reads: the target's channel for kicking, banning, poking or messaging someone who is online, the target's channel and the destination for a move, the acting client's own channel for server group changes and offline bans. A planned change in any other channel cannot change the answer; the result says so. Changes that cannot happen (adding a client to a group it is already in, to the default group or to a template or query group, giving a channel group it already has there, the same entry changed twice) are refused with a reason instead of being guessed.
 
 ### Automatic Groups
 
@@ -161,4 +163,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.11, last edited 15.11.2026
+v0.12, last edited 15.11.2026
