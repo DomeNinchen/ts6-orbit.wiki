@@ -107,6 +107,8 @@ What the check follows, all measured on a TeamSpeak 6 server:
 * **Not judged:** whether the one who acts may also join the destination channel of a move (join power, permanent or temporary channel rights). TeamSpeak checks that too; the answer reminds you of it.
 * **Offline actor:** someone who is not connected is checked for the server's default channel, where a new connection usually starts. Values that only apply in another channel are not included, and the answer says so.
 
+**Several actors at once.** Tick **Compare several actors** to pick up to ten clients who act, against one target and one action. The answer becomes a table with one row per actor (with planned changes: now and planned), rows whose answer changes are highlighted, and **Reasons** opens the usual single answer for that actor. Planned changes for the one who acts apply to each actor in turn. Each actor is checked on its own, so ten actors cost about ten times the TeamSpeak queries of a single check.
+
 This is about permissions *inside TeamSpeak*. Whether a user of this web interface may kick or ban through it is a separate matter: see [Users and Roles](Users-and-Roles). Anyone who can open the Permission Overview can use this tab.
 
 #### What if
@@ -163,4 +165,4 @@ On the Server Groups and Channel Groups pages you can select groups with checkbo
 Deliberately, exports contain permissions only, not membership: the clients on a target server are usually different people entirely.
 
 ***
-v0.12, last edited 15.11.2026
+v0.13, last edited 15.11.2026
