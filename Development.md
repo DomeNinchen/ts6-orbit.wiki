@@ -63,21 +63,26 @@ The checks that exist:
 
 ```bash
 pnpm typecheck                     # tsc --noEmit across the TypeScript packages
+pnpm test                          # backend and frontend tests (Node's built-in node:test)
+pnpm --filter @ts6/frontend build  # the frontend production build
 cd packages/sidecar && go test ./...   # the Go sidecar's tests
 ```
 
-There is no JavaScript/TypeScript test suite; `pnpm typecheck` is the automated check for the backend, the frontend and `common`. Everything else is tried against a real TeamSpeak server.
+The backend's tests sit next to the code as `*.test.ts` and run through `tsx`; the frontend's are in `packages/frontend/test/`; `common` has none of its own. The backend tests use `node:sqlite`, so run them on Node 24 like CI does. One of them fails when `schema.prisma` has a change that no migration captures. CI (`.github/workflows/ci.yml`) runs all four on every pull request and on `main`. Everything the tests do not cover is tried against a real TeamSpeak server.
 
 ## Database
 
-Prisma with SQLite. The schema in `packages/backend/prisma/schema.prisma` is the single source of truth; there are no migration files, schema changes are pushed. On first run:
+Prisma with SQLite. The schema in `packages/backend/prisma/schema.prisma` is the single source of truth, and it reaches the database through versioned migrations in `packages/backend/prisma/migrations/`. On first run from source:
 
 ```bash
-cd packages/backend
-npx prisma db push
+pnpm db:generate   # Prisma client
+pnpm db:deploy     # apply the committed migrations
+pnpm db:seed
 ```
 
-The Docker images do this automatically on startup, so it is only needed when running directly from source.
+After changing the schema, `pnpm db:migrate` creates a migration (Prisma asks for a name), applies it to the dev database and regenerates the client; commit the new folder under `prisma/migrations/` with the change. Don't use `prisma db push` on a database you want to keep: it bypasses the migration history.
+
+The Docker images apply pending migrations on startup by themselves, with a backup beforehand ([Deployment](Deployment#what-the-backend-does-when-it-starts)), so this is only needed when running directly from source.
 
 ## How changes are documented
 
@@ -86,4 +91,4 @@ Every user-visible change is recorded in the [Changelog](https://github.com/Dome
 Backend, frontend and sidecar each carry their own independent version number, bumped whenever that component changes.
 
 ***
-v0.5, last edited 13.10.2026
+v0.6, last edited 16.11.2026

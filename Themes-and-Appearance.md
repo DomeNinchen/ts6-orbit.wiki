@@ -22,7 +22,7 @@ Petrol and Chalk were made for Lounge but work with both layouts, as do all the 
 
 The **Search** button in the header opens a search over the pages, the Settings tabs and the objects of the selected server; the keyboard shortcut is **Ctrl+K** (**Cmd+K** on a Mac), from any page. In Cockpit on a phone the button sits at the top of the menu drawer instead of the header.
 
-- **Type part of a name** in the interface language or in English; case, accents and umlauts written out (`ae`, `oe`, `ue`) do not matter, and several words narrow the list down.
+- **Type part of a name** in the interface language or in English; case, accents (Polish `ł` counts as `l`) and umlauts written out (`ae`, `oe`, `ue`) do not matter, and several words narrow the list down.
 - **Server objects** appear once you type: online clients, channels, server and channel groups, bot flows of the selected virtual server and music bots of the selected connection, a handful of each kind. Picking one opens its page right at it: the client list filtered to that name, the channel unfolded and outlined, the server group selected, the channel group or music bot outlined, the flow in its editor.
 - **Offline clients** come from the [client database](Client-Database), for roles that may open that page: from three characters on, once you pause typing, by nickname, or by unique ID when you paste one. The newest few are listed and open the profile's details; when there are more, the last entry opens the Client Database page with that search. TeamSpeak does this matching itself, so umlauts must be typed as they are there. Clients that are online right now only appear once, as online clients.
 - **It lists only what you may open**: exactly the pages your navigation shows for your role and the selected server, the Settings tabs your role has, and only the kinds of objects whose page you may open. It is a shortcut, not a way around a permission. On a connection without WebQuery, clients, channels and groups are left out and the search says so.
@@ -40,14 +40,14 @@ So if the app doesn't look the way you set it as admin, that's expected — a us
 
 ## Language
 
-The interface is available in **English, German and French**. **Settings → WebGui → My Language** switches it, for every role.
+The interface is available in **English, German, French and Polish**. **Settings → WebGui → My Language** switches it, for every role.
 
 - **The choice belongs to the account**, not to the browser: it is saved with the user and follows them to any device or browser they sign in on.
 - **Before signing in** — the login and first-time setup screens — the interface has no account to ask, so it follows the **browser's own language** (and falls back to English for a language it does not have). The choice made once is remembered in the browser as well, for the next visit to the login page.
 - **The public [widget](Widgets) page** shows in the visitor's browser language and leaves nothing behind in the visitor's browser.
-- **Translations are community work** on [Crowdin](https://crowdin.com/project/ts6forkmanager); a finished translation reaches this repository by itself. A new language shows up in the language menu without any change to the code once its translation file exists. What the interface stores in the browser is listed under [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser).
+- **Translations are community work** on [Crowdin](https://crowdin.com/project/ts6forkmanager) (French and Polish); new translations are taken into this repository from time to time with a release, also for a language that is not finished yet. A text nobody has translated yet shows in English instead of staying blank. A new language shows up in the language menu without any change to the code once its translation file exists. What the interface stores in the browser is listed under [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser).
 
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.7, last edited 14.11.2026
+v0.8, last edited 16.11.2026
