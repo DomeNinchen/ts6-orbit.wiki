@@ -96,6 +96,7 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the 
 - **Stopping a vote.** `!veto` ends the running vote on the current track and refuses new votes for it, so the track plays to the end; the next track starts with a clean slate. The channel is told, and the bot's card shows *Skip vetoed*. Like `!skip`, it is closed by default: members of your admin bypass groups can use it, and you can open it to more groups in the **Permissions** tab.
 - **A reminder in the channel.** Below the two values, a second switch **Hint in the channel on every new track** (off by default) makes the bot write one short line when a track starts, so listeners learn that they can vote. It has no effect while vote skip itself is off.
 - **What a passed vote does.** Exactly what `!skip` does: the next track in the queue starts, and on the last one playback stops.
+- **Only for tracks.** Radio stations and live streams can't be voted away (backend 2.133.1 or later): while one plays, `!voteskip` and `!veto` only answer that voting isn't available, and the channel reminder isn't posted for them. The video stream has no vote either. To end a station or live stream, use `!skip` or the web interface.
 - **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. The **Create/Edit** dialog has a switch **Vote skip (!voteskip)** below *Pause when alone* (frontend 3.154.0 or later); switched on, it shows the two values as **More than (% of people)** (0–100) and **At least (votes)** (1–100). Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
 
 ## Live streams
@@ -224,4 +225,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.26, last edited 16.11.2026
+v0.27, last edited 16.11.2026
