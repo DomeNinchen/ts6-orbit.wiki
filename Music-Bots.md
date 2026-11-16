@@ -17,6 +17,7 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!pause` | Toggle pause and resume |
 | `!skip` / `!next` | Next track in the queue |
 | `!voteskip` | Vote to skip the current track; it is skipped once enough people in the channel voted — see [Voting to skip a track](#voting-to-skip-a-track) |
+| `!veto` | Stop the running skip vote; no new votes until the next track. Closed by default, so only your [admin bypass](#command-permissions) groups can use it until you assign groups |
 | `!prev` | Previous track |
 | `!vol` (alias `!volume`) | Show the current volume |
 | `!vol <0-100>` | Set the volume |
@@ -91,7 +92,9 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the 
 - **How many votes.** More than a set share of the people in the channel, and at least a set minimum. The defaults are *more than 50 %* and *at least 1*: with 2 people both have to vote, with 3 or 4 it takes 2 or 3, and somebody alone in the channel skips with their own vote. Both values are set per bot; a higher minimum stops a single listener from ever skipping alone.
 - **Who counts.** The same people as for [pausing when nobody is there](#pausing-when-nobody-is-there): every voice client in the bot's channel except the bot itself and your other bots; ServerQuery clients don't count. Somebody outside the channel can't vote.
 - **One vote per person and track.** Typing it again only repeats the current count. A vote lapses when its owner leaves the channel, and fewer people in the channel can be enough to reach the threshold with the votes already there. Every new track — however it started — begins with no votes.
-- **What you see.** The count (for example *Skip: 1/2 votes*) and the result go to the channel chat, so everybody knows how many votes are still missing. Refusals (vote skip switched off, not in the channel, already voted) only go to the person who typed it. `!voteskip` works from the channel chat and from a private message to the bot.
+- **What you see.** The count (for example *Skip: 1/2 votes*) and the result go to the channel chat, so everybody knows how many votes are still missing. Refusals (vote skip switched off, not in the channel, already voted) only go to the person who typed it. `!voteskip` works from the channel chat and from a private message to the bot. While a vote runs, the bot's card on the **Bots** tab shows the count as well (for example *Skip votes 1/2*); voting itself only happens in TeamSpeak.
+- **Stopping a vote.** `!veto` ends the running vote on the current track and refuses new votes for it, so the track plays to the end; the next track starts with a clean slate. The channel is told, and the bot's card shows *Skip vetoed*. Like `!skip`, it is closed by default: members of your admin bypass groups can use it, and you can open it to more groups in the **Permissions** tab.
+- **A reminder in the channel.** Below the two values, a second switch **Hint in the channel on every new track** (off by default) makes the bot write one short line when a track starts, so listeners learn that they can vote. It has no effect while vote skip itself is off.
 - **What a passed vote does.** Exactly what `!skip` does: the next track in the queue starts, and on the last one playback stops.
 - **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. The **Create/Edit** dialog has a switch **Vote skip (!voteskip)** below *Pause when alone* (frontend 3.154.0 or later); switched on, it shows the two values as **More than (% of people)** (0–100) and **At least (votes)** (1–100). Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
 
@@ -221,4 +224,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.25, last edited 15.11.2026
+v0.26, last edited 16.11.2026
