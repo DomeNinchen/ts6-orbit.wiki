@@ -53,7 +53,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 
 It started as a fork of [clusterzx/ts6-manager](https://github.com/clusterzx/ts6-manager), because of a persistent video-streaming stutter that was never resolved upstream and a set of untriaged security findings. Both were fixed here, and it has grown well past that since — a bot flow engine, music bots with video streaming, SSO, two-factor authentication, role-based access, and a considerably deeper permission editor.
 
-The [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md) documents every user-visible change in the order it shipped, including the reasoning behind the more unusual decisions.
+The [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md) documents every user-visible change in the order it shipped, including the reasoning behind the more unusual decisions; each finished month also appears under [Releases](https://github.com/DomeNinchen/ts6forkmanager/releases).
 
 ## The shape of the thing
 
