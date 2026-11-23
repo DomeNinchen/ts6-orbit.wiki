@@ -90,5 +90,7 @@ Every user-visible change is recorded in the [Changelog](https://github.com/Dome
 
 Backend, frontend and sidecar each carry their own independent version number, bumped whenever that component changes.
 
+Each finished month of the changelog is also published as a [GitHub release](https://github.com/DomeNinchen/ts6forkmanager/releases) on the 1st of the next, tagged `vYYYY.MM` at the last commit on `main` in that month. `.github/workflows/release.yml` does this with `.github/scripts/monthly-release.sh`; a month that already has a release is skipped, and *Run workflow* with an empty month catches up any that are missing. A month whose last commit has older workflow files than `main` can only be tagged with the optional `RELEASE_TOKEN` secret described in `release.yml`.
+
 ***
 v0.6, last edited 16.11.2026
