@@ -40,7 +40,7 @@ The same check works here: the developer tools' *Application* tab lists the cook
 
 ## The storage notice
 
-The interface shows a small dismissible bar, on the login page and inside the app, saying in plain words that it only stores what it needs to work, that the application sets no cookies of its own and uses no tracking or analytics service, and that the fonts come from the same server. It exists in English, German and French, following the user's language.
+The interface shows a small dismissible bar, on the login page and inside the app, saying in plain words that it only stores what it needs to work, that the application sets no cookies of its own and uses no tracking or analytics service, and that the fonts come from the same server. It follows the user's language like the rest of the interface, in English where a language has no translation of it yet.
 
 * **It is informational.** There is nothing to accept or decline, and nothing is blocked or waits until it is clicked. The button only hides it, and that is remembered in that one browser.
 * **Admins switch it on or off** under **Settings → WebGui**. It is **on by default**. The switch applies to everyone, including visitors who are not logged in; for that, the one value is readable without a login.
@@ -93,4 +93,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.12, last edited 14.11.2026
+v0.13, last edited 24.11.2026
