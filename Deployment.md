@@ -142,6 +142,8 @@ None of the three containers runs as root. The backend and the sidecar run as ui
 
 Updating itself is a rebuild and restart of the stack — the app never updates itself, deliberately: doing so would require giving the backend access to the Docker socket, which is effectively root on the host.
 
+**Monthly releases.** Every finished month is published as a [release](https://github.com/DomeNinchen/ts6forkmanager/releases) on the 1st of the next: that month's changelog section as notes, the backend, frontend and sidecar versions it ended on in the title, and a tag `vYYYY.MM` on the state of `main` at the end of the month. *Watch → Custom → Releases* on the repository notifies you of each one. An update still takes the newest state of `main`, not the latest release, so `git pull` brings in changes from the running month as well.
+
 **Local changes belong in `docker-compose.override.yml`**, not in `docker-compose.yml` and not in a fork of the repository. An update pulls a new `docker-compose.yml`; a changed copy of it runs into conflicts, and a fork does not get updates until you sync it yourself. The override file is read automatically on every `docker compose` command and ignored by git, so it survives every update: other ports, extra environment variables, another network, [own LAN IPs](#own-lan-ips-per-container). Use `!override` where a list such as `ports:` or `networks:` has to be replaced rather than extended, and check the merged result with `docker compose config`. If you changed `docker-compose.yml` before, move those changes into the override and restore the original file with `git checkout docker-compose.yml`.
 
 ### What the backend does when it starts
@@ -203,4 +205,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.21, last edited 14.11.2026
+v0.22, last edited 23.11.2026
