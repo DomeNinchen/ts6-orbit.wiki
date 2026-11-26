@@ -48,7 +48,7 @@ The **Instance** page is the view from above:
 | Card | Shows |
 |---|---|
 | **Version** | TeamSpeak's version, build and platform. |
-| **Host** | The instance's uptime, the bytes sent and received since it started, and the clients online against the slots of all virtual servers. |
+| **Host** | The instance's uptime, the bytes sent and received since it started, the running virtual servers against all created ones (TeamSpeak reports no maximum number of virtual servers), and under **User Slots** the clients online against the slots of all virtual servers. |
 | **Database** | The database plugin's version, the file-transfer port and the permissions version. |
 | **IP Bindings** | The addresses the instance listens on for voice, query and file transfer. |
 
@@ -85,4 +85,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.5, last edited 14.11.2026
+v0.6, last edited 26.11.2026
