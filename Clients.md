@@ -7,7 +7,7 @@ For people who are *not* connected at the moment — or never were again — see
 ## The list
 
 - **Who is listed:** the clients that are connected as ordinary TeamSpeak clients. That includes other bots and this app's own [music bots](Music-Bots), because to the server they are clients like anyone else. ServerQuery connections (this app's own among them) are left out; the [Channels](Channels#the-tree) page shows those, with a *Query* badge.
-- **Columns:** nickname, country (as TeamSpeak reports it), how long the client has been idle, and a status — *Away*, *Muted* (microphone muted) or *Active*.
+- **Columns:** nickname, country (as TeamSpeak reports it), how long the client has been idle, and a status — *Away*, *Muted* (microphone or speakers muted) or *Active*.
 - **The header counts** the clients online, and the **search** field narrows the list by nickname.
 - **The list refreshes itself every 10 seconds.** There is nothing to reload.
 
@@ -45,4 +45,4 @@ A ban made here is TeamSpeak's own ban of a connected client: you choose the dur
 A client in a server group an admin marked as **protected** ([Server and Channel Groups](Server-and-Channel-Groups#protected-groups)) can only be kicked, banned or moved by an admin. A Moderator or Server Admin gets a message naming the client instead, and nothing happens; in a selection, such a client is skipped and listed as protected in the result window, while the others are handled. Poking stays possible.
 
 ***
-v0.6, last edited 07.11.2026
+v0.7, last edited 26.11.2026
