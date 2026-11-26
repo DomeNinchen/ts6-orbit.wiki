@@ -130,7 +130,7 @@ This covers a bot's **commands** only. A bot in that group was refused just like
 
 Audio and video live in a shared folder on the backend (`MUSIC_DIR`, see [Configuration](Configuration)). You can get files in there three ways:
 
-* **Upload** through the Library tab
+* **Upload** through the Library tab — the title comes from the file name, and a name like `Artist - Title.mp3` fills in the artist as well. Names in any script work (umlauts, Cyrillic, Chinese, emoji; backend 2.134.1 or later); a song uploaded with an older backend that shows a garbled title is fixed by uploading it again.
 * **Download by URL** through the Library tab — kept permanently
 * **Scan for new files**, which picks up anything already sitting in the folder, for instance a volume shared with another application
 
@@ -225,4 +225,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.27, last edited 16.11.2026
+v0.28, last edited 26.11.2026
