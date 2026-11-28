@@ -52,7 +52,7 @@ These are tuning knobs — none are required for a working setup, except `ICE_AN
 | `SIDECAR_PORT` | `9800` | HTTP API port. An internal interface of the stack: the shipped compose files do not publish it on the host (see [Deployment](Deployment)) |
 | `FFMPEG_PATH` | `ffmpeg` | Path to the ffmpeg binary |
 | `SIDECAR_DEBUG_LOGS` | unset (off) | Set to `1` for verbose per-packet debug logging |
-| `STUN_SERVERS` | built-in public list | Comma-separated STUN server URLs, overriding the default list |
+| `STUN_SERVERS` | `stun:stun.l.google.com:19302`, `stun:stun1.l.google.com:19302`, `stun:stun.cloudflare.com:3478` (sidecar 2.5.1 and later) | Comma-separated STUN server URLs, replacing the default list. The sidecar asks them for the host's public address when a viewer connects, and waits for every listed server to answer or time out (a few seconds), so list only servers that answer. A firewall that limits outgoing UDP from the host must let them through. |
 | `ICE_UDP_PORT_MIN` / `ICE_UDP_PORT_MAX` | `50000` / `50100` | Fixed UDP port range for WebRTC ICE candidates, so it can be firewalled explicitly. Must match the published Docker port range. |
 | `ICE_ANNOUNCE_IPS` | unset | Comma-separated extra addresses the sidecar offers to viewers (sidecar 2.2.0 and later). In a container it only knows its container IP and, through STUN, the router's public IP; viewers on the same network as the host reach neither. Set the host's LAN IP here in `.env`. A server whose public IP sits on its own network card does not need it. |
 | `VIDEO_QUEUE_SIZE` | `1024` (compose: `8192`) | Video RTP queue between the UDP reader and the pacing goroutine |
@@ -88,4 +88,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries, the [webhook limits](Bot-Flows#calling-a-webhook) and the [longest runtime of a flow execution](Bot-Flows#how-long-one-run-may-take) — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.25, last edited 14.11.2026
+v0.26, last edited 28.11.2026
