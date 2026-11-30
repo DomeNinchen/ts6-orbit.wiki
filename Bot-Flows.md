@@ -17,8 +17,9 @@ Every flow starts with exactly one trigger and flows left to right through whate
 | **Webhook** | An external system calls this flow's webhook URL with its secret ([details](#calling-a-webhook)) | — |
 | **Chat command** | Someone types a `!command` you define | SSH, same as events |
 | **Support Case Taken** | A supporter takes a waiting client of a [support queue](Support-Queue), in TeamSpeak or on the page — for every queue of the virtual server or one you pick ([fields](#what-each-event-carries)) | — |
+| **Recording Started/Stopped** | A client starts or stops TeamSpeak's built-in recording, on any channel of the virtual server ([details](#detecting-recordings)) | — |
 
-Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron, webhook and support-queue flows work on a WebQuery-only connection.
+Only event and command triggers need SSH, because those are the live server-side events WebQuery can't poll for. Cron, webhook, support-queue and recording flows work on a WebQuery-only connection.
 
 ### Calling a webhook
 
@@ -58,6 +59,16 @@ One flow runs at most **20 executions at the same time** by default; this matter
 ### How long one run may take
 
 A run ends as **failed** with the reason "Time limit" once it has run longer than a set time in total — by default **30 minutes**, counted from its start, also across a [backend restart](#when-the-backend-restarts). The check happens before every node and when a Delay ends: a run waiting in a Delay is not woken early, it ends when the Delay is over, and a WebQuery command or HTTP request already under way still finishes. The value is set on the same **Executions: retention and limit** card (0 to 1440 minutes, 0 = no limit) and applies to running executions too. Most flows finish in seconds; a flow built to wait on purpose, with many Delays in a row, needs a higher value. The [test mode](#testing-a-flow) is never limited.
+
+### Detecting recordings
+
+The **Recording Started/Stopped** trigger reacts to TeamSpeak's own record button: choose whether the flow starts when a client **starts** or **stops** recording. It watches every voice client in every channel of the virtual server, including channels created later; query clients never count. Two optional fields leave clients out: **Ignore server groups** and **Ignore channels**, each a comma-separated list of IDs — a client in one of those groups, or sitting in one of those channels, does not start the flow. The event carries the client's `clid`, so Kick, Move, Poke and Send Message act on that client directly ([fields](#what-each-event-carries)).
+
+TeamSpeak sends no event when someone starts recording, so the manager reads the client list over WebQuery at a fixed interval — every **5 seconds** by default, set on the **Executions: retention and limit** card (**Recording check**, 2 to 60 seconds). It costs one request per virtual server and interval, and only while at least one switched-on flow on that virtual server uses the trigger. A recording is therefore noticed up to one interval late.
+
+- A client who is already recording when the watch begins — the backend starts, or the flow is switched on or saved — counts as having started once.
+- A client who leaves while recording does not start a "stops recording" flow; use the Client Disconnected event for that.
+- Only TeamSpeak's built-in recording is detected. The client reports it itself, so recording with other software (a screen recorder, a capture tool) cannot be seen.
 
 ## Actions
 
@@ -108,6 +119,7 @@ Which `{{event.…}}` fields exist depends on the event. Measured on TeamSpeak 6
 | Text Message | `msg`, `targetmode`, `invokerid`, `invokername`, `invokeruid` — the sender is the invoker, there is no `clid` |
 | Privilege Key Used | not measured |
 | Support Case Taken | `case_id`, `queue_id`, `queue_name`, `clid` (empty when the client is offline), `client_nickname`, `client_unique_identifier`, `client_database_id`, `supporter_nicknames`, `supporter_uids`, `taken_via` (`teamspeak` or `web`), `wait_seconds`, `vip` (`1` or `0`) |
+| Recording Started/Stopped | `clid`, `cid` (the client's channel), `client_database_id`, `client_nickname`, `client_unique_identifier`, `client_servergroups`, `client_is_recording` (`1` when started, `0` when stopped) |
 
 A chat command arrives as a text message; its trigger adds `command_name`, `command_args` (and the split forms) and sets `clid` to the sender. What an event does not carry has to be looked up — for a client who left, for example, a WebQuery action can only find what is still stored about them.
 
@@ -218,4 +230,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.15, last edited 14.11.2026
+v1.16, last edited 30.11.2026
