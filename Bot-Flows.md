@@ -137,12 +137,14 @@ New flows can start from a ready-made template you then adjust — a much faster
 
 **Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name.
 **Onboarding & channels:** Welcome Message, Support System, Private Channel Creator.
-**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Anti-VPN.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Recording Guard, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
 
 **Support System** creates a room for everyone who enters the support channel and pokes the supporters. For a waiting line with a fixed order, waiting times and a take-over button, use the [Support Queue](Support-Queue) instead; don't point both at the same channel.
+
+**Recording Guard** reacts when a client starts TeamSpeak's built-in recording ([details](#detecting-recordings)): it warns the client, optionally kicks them, writes a line to the execution log and pokes the server groups you name. Groups and channels listed as *allowed to record* are left alone. The default server group (the one every new client gets) cannot be poked as a group — TeamSpeak refuses it, and the run then ends as failed; warning, kick and log line have already happened by then, because the pokes come last.
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
 
@@ -230,4 +232,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.16, last edited 30.11.2026
+v1.17, last edited 30.11.2026
