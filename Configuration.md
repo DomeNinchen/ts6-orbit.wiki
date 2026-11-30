@@ -41,6 +41,15 @@ echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> .env
 | `RAID_ACTIONS_DISABLED` | unset (off) | Set to `true` to stop every action of [Raid Protection](Raid-Protection) on every virtual server: it then only observes, whatever the page says. The emergency switch for all servers at once (backend 2.105.0 and later). |
 | `NODE_ENV` | `development` | Set to `production` in Docker; enables the startup guard that refuses a default `JWT_SECRET`. |
 
+## Frontend
+
+The frontend container needs no variables. These two only matter on a container runtime whose DNS server is not the one in the container's `/etc/resolv.conf` (frontend 3.159.5 and later; see [Deployment](Deployment#when-only-the-backend-is-replaced)).
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `NGINX_RESOLVER` | the `nameserver` entries of `/etc/resolv.conf` (Docker's `127.0.0.11` in a Compose network) | DNS server(s) nginx asks for the backend's address while it runs. One or more IP addresses, space-separated; IPv6 in brackets (`[fd00::53]`). |
+| `NGINX_RESOLVER_VALID` | `10s` | How long nginx keeps an answer before it asks again. |
+
 ## Sidecar (video streaming)
 
 > Looking for the stream's resolution, frame rate, bitrate or volume? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
@@ -88,4 +97,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries, the [webhook limits](Bot-Flows#calling-a-webhook) and the [longest runtime of a flow execution](Bot-Flows#how-long-one-run-may-take) — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.26, last edited 28.11.2026
+v0.27, last edited 30.11.2026

@@ -184,6 +184,15 @@ location @manager_restarting {
 
 `error_page` only catches the errors nginx produces itself (nobody behind the upstream address), not a 502 the manager's own container sends, so the app still sees those. Reload nginx the way your system does after checking the configuration (`nginx -t`). To try it, stop the frontend container for a moment (`docker stop ts6-frontend`): the manager's address now answers `503` with that page instead of `502`; `docker start ts6-frontend` brings it back.
 
+### When only the backend is replaced
+
+An update often replaces only the backend container, and Docker may give the new one a different IP address in the network. The frontend container's nginx reaches the backend by its service name `backend` and looks that name up again while it runs (frontend 3.159.5 and later; an answer is kept for 10 seconds), so it follows the new address by itself. The frontend container does not have to be restarted along with it.
+
+* **The lookup goes through the DNS server of the frontend container's network**, as listed in its `/etc/resolv.conf`. In a Compose network that is Docker's own DNS (`127.0.0.11`), also with a `dns:` entry of your own ([Own LAN IPs per container](#own-lan-ips-per-container)). The frontend's log names it at every start: `backend is looked up through …`.
+* **Backend and frontend must share a network** in which the backend answers to the name `backend`. All compose files in the repository do that. If you rename the service in a compose file of your own, the frontend no longer finds it.
+* **Another container runtime with its DNS server elsewhere:** set `NGINX_RESOLVER` on the frontend container ([Configuration](Configuration#frontend)).
+* Before frontend 3.159.5, nginx looked the backend up only once, at its own start. A backend that came back with a new IP then got `502` for every request until the frontend container was restarted too ([Troubleshooting](Troubleshooting#the-web-interface-answers-502-bad-gateway)).
+
 ## The images, and how they stay patched
 
 The backend and the sidecar are built on Debian 13 and the frontend on Alpine with nginx; the Dockerfiles in the repository are the whole recipe.
@@ -205,4 +214,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.23, last edited 27.11.2026
+v0.24, last edited 30.11.2026

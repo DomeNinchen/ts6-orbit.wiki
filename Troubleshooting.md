@@ -97,6 +97,16 @@ The containers run as unprivileged users ([Deployment](Deployment#running-unpriv
 - **The "cookies stopped working" banner appears, or YouTube downloads fail, right after the update, and the cookies come from a file mounted through `YT_COOKIE_FILE`.** yt-dlp ends such a run with a `PermissionError` on that file when uid `1000` cannot write it (it rewrites the file after every run), even though the download itself worked. Make the file writable for uid `1000`, or upload the cookies under **Settings → YouTube** instead.
 - **`volume-init` shows as `Exited (0)`** in `docker compose ps -a` or in Coolify. That is expected: it hands the volumes over and ends.
 
+## The web interface answers 502 (Bad Gateway)
+
+The frontend container's nginx answers `502` when it reaches no backend behind it. Which case you have shows in how long it lasts:
+
+- **For a few seconds during an update or a restart.** That is expected: the backend is starting (up to a minute, see [Deployment](Deployment#the-short-gap-while-the-containers-are-replaced)). Pages that are already open carry on by themselves.
+- **For good after the backend container was recreated, until you also restart the frontend container.** Before frontend 3.159.5, nginx looked the backend's address up only once, at its own start, and kept sending to the old address when the backend came back with a new one. Update as usual. On an older version, restarting the frontend container helps for the moment.
+- **For good on frontend 3.159.5 or later, and the frontend's log says `backend could not be resolved`.** nginx gets no address for the name `backend` from the DNS server it asks. Check that backend and frontend share a network and the backend service is still called `backend` ([Deployment](Deployment#when-only-the-backend-is-replaced)). The frontend's log names the DNS server at start (`backend is looked up through …`). If that is not the one of your runtime, set `NGINX_RESOLVER` on the frontend container ([Configuration](Configuration#frontend)).
+- **The backend itself is down.** `docker compose ps` shows it restarting or not `healthy`; its log (`docker compose logs backend`) says why.
+- **A reverse proxy of your own answers 502** while the manager's address works directly: see [After the unprivileged containers](#something-broke-after-the-containers-started-running-unprivileged) (port 8080) and [Behind nginx, Traefik or Caddy](Deployment#behind-nginx-traefik-or-caddy).
+
 ## Restoring the database from a backup
 
 The usual way is **Restore** on the [Backups](Backups#restoring) page. The steps here are for when that is not possible: the backend does not start, or the backup is from before versioned migrations.
@@ -242,4 +252,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.47, last edited 28.11.2026
+v1.48, last edited 30.11.2026

@@ -369,6 +369,7 @@
 
 * [The two that matter first](Configuration#the-two-that-matter-from-the-start)
 * [Backend variables](Configuration#backend)
+* [Frontend variables](Configuration#frontend)
 * [Sidecar variables](Configuration#sidecar-video-streaming)
 * [Settings kept in the database](Configuration#settings-that-live-in-the-database)
 
@@ -389,6 +390,7 @@
 * [Updating](Deployment#updating)
 * [What happens at start](Deployment#what-the-backend-does-when-it-starts)
 * [The gap during an update](Deployment#the-short-gap-while-the-containers-are-replaced)
+* [Replacing only the backend](Deployment#when-only-the-backend-is-replaced)
 * [What to back up](Deployment#what-to-back-up)
 
 </details>
@@ -426,6 +428,7 @@
 * [Music bot won't play](Troubleshooting#a-music-bot-wont-connect-or-play)
 * [Streaming / the sidecar](Troubleshooting#video-streaming-when-the-sidecar-is-the-problem)
 * [After the unprivileged containers](Troubleshooting#something-broke-after-the-containers-started-running-unprivileged)
+* [502 Bad Gateway](Troubleshooting#the-web-interface-answers-502-bad-gateway)
 * [Restoring a database backup](Troubleshooting#restoring-the-database-from-a-backup)
 * [Files: uploads and downloads](Troubleshooting#the-files-page-uploads-and-downloads)
 * [Console: live events](Troubleshooting#the-query-consoles-live-events)
