@@ -2,7 +2,7 @@
 
 The **self-service portal** is an optional area for ordinary TeamSpeak users, apart from the admin interface. A user signs in with their TeamSpeak identity, without a password, and sees only their own data. A portal sign-in never reaches the admin interface, and the portal has nothing to do with the web users of [Users and Roles](Users-and-Roles).
 
-Right now the portal has one function, the user's own profile. It is built for more: each further function gets a tab of its own, and you decide per virtual server whether it is on and for which server groups. They will be described here as they arrive.
+The portal has two functions so far: the user's own [profile](#my-profile), and [Groups](#groups), where users give themselves server groups you made selectable. Each function has a tab of its own, and you decide per virtual server whether it is on and for which server groups. Further functions will be described here as they arrive.
 
 ## Switching it on
 
@@ -50,7 +50,32 @@ What to expect:
 
 ## My profile
 
-After signing in the user sees their own data: nickname, whether they are online right now, their server groups, their unique ID and since when the identity is linked. Nothing in the portal can change anything on the TeamSpeak server. The server groups are read from TeamSpeak each time, so they are also shown while the user is offline.
+After signing in the user sees their own data: nickname, whether they are online right now, their server groups, their unique ID and since when the identity is linked. The profile only shows; it changes nothing on the TeamSpeak server. The server groups are read from TeamSpeak each time, so they are also shown while the user is offline.
+
+## Groups
+
+With **Groups** switched on, users give themselves server groups and take them away again: games they play, a language, a notification group. The tab lists the groups you made selectable, each with a switch, and TeamSpeak shows the change at once. Only the user's own identity is ever touched, and it works while they are offline too.
+
+On the admin page, **Groups** in the **Functions** list has its own settings once it is switched on:
+
+| Setting | What it does |
+|---|---|
+| **Selectable groups** | Tick the server groups users may choose. Only regular server groups are listed. The virtual server's default group and [protected groups](Server-and-Channel-Groups#protected-groups) can never be ticked. |
+| **At most per user** | How many of the selectable groups one user may hold at once; `0` means no limit. When the limit is reached, the other switches are disabled until the user leaves one. |
+
+Each group in the list is checked against TeamSpeak when the page opens:
+
+* **Red note: the connection lacks the power.** TeamSpeak only lets a login give a group whose needed member power (`i_group_needed_member_add_power` / `i_group_needed_member_remove_power`) is not above its own (`i_group_member_add_power` / `i_group_member_remove_power`). Such a group would be refused; users then see "cannot be given right now, please ask an admin". Lower the group's needed power or give the login more.
+* **Yellow note: the group grants permissions.** Anything beyond its icon, sort order, name display and its own protection. That is a warning, not a block: a group that grants rights is rarely meant to be self-service.
+
+What else to know:
+
+* **Who gives the group:** the connection's [Bot Identity](Bot-Flows#bot-identity) when it has one, otherwise the connection itself. Its name is what TeamSpeak shows as the one who gave the group, and the power check above uses that login.
+* **Groups given by an admin** can be taken away in the portal too, as long as they are selectable.
+* **A [temporary membership](Server-and-Channel-Groups#temporary-memberships)** of a selectable group is shown as "Runs out" and cannot be switched off in the portal; it ends on its own.
+* **A group that stops qualifying** (it was deleted, became the default group or was protected after you ticked it) disappears from the users' list and does not count towards the limit.
+* **At most 10 changes per minute per identity.** Every change notifies every client on the virtual server, so quick switching back and forth would flood their chat.
+* **Every change appears in the [Change Log](Change-Log)** as `Portal: <nickname> (<unique ID>)`.
 
 ## Linked identities
 
@@ -79,7 +104,7 @@ What the portal keeps:
 
 ## When TeamSpeak is not reachable
 
-Signing in and the profile both need the connection to TeamSpeak. While it is down, the portal tells the user to try again later; signed-in users stay signed in. What exactly went wrong (TeamSpeak's own message, the server's internal address) only goes to the manager's log, never to the visitor.
+Signing in, the profile and the groups all need the connection to TeamSpeak. While it is down, the portal tells the user to try again later; signed-in users stay signed in. What exactly went wrong (TeamSpeak's own message, the server's internal address) only goes to the manager's log, never to the visitor.
 
 ***
-v0.2, last edited 01.12.2026
+v0.3, last edited 01.12.2026

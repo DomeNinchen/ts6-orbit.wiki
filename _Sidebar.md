@@ -126,6 +126,7 @@
 * [Functions and who may use them](Self-Service-Portal#functions-and-who-may-use-them)
 * [How a user signs in](Self-Service-Portal#how-a-user-signs-in)
 * [My profile](Self-Service-Portal#my-profile)
+* [Groups](Self-Service-Portal#groups)
 * [Linked identities](Self-Service-Portal#linked-identities)
 * [Kept apart from the admin interface](Self-Service-Portal#kept-apart-from-the-admin-interface)
 * [Hosting](Self-Service-Portal#hosting)
