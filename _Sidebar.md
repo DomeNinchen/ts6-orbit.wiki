@@ -123,6 +123,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Self-Service-Portal">Self-Service Portal</a></summary>
 
 * [Switching it on](Self-Service-Portal#switching-it-on)
+* [Functions and who may use them](Self-Service-Portal#functions-and-who-may-use-them)
 * [How a user signs in](Self-Service-Portal#how-a-user-signs-in)
 * [My profile](Self-Service-Portal#my-profile)
 * [Linked identities](Self-Service-Portal#linked-identities)
@@ -399,6 +400,7 @@
 * [File uploads behind a proxy](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy)
 * [Live events behind a proxy](Deployment#live-events-behind-a-reverse-proxy)
 * [Webhooks behind a proxy](Deployment#webhooks-behind-a-reverse-proxy)
+* [A public self-service portal](Deployment#a-public-self-service-portal)
 * [Running unprivileged](Deployment#running-unprivileged)
 * [Updating](Deployment#updating)
 * [What happens at start](Deployment#what-the-backend-does-when-it-starts)

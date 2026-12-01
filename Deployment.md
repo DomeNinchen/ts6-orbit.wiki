@@ -69,7 +69,7 @@ The frontend is a plain static site served by nginx on port 8080 inside its cont
 
 Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a redirect-URI mismatch, while everything else appears to work.
 
-The [self-service portal](Self-Service-Portal) for TeamSpeak users lives under the same address (`/portal` and the backend's portal requests) and needs no rule of its own. If you limit the admin interface to certain addresses at the proxy, leave the portal reachable for your users.
+The [self-service portal](Self-Service-Portal) for TeamSpeak users lives under the same address and needs no rule of its own. To make the portal public while the admin interface stays private, see [A public self-service portal](#a-public-self-service-portal).
 
 ## The visitor's address behind a reverse proxy
 
@@ -127,6 +127,37 @@ The [Query Console's live events](Query-Console#live-events) arrive as one long-
 * **Callers send the secret in the `X-Webhook-Secret` header.** Proxies write the full address of every request into their access logs, query string included, but usually not the request headers. A secret in the address (`?secret=...`) therefore ends up in every proxy log on the way and in anything that collects those logs. The Bot Flows page shows which flows still get calls of that form.
 * **The smallest body limit on the way wins.** The manager accepts webhook bodies up to its own limit (1 MB by default, adjustable on the Bot Flows page). The frontend container's nginx lets far more through, but a proxy of your own may stop earlier: nginx, for example, refuses anything above its default of 1 MB with its own 413 page before the manager sees it. If a caller needs more, raise the limit in both places (in nginx that is `client_max_body_size`, which can be set for the webhook path alone).
 * **Rate limits count per visitor address**, so `TRUST_PROXY` has to be right ([above](#the-visitors-address-behind-a-reverse-proxy)); otherwise every caller shares the proxy's address and its limit.
+
+## A public self-service portal
+
+The [self-service portal](Self-Service-Portal) is meant for your TeamSpeak users, so it usually has to be reachable from the internet. The admin interface does not, and many admins prefer to keep it to their own network or a VPN. Both live under the same address, so the split happens at your reverse proxy: let only what the portal needs through from outside, and answer everything else with an error.
+
+What the portal page needs, measured on a production build:
+
+* the page itself: `/portal` and everything below `/portal/`
+* the built files: everything below `/assets/`
+* two small files in the site root: `/theme-init.js` (sets the colour scheme before the page draws; without it the portal opens in the wrong scheme) and the favicons `/favicon-*.png`
+* the portal's own API: everything below `/api/portal/`
+
+It does not need the rest of the API, the live-events connection (`/ws`) or the start page. A rough nginx sketch for the server block your users reach (adapt the upstream to where the manager's frontend listens, `127.0.0.1:3000` with the shipped compose file):
+
+```nginx
+location = /portal              { proxy_pass http://127.0.0.1:3000; }
+location /portal/               { proxy_pass http://127.0.0.1:3000; }
+location /assets/               { proxy_pass http://127.0.0.1:3000; }
+location = /theme-init.js       { proxy_pass http://127.0.0.1:3000; }
+location ~ ^/favicon-[0-9]+\.png$ { proxy_pass http://127.0.0.1:3000; }
+location /api/portal/           { proxy_pass http://127.0.0.1:3000; }
+location /                      { return 404; }
+```
+
+Keep your usual `proxy_set_header` lines (`Host`, `X-Forwarded-For`, `X-Forwarded-Proto`) in that block, and reach the admin interface another way (a second server block limited to your addresses, a VPN, an SSH tunnel). Other proxies have the same kind of path rules.
+
+Things to keep in mind:
+
+* **`TRUST_PROXY` has to be right** ([above](#the-visitors-address-behind-a-reverse-proxy)). The portal limits sign-in attempts and token renewals per visitor address; with the wrong number all your users share one address and lock each other out after a handful of sign-ins.
+* **Check it from outside** after a reload: `/portal` and `/api/portal/servers` should answer, `/`, `/login` and `/api/health` should not. For example with `curl -s -o /dev/null -w '%{http_code}\n' https://your.domain/api/health`, which should print 404 (or whatever error your rule returns).
+* **The portal only lists what you switched on.** `/api/portal/servers` names the virtual servers whose portal is on and the links you entered for them, nothing else.
 
 ## Running unprivileged
 
@@ -216,4 +247,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.25, last edited 01.12.2026
+v0.26, last edited 01.12.2026
