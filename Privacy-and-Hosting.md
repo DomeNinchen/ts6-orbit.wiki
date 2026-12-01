@@ -17,6 +17,7 @@ The application sets **no HTTP cookies**. What it keeps is in the browser's `loc
 | Key | Holds |
 |---|---|
 | `ts6-auth` | the login session: access and refresh token and the user's profile |
+| `ts6-portal-auth` | the [self-service portal](Self-Service-Portal) sign-in of a TeamSpeak user: access and refresh token, nothing else |
 | `ts6-server` | the selected server and virtual server |
 | `ts6-ui` | display state: personal layout, theme and accent, sidebar and collapsed sections |
 | `ts6-language` | the interface language (also the fallback before logging in) |
@@ -93,4 +94,4 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.14, last edited 30.11.2026
+v0.15, last edited 01.12.2026

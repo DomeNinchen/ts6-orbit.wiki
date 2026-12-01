@@ -120,6 +120,18 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Self-Service-Portal">Self-Service Portal</a></summary>
+
+* [Switching it on](Self-Service-Portal#switching-it-on)
+* [How a user signs in](Self-Service-Portal#how-a-user-signs-in)
+* [My profile](Self-Service-Portal#my-profile)
+* [Linked identities](Self-Service-Portal#linked-identities)
+* [Kept apart from the admin interface](Self-Service-Portal#kept-apart-from-the-admin-interface)
+* [Hosting](Self-Service-Portal#hosting)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Client-Database">Client Database</a></summary>
 
 * [The list](Client-Database#the-list)

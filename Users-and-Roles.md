@@ -15,6 +15,8 @@ All but Admin can be changed, and you can add roles of your own: see [Changing r
 
 Every TeamSpeak action of the web interface goes through the connection's own query login, so the TeamSpeak server cannot tell the web users apart: what a role may do is decided by this app alone, and it checks every request against the role.
 
+The roles here are for people who administer the server through this web interface. Ordinary TeamSpeak users do not need a web account: they can sign in to the separate [Self-Service Portal](Self-Service-Portal) with their TeamSpeak identity, which never reaches the admin interface.
+
 Assign which server connections - and which virtual servers on them - a non-admin may use per user, in **Settings → Users → Server Access** ([Server access](#server-access)). Without at least one assigned server they will see nothing after logging in.
 
 **Safety rails, enforced on the server and not merely hidden in the UI:** an admin cannot remove their own admin role, disable or delete their own account, and the last remaining active admin cannot be demoted, disabled or deleted by anyone.
@@ -95,4 +97,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.14, last edited 12.11.2026
+v0.15, last edited 01.12.2026

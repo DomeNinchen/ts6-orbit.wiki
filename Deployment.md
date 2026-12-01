@@ -69,6 +69,8 @@ The frontend is a plain static site served by nginx on port 8080 inside its cont
 
 Getting `FRONTEND_URL` wrong is a common cause of Single Sign-On failing with a redirect-URI mismatch, while everything else appears to work.
 
+The [self-service portal](Self-Service-Portal) for TeamSpeak users lives under the same address (`/portal` and the backend's portal requests) and needs no rule of its own. If you limit the admin interface to certain addresses at the proxy, leave the portal reachable for your users.
+
 ## The visitor's address behind a reverse proxy
 
 The backend learns who is connecting from the `X-Forwarded-For` header, and it only believes that header as far as it is told how many proxies stand between it and the internet. That number is `TRUST_PROXY` (see [Configuration](Configuration)); the address it produces is what the sign-in rate limit counts per visitor, what the [Connection Journal](Connection-Journal) records, and whom an [IP ban](Connection-Journal#banning-an-address) turns away - with the wrong number a ban hits your proxy (which is why private addresses cannot be banned) or misses the visitor.
@@ -214,4 +216,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.24, last edited 30.11.2026
+v0.25, last edited 01.12.2026
