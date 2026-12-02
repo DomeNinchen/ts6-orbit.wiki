@@ -186,6 +186,18 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Rank-System">Rank System</a></summary>
+
+* [Setting it up](Rank-System#setting-it-up)
+* [What counts as active](Rank-System#what-counts-as-active)
+* [Tiers](Rank-System#tiers)
+* [Multipliers](Rank-System#multipliers)
+* [Losing a rank](Rank-System#losing-a-rank)
+* [Taking over Auto-Rank flows](Rank-System#taking-over-auto-rank-flows)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Raid-Protection">Raid Protection</a></summary>
 
 * [Setting it up](Raid-Protection#setting-it-up)
