@@ -51,6 +51,19 @@ The tiers use this weighted time; the unweighted active time is kept as well.
 
 Members of excluded groups never collect time and never get a tier group - useful for bots, admins or anyone who should stay out of the ranking.
 
+## Bonus rules
+
+Extra time on top of the counted active time. Every bonus is kept in the client's history.
+
+* **Daily bonus** - the first time a client is seen active on a day, it gets the set hours once.
+* **Streak bonus** - every time a client has been active the set number of days in a row (for example every 7 days), it gets the set hours. A day without active time starts the count again.
+* **Channel factors** - active time in chosen channels counts faster or slower, `0` = not at all (an AFK channel, for example). The channel factor is multiplied with the group factor: an event channel at 2 and a group at 1.5 make 3.
+* **Bonus limit per client and day** - 24 hours by default, `0` = no limit. Daily bonus, streak bonus and the flow node together; anything above is cut off and the history says so.
+
+"A day" is the calendar day in the manager's own time zone - the time zone the backend runs in. If yours should count by your local midnight, set the backend's time zone accordingly.
+
+For any other bonus - taking part in an event, a webhook from your website, a penalty - use the bot-flow node **Give Rank Time** ([Bot Flows](Bot-Flows#actions)): it gives or takes away hours for one client (empty client field = the client of the event), counts against the same daily limit for positive hours, never goes below 0 and only works while the rank system is switched on. The flow's execution log says what was given, cut or refused.
+
 ## Losing a rank
 
 Off by default. When it is on, a client who has had no active time for the set number of days drops **one** tier: their time goes down to the start of the tier below, and their groups change with it, also while they are offline. Every further period of the same length without activity costs another tier. Before changing an offline client's groups, the manager checks that the client's database entry still belongs to the same identity.
@@ -86,7 +99,7 @@ Flows with a Rank Check node keep working as before if you do not use the rank s
 
 ## What is kept
 
-Per virtual server the manager keeps each counted client's database ID, unique ID, last nickname, the counted times and when they were last seen and last active, plus a record of every change to a time that was not counted (a correction with its reason and who made it, a takeover, a rank loss). When a client is deleted from the [Client Database](Client-Database) through the manager, its rank data goes with it. When a virtual server is deleted, its rank system is switched off and the times stay.
+Per virtual server the manager keeps each counted client's database ID, unique ID, last nickname, the counted times and when they were last seen and last active, plus a record of every change to a time that was not counted (a correction with its reason and who made it, a bonus with the rule or the flow that gave it, a takeover, a rank loss), and for the bonus rules the day of the last daily bonus and the current run of days in a row. When a client is deleted from the [Client Database](Client-Database) through the manager, its rank data goes with it. When a virtual server is deleted, its rank system is switched off and the times stay.
 
 Promotions and rank losses appear in the manager's server log; saving the settings, corrections and taking times over appear in the [Change Log](Change-Log).
 
@@ -95,4 +108,4 @@ Promotions and rank losses appear in the manager's server log; saving the settin
 The page, the ranking and corrections need the permission **Rank system** (see [Users and Roles](Users-and-Roles)). Because whoever sets the tiers decides which server groups the manager hands out, it is one of the permissions that can raise privileges: Server Admin holds it by default, a role of your own can never hold it. If you had already changed the Server Admin role before the rank system came, tick the permission there under **Settings → Roles**.
 
 ***
-v0.2, last edited 02.12.2026
+v0.3, last edited 02.12.2026

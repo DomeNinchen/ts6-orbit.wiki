@@ -193,6 +193,7 @@
 * [What counts as active](Rank-System#what-counts-as-active)
 * [Tiers](Rank-System#tiers)
 * [Multipliers](Rank-System#multipliers)
+* [Bonus rules](Rank-System#bonus-rules)
 * [Losing a rank](Rank-System#losing-a-rank)
 * [The ranking](Rank-System#the-ranking)
 * [Correcting a time](Rank-System#correcting-a-time)
