@@ -79,6 +79,7 @@ The editor groups them; the full set:
 - **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time; the [Rank System](Rank-System) page counts active time instead and can take over a Rank Check flow's times), Count Online in Groups (optionally also stores the sorted nicknames, one per line, and leaves out clients marked away), Exclusive Groups, List Membership (maintain a named list, e.g. an ignore list).
   **Exclusive Groups** takes a list of server groups in priority order: a client in two or more of them keeps the first one listed and loses the others. It reads every group's members, offline ones included, or, with *only the triggering client*, just the client of a connect event. At most 100 removals per run (the rest follows on the next run, with a warning); every removal is a line in the execution log.
 - **Server** — Set Server Name: changes only the virtual server's name, cut to TeamSpeak's 64 characters. An empty or unchanged name writes nothing, so a flow on *Server Edited* that sets the name does not trigger itself again.
+- **Clean-up** — Inactive Channels and Inactive Clients, see [Deleting nodes](#deleting-nodes) below.
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Support** — Queue for Support: moves the client of the event into the waiting channel of the [support queue](Support-Queue) you pick, which then queues them like anyone who walks in. It does nothing for a client who is already there, and skips with a warning in the execution log when the queue is off, the client is one of its supporters, or the queue takes nobody while no supporter is available.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
@@ -139,7 +140,7 @@ New flows can start from a ready-made template you then adjust — a much faster
 
 **Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name, Staff Online, Dynamic Server Name.
 **Onboarding & channels:** Welcome Message, Support System, Private Channel Creator, Auto Move on Connect, Group Notify, Scheduled Announcements, Sticky Channel.
-**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Anti-VPN.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Inactive Channel Cleaner, Inactive Client Cleaner, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
@@ -165,6 +166,15 @@ Templates with settings (channel IDs, groups, messages) ask for them in a setup 
 **Staff Online** writes the nicknames of the online members of the groups you name into a channel's description, or a text of your choice when nobody is online, once a minute. Clients marked away, clients in an AFK channel you name and query clients are left out; the number can also go into the channel name. The description is rewritten every minute even when it has not changed.
 
 **Dynamic Server Name** keeps the server name current with placeholders, for example the number of clients online, on a schedule (every 1, 5 or 15 minutes). A run that would set the same name writes nothing.
+
+**Inactive Channel Cleaner** runs every hour with the **Inactive Channels** node, **Inactive Client Cleaner** once a day at 04:00 with the **Inactive Clients** node. Both start as a dry run; see below.
+
+### Deleting nodes
+
+- **Inactive Channels** deletes sub-channels of the parent channels you name that nobody has used for a number of days (at least 1). Only the direct sub-channels are looked at. Never deleted: protected channels, channels that hold sub-channels of their own, temporary channels (TeamSpeak removes those itself), and permanent channels unless *Permanent channels too* is on. A channel someone joined since the list was read is refused by TeamSpeak. TeamSpeak counts how long a channel has been empty only since the server started, so the node keeps the last use per channel in the flow's storage: after a restart, an older stored last use counts instead of "empty since the start". A flow that has just been created knows only what the server says, so after a restart it waits the whole time again.
+- **Inactive Clients** deletes client database entries (with them the client's groups, permissions and avatar) of clients who have not connected for a number of days. Never deleted: members of the server groups you name (put your admin and staff groups there), clients who are online, and serveradmin.
+- Both start as a **dry run**: the execution log lists what they would delete, nothing is deleted. They delete at most **50 per run**; when more are due, the log says so and the rest follows on the next runs. Every deletion is a line in the execution log.
+- Switching on a flow with dry run off, or saving a running flow whose dry run you switched off, asks once more. Deleted channels and client entries come back only from a [backup](Backups).
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
 
@@ -216,7 +226,7 @@ Secrets never appear in these comparisons. Flows from the built-in template gall
 What a test does and does not do:
 
 - **Reads are real.** Commands that only read (client list, channel list, group members, server info …) go to the server, so loops and conditions work on real data. A test makes at most 50 such queries and stops with a clear message beyond that — every query counts towards TeamSpeak's flood protection.
-- **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete, server name changes and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, exclusive groups, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
+- **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete, server name changes, client database deletions and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, exclusive groups, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
 - **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
 - **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
@@ -252,4 +262,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.20, last edited 02.12.2026
+v1.21, last edited 02.12.2026
