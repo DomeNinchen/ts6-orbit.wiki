@@ -77,6 +77,12 @@ What else to know:
 * **At most 10 changes per minute per identity.** Every change notifies every client on the virtual server, so quick switching back and forth would flood their chat.
 * **Every change appears in the [Change Log](Change-Log)** as `Portal: <nickname> (<unique ID>)`.
 
+## Rank
+
+With **Rank** switched on, users see what the [rank system](Rank-System) has counted for them: their active time, their rank (the name of the tier group reached), their place, and how many hours are left to the next rank. It only shows anything useful while the rank system runs on the virtual server; a user in a group the rank system leaves out is told they are not part of the ranking. Users only read here - nothing is changed.
+
+**Show the top 10** is a setting of the function, off by default. Switched on, everyone who may open the function sees the 10 clients with the most time, by nickname, hours and place; their own row is highlighted. Unique IDs and database IDs are never shown, and clients with less than 0.1 hours are left out. Nicknames of other users become visible that way, so mention it in the privacy policy you link from the portal.
+
 ## Linked identities
 
 The second card of the admin page lists every linked identity of the virtual server with nickname, unique ID, when it was linked and the last sign-in. **Unlink** signs that identity out of the portal at once. It can link again with a new code, as long as the portal lets it in. To keep someone out for good, take them out of the allowed server groups (or switch the portal off).
@@ -107,4 +113,4 @@ What the portal keeps:
 Signing in, the profile and the groups all need the connection to TeamSpeak. While it is down, the portal tells the user to try again later; signed-in users stay signed in. What exactly went wrong (TeamSpeak's own message, the server's internal address) only goes to the manager's log, never to the visitor.
 
 ***
-v0.3, last edited 01.12.2026
+v0.4, last edited 02.12.2026

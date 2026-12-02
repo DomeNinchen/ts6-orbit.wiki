@@ -127,6 +127,7 @@
 * [How a user signs in](Self-Service-Portal#how-a-user-signs-in)
 * [My profile](Self-Service-Portal#my-profile)
 * [Groups](Self-Service-Portal#groups)
+* [Rank](Self-Service-Portal#rank)
 * [Linked identities](Self-Service-Portal#linked-identities)
 * [Kept apart from the admin interface](Self-Service-Portal#kept-apart-from-the-admin-interface)
 * [Hosting](Self-Service-Portal#hosting)
@@ -193,6 +194,8 @@
 * [Tiers](Rank-System#tiers)
 * [Multipliers](Rank-System#multipliers)
 * [Losing a rank](Rank-System#losing-a-rank)
+* [The ranking](Rank-System#the-ranking)
+* [Correcting a time](Rank-System#correcting-a-time)
 * [Taking over Auto-Rank flows](Rank-System#taking-over-auto-rank-flows)
 
 </details>

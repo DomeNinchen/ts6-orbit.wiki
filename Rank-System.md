@@ -55,6 +55,22 @@ Members of excluded groups never collect time and never get a tier group - usefu
 
 Off by default. When it is on, a client who has had no active time for the set number of days drops **one** tier: their time goes down to the start of the tier below, and their groups change with it, also while they are offline. Every further period of the same length without activity costs another tier. Before changing an offline client's groups, the manager checks that the client's database entry still belongs to the same identity.
 
+## The ranking
+
+The page lists every counted client, most time first: place, time (hover it for the active time without group factors), the tier reached, a bar with the hours left to the next tier, and when the client was last active. Search by nickname, database ID or unique ID. Members of excluded groups are not part of the ranking.
+
+## Correcting a time
+
+The pencil next to a client opens a correction:
+
+* **Add or take away hours** (a negative number takes time away), or **set** the time to a number of hours. The time never goes below 0, and the dialog shows the result before you save.
+* **A reason is required.** It is kept with the correction, which appears in the [Change Log](Change-Log) and in the client's own history in the same dialog - next to takeovers and rank losses.
+* **The tier group follows at once**, also downwards: the client gets exactly the group of the tier their new time reaches, and the other tier groups are taken away. Temporary memberships are left alone, and so is a database entry that now belongs to another identity. While the rank system is switched off, a correction only changes the time; the groups follow once it is on.
+
+## In the self-service portal
+
+With the portal function **Rank** switched on, TeamSpeak users see their own time, rank, place and progress in the [Self-Service Portal](Self-Service-Portal#rank), and the top 10 if you allow it.
+
 ## Taking over Auto-Rank flows
 
 Flows with a **Rank Check** node (the Auto-Rank template) count connected time in their own variables. The page lists such flows on the virtual server and offers to take their times over once:
@@ -70,13 +86,13 @@ Flows with a Rank Check node keep working as before if you do not use the rank s
 
 ## What is kept
 
-Per virtual server the manager keeps each counted client's database ID, unique ID, last nickname, the counted times and when they were last seen and last active, plus a record of every change to a time that was not counted (a takeover, a rank loss). When a client is deleted from the [Client Database](Client-Database) through the manager, its rank data goes with it. When a virtual server is deleted, its rank system is switched off and the times stay.
+Per virtual server the manager keeps each counted client's database ID, unique ID, last nickname, the counted times and when they were last seen and last active, plus a record of every change to a time that was not counted (a correction with its reason and who made it, a takeover, a rank loss). When a client is deleted from the [Client Database](Client-Database) through the manager, its rank data goes with it. When a virtual server is deleted, its rank system is switched off and the times stay.
 
-Promotions and rank losses appear in the manager's server log; saving the settings and taking times over appear in the [Change Log](Change-Log).
+Promotions and rank losses appear in the manager's server log; saving the settings, corrections and taking times over appear in the [Change Log](Change-Log).
 
 ## Who can do what
 
-The page needs the permission **Rank system** (see [Users and Roles](Users-and-Roles)). Because whoever sets the tiers decides which server groups the manager hands out, it is one of the permissions that can raise privileges: Server Admin holds it by default, a role of your own can never hold it. If you had already changed the Server Admin role before the rank system came, tick the permission there under **Settings → Roles**.
+The page, the ranking and corrections need the permission **Rank system** (see [Users and Roles](Users-and-Roles)). Because whoever sets the tiers decides which server groups the manager hands out, it is one of the permissions that can raise privileges: Server Admin holds it by default, a role of your own can never hold it. If you had already changed the Server Admin role before the rank system came, tick the permission there under **Settings → Roles**.
 
 ***
-v0.1, last edited 02.12.2026
+v0.2, last edited 02.12.2026
