@@ -74,9 +74,11 @@ TeamSpeak sends no event when someone starts recording, so the manager reads the
 
 The editor groups them; the full set:
 
-- **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker.
+- **Moderation** — Kick, Ban, Move, Message, Poke, Poke Group, AFK Mover, Idle Kicker. AFK Mover can be limited to clients who are **muted** (microphone, speakers or either); TeamSpeak resets a client's idle time when they mute, so "idle for N seconds" then means "muted for N seconds without doing anything else".
 - **Channels** — Create, Edit, Delete, Temp-Channel Cleanup, and Animated Channel (a name that cycles on a timer, run as a background job; each Animated Channel node animates its own channel at its own speed, with a time zone for `{{time.*}}` in the text, and renames through the Bot Identity when one is set). TeamSpeak puts the connection that creates a channel into it; the flow's connection leaves again once a Move action puts someone in, or when the run ends, so a temporary channel is deleted as soon as its last user leaves. Until then, other runs on the same virtual server wait before creating a channel of their own. If the backend stops while the connection still sits in such a channel, the next start moves it out.
-- **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time; the [Rank System](Rank-System) page counts active time instead and can take over a Rank Check flow's times), Count Online in Groups, List Membership (maintain a named list, e.g. an ignore list).
+- **Groups & ranks** — Add to / Remove from a server group, Rank Check (automatic ranking by connection time; the [Rank System](Rank-System) page counts active time instead and can take over a Rank Check flow's times), Count Online in Groups (optionally also stores the sorted nicknames, one per line, and leaves out clients marked away), Exclusive Groups, List Membership (maintain a named list, e.g. an ignore list).
+  **Exclusive Groups** takes a list of server groups in priority order: a client in two or more of them keeps the first one listed and loses the others. It reads every group's members, offline ones included, or, with *only the triggering client*, just the client of a connect event. At most 100 removals per run (the rest follows on the next run, with a warning); every removal is a line in the execution log.
+- **Server** — Set Server Name: changes only the virtual server's name, cut to TeamSpeak's 64 characters. An empty or unchanged name writes nothing, so a flow on *Server Edited* that sets the name does not trigger itself again.
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Support** — Queue for Support: moves the client of the event into the waiting channel of the [support queue](Support-Queue) you pick, which then queues them like anyone who walks in. It does nothing for a client who is already there, and skips with a warning in the execution log when the queue is off, the client is one of its supporters, or the queue takes nobody while no supporter is available.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
@@ -135,9 +137,9 @@ A flow's actions can run under a **separate WebQuery login** — the connection'
 
 New flows can start from a ready-made template you then adjust — a much faster start than a blank canvas. The gallery ships:
 
-**Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name.
+**Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name, Staff Online, Dynamic Server Name.
 **Onboarding & channels:** Welcome Message, Support System, Private Channel Creator, Auto Move on Connect, Group Notify, Scheduled Announcements, Sticky Channel.
-**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Recording Guard, Bad Channel Name, Anti-VPN.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
@@ -155,6 +157,14 @@ Templates with settings (channel IDs, groups, messages) ask for them in a setup 
 **Sticky Channel** keeps members of the server groups you name in one channel: whoever leaves it, by themselves or moved by someone else, is moved back, and whoever connects into another channel is moved in. TeamSpeak's move event does not say which groups a client has, so the flow reads them with `clientinfo` on every move outside that channel.
 
 **Bad Channel Name** checks the name of every channel that is created or renamed for forbidden words (anywhere in the name, case doesn't matter). By default it only reports: a line in the execution log, a poke to the groups you name and a message to whoever named the channel. Renaming the channel (the new name must be unique and at most 40 characters, the default `Channel {{event.cid}}` is) or deleting it (clients in it go to the default channel) happens only if you choose it. Changing only a channel's description is not checked. A channel named through a query login, this manager's own Channels page included, cannot get that message: the run still ends as completed, with a note in the log.
+
+**Mute Mover** moves clients who have been muted for a while (microphone, speakers or either, your choice) into a channel, once a minute. Channels you list as exempt are left alone, and query clients are never moved. Because it checks once a minute, a client is moved up to a minute after the threshold.
+
+**Exclusive Groups** keeps server groups mutually exclusive in a fixed priority order (the first group listed wins): on a schedule (every 1, 5 or 60 minutes) over all members, offline ones too, and optionally right when a client connects who is in two or more of them.
+
+**Staff Online** writes the nicknames of the online members of the groups you name into a channel's description, or a text of your choice when nobody is online, once a minute. Clients marked away, clients in an AFK channel you name and query clients are left out; the number can also go into the channel name. The description is rewritten every minute even when it has not changed.
+
+**Dynamic Server Name** keeps the server name current with placeholders, for example the number of clients online, on a schedule (every 1, 5 or 15 minutes). A run that would set the same name writes nothing.
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
 
@@ -206,7 +216,7 @@ Secrets never appear in these comparisons. Flows from the built-in template gall
 What a test does and does not do:
 
 - **Reads are real.** Commands that only read (client list, channel list, group members, server info …) go to the server, so loops and conditions work on real data. A test makes at most 50 such queries and stops with a clear message beyond that — every query counts towards TeamSpeak's flood protection.
-- **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
+- **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete, server name changes and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, exclusive groups, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
 - **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
 - **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
@@ -242,4 +252,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.19, last edited 02.12.2026
+v1.20, last edited 02.12.2026
