@@ -136,8 +136,8 @@ A flow's actions can run under a **separate WebQuery login** — the connection'
 New flows can start from a ready-made template you then adjust — a much faster start than a blank canvas. The gallery ships:
 
 **Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name.
-**Onboarding & channels:** Welcome Message, Support System, Private Channel Creator.
-**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Recording Guard, Anti-VPN.
+**Onboarding & channels:** Welcome Message, Support System, Private Channel Creator, Auto Move on Connect, Group Notify, Scheduled Announcements, Sticky Channel.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Idle Kicker, Bad Name Checker, Group Protector, Recording Guard, Bad Channel Name, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
@@ -145,6 +145,16 @@ Templates with settings (channel IDs, groups, messages) ask for them in a setup 
 **Support System** creates a room for everyone who enters the support channel and pokes the supporters. For a waiting line with a fixed order, waiting times and a take-over button, use the [Support Queue](Support-Queue) instead; don't point both at the same channel.
 
 **Recording Guard** reacts when a client starts TeamSpeak's built-in recording ([details](#detecting-recordings)): it warns the client, optionally kicks them, writes a line to the execution log and pokes the server groups you name. Groups and channels listed as *allowed to record* are left alone. The default server group (the one every new client gets) cannot be poked as a group — TeamSpeak refuses it, and the run then ends as failed; warning, kick and log line have already happened by then, because the pokes come last.
+
+**Auto Move on Connect** moves a client who connects into a channel chosen by their server group. There are up to three rules; the first one whose groups match wins. Optionally it only acts when the client arrives in a given channel (for example the default channel), so someone who connects straight into another channel stays there.
+
+**Group Notify** pokes the online members of the server groups you name when a member of a watched group connects, and writes each connect to the execution log. Every online member of a notify group is poked, the client who just connected too if they are in one. A poke text is at most 100 characters, and the default server group cannot be poked.
+
+**Scheduled Announcements** sends up to 10 messages (one per line) to the server chat or to a channel's chat on a schedule: either the next message on each run, in turn, or all of them at once. The turn is kept in the flow variable `announcementIndex`. The setup dialog offers a few schedules; any other one can be set in the cron trigger afterwards.
+
+**Sticky Channel** keeps members of the server groups you name in one channel: whoever leaves it, by themselves or moved by someone else, is moved back, and whoever connects into another channel is moved in. TeamSpeak's move event does not say which groups a client has, so the flow reads them with `clientinfo` on every move outside that channel.
+
+**Bad Channel Name** checks the name of every channel that is created or renamed for forbidden words (anywhere in the name, case doesn't matter). By default it only reports: a line in the execution log, a poke to the groups you name and a message to whoever named the channel. Renaming the channel (the new name must be unique and at most 40 characters, the default `Channel {{event.cid}}` is) or deleting it (clients in it go to the default channel) happens only if you choose it. Changing only a channel's description is not checked. A channel named through a query login, this manager's own Channels page included, cannot get that message: the run still ends as completed, with a note in the log.
 
 The templates are laid out as a reference for building your own: the main path runs along one row, and branches that end early sit a row above it (from a *true* output) or below it (from *false* or *error*), so no two lines cross or run on top of each other.
 
@@ -232,4 +242,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.18, last edited 02.12.2026
+v1.19, last edited 02.12.2026
