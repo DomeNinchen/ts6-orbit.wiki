@@ -142,7 +142,7 @@ New flows can start from a ready-made template you then adjust — a much faster
 
 **Channel displays:** Clock Channel, Online Counter, Server Stats, Animated Channel Name, Staff Online, Dynamic Server Name.
 **Onboarding & channels:** Welcome Message, Support System, Private Channel Creator, Auto Move on Connect, Group Notify, Scheduled Announcements, Sticky Channel, Auto Channel Pool.
-**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Inactive Channel Cleaner, Inactive Client Cleaner, Anti-VPN.
+**Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Inactive Channel Cleaner, Inactive Client Cleaner, Anti-Flood, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
@@ -162,6 +162,8 @@ Templates with settings (channel IDs, groups, messages) ask for them in a setup 
 **Sticky Channel** keeps members of the server groups you name in one channel: whoever leaves it, by themselves or moved by someone else, is moved back, and whoever connects into another channel is moved in. TeamSpeak's move event does not say which groups a client has, so the flow reads them with `clientinfo` on every move outside that channel.
 
 **Bad Channel Name** checks the name of every channel that is created or renamed for forbidden words (anywhere in the name, case doesn't matter). By default it only reports: a line in the execution log, a poke to the groups you name and a message to whoever named the channel. Renaming the channel (the new name must be unique and at most 40 characters, the default `Channel {{event.cid}}` is) or deleting it (clients in it go to the default channel) happens only if you choose it. Changing only a channel's description is not checked. A channel named through a query login, this manager's own Channels page included, cannot get that message: the run still ends as completed, with a note in the log.
+
+**Anti-Flood** acts on clients who switch channels too often or write too much in the server chat within a short time, each with its own limit and time window (by default 5 switches in 20 seconds, 5 messages in 10 seconds); you can watch both or one of them. It warns them with a poke (the default), kicks them or bans them for a number of minutes, with a text of your choice, and writes the client's nickname and unique ID to the execution log. Only switches a client makes themselves count, not being moved by someone else; members of the server groups you name and query clients are never acted on. It is built from [Rate Limit](#flow-control) nodes, counted per client, so the counts start afresh when the backend restarts. **Not covered:** chat in other channels and private messages, because TeamSpeak does not send them to the manager's connection.
 
 **Mute Mover** moves clients who have been muted for a while (microphone, speakers or either, your choice) into a channel, once a minute. Channels you list as exempt are left alone, and query clients are never moved. Because it checks once a minute, a client is moved up to a minute after the threshold.
 
@@ -266,4 +268,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.24, last edited 03.12.2026
+v1.25, last edited 03.12.2026
