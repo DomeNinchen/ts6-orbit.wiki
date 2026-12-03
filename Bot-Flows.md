@@ -88,6 +88,7 @@ The editor groups them; the full set:
 ## Flow control
 
 - **Condition** — an expression; the flow takes the true or false output. See expressions below.
+- **Rate Limit** — lets at most a set number of runs through within a time window (up to 1000, windows up to 86 400 seconds), counted per *Count per*: a placeholder that tells apart whom the limit applies to, such as `{{event.invokeruid}}` for the sender of a chat message or `{{event.clid}}`; left empty, everyone shares one count. Runs within the limit take the **true** output, runs beyond it the **false** one. Only runs let through are counted, so someone who keeps trying while blocked gets through again once their earlier runs have left the window. The counts are kept in memory: a backend restart starts them afresh. A [test](#testing-a-flow) uses the current counts but adds nothing to them.
 - **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions and are stored per flow.
 - **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run waiting in a Delay with nothing else pending behind it goes on after a backend restart, see [When the backend restarts](#when-the-backend-restarts).
 - **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
@@ -265,4 +266,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.23, last edited 02.12.2026
+v1.24, last edited 03.12.2026
