@@ -87,7 +87,7 @@ The editor groups them; the full set:
 
 ### Trying an action again
 
-Actions that do one thing — Message, Poke, Kick, Ban, Move, Create/Edit/Delete Channel, Add to / Remove from group, WebQuery, Webhook and HTTP Request — have the setting **Retry after passing errors**: off (one attempt) or up to 5 attempts. Bulk, clean-up and voice actions do not have it.
+Actions that do one thing — Message, Poke, Kick, Ban, Move, Create/Edit/Delete Channel, Add to / Remove from group, WebQuery, Webhook and HTTP Request — have the setting **Retry on passing errors**: off (one attempt) or up to 5 attempts. Bulk, clean-up and voice actions do not have it.
 
 - **Only errors that go away by themselves are retried:** no connection to the server or the address, a timeout, a busy or unreachable web server (HTTP 408, 429, 502, 503, 504) and TeamSpeak's answer that too many commands came at once. Errors that a second attempt would not change take the error output at once: missing rights, a client or channel that is not there, a [flood ban](Troubleshooting), any other HTTP status.
 - **Waits double:** 2, 4, 8, 16 seconds between attempts; after TeamSpeak's flood answer at least 5 seconds.
