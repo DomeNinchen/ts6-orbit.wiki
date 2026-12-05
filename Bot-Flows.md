@@ -85,6 +85,16 @@ The editor groups them; the full set:
 - **Support** — Queue for Support: moves the client of the event into the waiting channel of the [support queue](Support-Queue) you pick, which then queues them like anyone who walks in. It does nothing for a client who is already there, and skips with a warning in the execution log when the queue is off, the client is one of its supporters, or the queue takes nobody while no supporter is available.
 - **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
 
+### Trying an action again
+
+Actions that do one thing — Message, Poke, Kick, Ban, Move, Create/Edit/Delete Channel, Add to / Remove from group, WebQuery, Webhook and HTTP Request — have the setting **Retry after passing errors**: off (one attempt) or up to 5 attempts. Bulk, clean-up and voice actions do not have it.
+
+- **Only errors that go away by themselves are retried:** no connection to the server or the address, a timeout, a busy or unreachable web server (HTTP 408, 429, 502, 503, 504) and TeamSpeak's answer that too many commands came at once. Errors that a second attempt would not change take the error output at once: missing rights, a client or channel that is not there, a [flood ban](Troubleshooting), any other HTTP status.
+- **Waits double:** 2, 4, 8, 16 seconds between attempts; after TeamSpeak's flood answer at least 5 seconds.
+- **The result:** success takes the normal output. When the last attempt fails too, the action takes its **error output** as without the setting, with the error in `{{temp.lastError}}`. `{{temp.attempts}}` holds how many attempts it took.
+- **A timeout does not prove the request failed:** the server may have carried it out without its answer arriving. A message or webhook can then arrive twice; keep the setting off where that matters.
+- **The wait does not survive a backend restart:** the run is [interrupted](#when-the-backend-restarts) and the action is not tried again. A flow switched off during the wait is cancelled. The wait counts towards the run's [time limit](#how-long-one-run-may-take).
+
 ## Flow control
 
 - **Condition** — an expression; the flow takes the true or false output. See expressions below.
@@ -237,7 +247,7 @@ What a test does and does not do:
 - **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
 - **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
-- **A Delay is not waited for**; the test notes how long it would wait and goes on. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
+- **A Delay is not waited for**; the test notes how long it would wait and goes on. An action set to [retry](#trying-an-action-again) is tried once; if it fails with an error a real run would retry, the step says so. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
 - **A test leaves no trace**: no entry in the execution list, no log rows, no stored variables. Animated Channel nodes run on their own timer once the flow is on; a test only previews their names and renames nothing.
 
 Testing needs the same right as editing flows. The same test is available to scripts as `POST /api/bots/<id>/test`.
@@ -269,4 +279,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.26, last edited 05.12.2026
+v1.27, last edited 05.12.2026
