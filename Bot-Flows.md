@@ -101,10 +101,20 @@ Actions that do one thing — Message, Poke, Kick, Ban, Move, Create/Edit/Delete
 - **Switch** — several conditions in one node, checked from top to bottom: the flow continues on the output of the first one that is true (`case_1`, `case_2` …), or on `else` when none is. 2 to 10 cases, each an expression like a Condition's (one that cannot be evaluated counts as false). **Add case** adds one; only the last case can be removed, together with its connections, so the others keep theirs. Use it instead of a chain of Conditions when a value can be one of several things, for example a client's group or the word after a chat command.
 - **Rate Limit** — lets at most a set number of runs through within a time window (up to 1000, windows up to 86 400 seconds), counted per *Count per*: a placeholder that tells apart whom the limit applies to, such as `{{event.invokeruid}}` for the sender of a chat message or `{{event.clid}}`; left empty, everyone shares one count. Runs within the limit take the **true** output, runs beyond it the **false** one. Only runs let through are counted, so someone who keeps trying while blocked gets through again once their earlier runs have left the window. The counts are kept in memory: a backend restart starts them afresh. A [test](#testing-a-flow) uses the current counts but adds nothing to them.
 - **Debounce** — lets a burst of events through once. A run waits here for a quiet time (1 to 300 seconds). When another run with the same key arrives meanwhile, the waiting one ends at once — it shows as completed, with the note *Merged* in the execution list — and the new one waits afresh. Only the last run goes on, after the quiet time has passed without a new one, with its own event data; `{{temp.debounceCount}}` says how many runs it stands for. *Separately per* is a placeholder like Rate Limit's *Count per*: `{{event.clid}}` gives each client a quiet time of its own; left empty, all runs of the node are merged. Use it where a flood of events should lead to one reaction, for example one message after a client has stopped switching channels. For the opposite — act on the first event and ignore the rest for a while — use a **Rate Limit** with *At most* 1. A waiting run is kept in memory: a backend restart [interrupts](#when-the-backend-restarts) it, and switching the flow off cancels it. A [test](#testing-a-flow) does not wait.
-- **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions and are stored per flow.
+- **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions. *Scope* decides whose it is: **This flow** (the default) or **Global**, shared by every flow of the virtual server — see [Global variables](#global-variables). The **List Membership** action has the same choice.
 - **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run waiting in a Delay with nothing else pending behind it goes on after a backend restart, see [When the backend restarts](#when-the-backend-restarts).
 - **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
 - **Log** — write a line to the execution log at a chosen level; the fastest way to see what a flow actually did.
+
+### Global variables
+
+A flow variable belongs to one flow. When several flows need the same value — one counts joins, another shows the count in a channel name — make it **global**: set *Scope* to **Global** in the Variable (or List Membership) node. Every flow of the same virtual server reads it with `{{global.<name>}}`, and in conditions as `global.<name>`. Another virtual server, even on the same connection, has its own.
+
+- **Created on first write.** A flow that writes a global variable that does not exist yet creates it, just like a flow variable. A name built from placeholders (`seen_{{event.clid}}`) works too.
+- **The Global variables card** on the Bot Flows page lists the global variables of the virtual server selected at the top: value, when it last changed, and which flows use it (linked). You can create one there (letters, digits, `_` and `-`), change its value or note, and delete it; a flow that still reads a deleted variable gets an empty value until something writes it again. *Used by* is found by looking through the flows for `global.<name>` and nodes set to Global; a flow that builds the name at run time cannot be matched, the card names those flows below the list.
+- **Who can see them:** everyone who may edit bot flows (the **Bot Flows** permission) and has access to that virtual server. They are plain text — no passwords or tokens in here.
+- **Changing at the same time is safe.** When several runs change the same variable at once (three clients joining together, each counting up), each change waits for the one before it, so none is lost. This holds for flow variables too, and for changes made on the card.
+- A variable kept in the manager's database is part of every [backup](Backups); it is deleted together with its server connection.
 
 ## Placeholders and expressions
 
@@ -113,6 +123,7 @@ Any text field in a node can contain `{{...}}` placeholders, resolved when the f
 - `{{event.<field>}}` — data from the trigger event, e.g. `{{event.clid}}`, `{{event.client_database_id}}`.
 - `{{temp.<name>.<row>.<field>}}` — a result you stored earlier with a WebQuery action's *Store As*. **It's always a list**, so address the first row explicitly: `{{temp.myResult.0.client_unique_identifier}}`.
 - `{{var.<name>}}` — a persisted flow variable.
+- `{{global.<name>}}` — a [global variable](#global-variables), shared by the flows of this virtual server.
 - `{{time.time}}`, `{{time.timestamp}}` and similar — the current time.
 - `{{flowId}}`, `{{executionId}}`, `{{configId}}`, `{{sid}}`, `{{triggerType}}` — context about this run.
 
@@ -247,7 +258,7 @@ What a test does and does not do:
 - **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete, server name changes, client database deletions and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, exclusive groups, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
 - **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
-- **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after.
+- **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after, global ones as `global.<name>`.
 - **A Delay is not waited for**; the test notes how long it would wait and goes on. An action set to [retry](#trying-an-action-again) is tried once; if it fails with an error a real run would retry, the step says so. A Debounce does not wait either: the test goes on with `{{temp.debounceCount}}` = 1 and notes that a real run would wait. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
 - **A test leaves no trace**: no entry in the execution list, no log rows, no stored variables. Animated Channel nodes run on their own timer once the flow is on; a test only previews their names and renames nothing.
 
@@ -280,4 +291,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.28, last edited 06.12.2026
+v1.29, last edited 06.12.2026
