@@ -140,6 +140,7 @@
 * [How it works](Telegram-Bot#how-it-works)
 * [Switching it on](Telegram-Bot#switching-it-on)
 * [Linking your Telegram account](Telegram-Bot#linking-your-telegram-account)
+* [Using it](Telegram-Bot#using-it)
 * [Who may use it](Telegram-Bot#who-may-use-it)
 * [Privacy](Telegram-Bot#privacy)
 * [Troubleshooting](Telegram-Bot#troubleshooting)
