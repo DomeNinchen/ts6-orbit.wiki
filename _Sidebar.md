@@ -135,6 +135,18 @@
 </details>
 
 <details>
+<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Telegram-Bot">Telegram Bot</a></summary>
+
+* [How it works](Telegram-Bot#how-it-works)
+* [Switching it on](Telegram-Bot#switching-it-on)
+* [Linking your Telegram account](Telegram-Bot#linking-your-telegram-account)
+* [Who may use it](Telegram-Bot#who-may-use-it)
+* [Privacy](Telegram-Bot#privacy)
+* [Troubleshooting](Telegram-Bot#troubleshooting)
+
+</details>
+
+<details>
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Client-Database">Client Database</a></summary>
 
 * [The list](Client-Database#the-list)

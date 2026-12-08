@@ -89,10 +89,11 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 * **What the app shows to your admins.** The manager presents what your TeamSpeak server reports, for example the [Client Database](Client-Database) page's last IP address column. That is data from your TeamSpeak server, visible to your admins, and subject to how you run that server. A widget with the client list enabled makes the nicknames of who is online public; see [Widgets](Widgets).
 * **Backups.** `data/` holds every setting, user and connection, with credentials encrypted. See [Deployment → What to back up](Deployment#what-to-back-up).
 * **A public self-service portal.** If you switch the [self-service portal](Self-Service-Portal) on, ordinary TeamSpeak users visit pages of your installation. Its sign-in page states briefly what is sent and kept; your own privacy policy and legal notice can be linked at the foot of every portal page from the portal's admin page. Writing those is up to you.
+* **The Telegram bot.** If you switch the [Telegram Bot](Telegram-Bot) on, what users do through it (nicknames, channel names, message texts) goes through Telegram and stays in their chat history there. The manager keeps only the link to each Telegram account (user ID, name, username).
 
 ## After an update
 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.16, last edited 01.12.2026
+v0.17, last edited 08.12.2026

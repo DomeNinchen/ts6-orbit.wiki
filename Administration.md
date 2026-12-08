@@ -7,7 +7,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 | Tab | Who | What it is for |
 |---|---|---|
 | **Connections** | admins | The TeamSpeak servers the manager talks to — [below](#connections), and the setup guides ([same machine](Setup-Same-Machine), [elsewhere or rented](Setup-Remote-or-Hosted)) |
-| **Account** | everyone | Your own password and two-factor authentication — [Users and Roles](Users-and-Roles#your-own-account) |
+| **Account** | everyone | Your own password, two-factor authentication and your Telegram link — [Users and Roles](Users-and-Roles#your-own-account), [Telegram Bot](Telegram-Bot#linking-your-telegram-account) |
 | **WebGui** | everyone | Your theme, accent and language; for admins also the installation defaults and the storage notice — [Themes and Appearance](Themes-and-Appearance), [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice) |
 | **Users** | admins | Accounts, roles, server access and sessions — [Users and Roles](Users-and-Roles#managing-users) |
 | **Roles** | admins | What each role may do, and roles of your own — [Users and Roles](Users-and-Roles#changing-roles-and-adding-your-own) |
@@ -17,6 +17,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 | **Debug** | admins | Logging switches, and a danger zone — [below](#runtime-debug-toggles) |
 | **Restart** | admins | Scheduled restarts — [below](#scheduled-restarts) |
 | **SSO** | admins | Sign-in through an OpenID Connect provider — [Users and Roles](Users-and-Roles#setting-up-single-sign-on) |
+| **Telegram** | admins | The Telegram bot: on/off, token and the linked accounts — [Telegram Bot](Telegram-Bot) |
 | **Update Status** | admins | Whether a newer version exists — [below](#update-status) |
 
 ## Connections
@@ -74,4 +75,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.13, last edited 27.11.2026
+v0.14, last edited 08.12.2026

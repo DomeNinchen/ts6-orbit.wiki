@@ -31,7 +31,7 @@ Each role is a set of individual permissions, one per kind of action (kick clien
 * **Music Operator** — the same, plus **Music Bots** ([Music Bots](Music-Bots)), including the library, playlists and radio stations.
 * **Bot Operator** — the same, plus **Bot Flows** ([Bot Flows](Bot-Flows)).
 * **Moderator** — the Viewer's pages, plus on [Clients](Clients) poke, message, move, kick and ban (single and for a selection), taking, removing and closing cases in the [Support Queue](Support-Queue), the [Raid Protection](Raid-Protection) page with its incidents and its emergency stop (without client addresses; switching it on, switching it to acting and its settings stay with the admin), the ban list on **Bans** (reading only; adding and lifting rules is not part of it) and **Complaints** ([Moderation](Moderation)). Client details with the IP address, groups and permissions are not part of it.
-* **Server Admin** — on the assigned servers: everything of the Moderator, plus client details, the [Client Database](Client-Database), adding and lifting bans, creating, editing and deleting channels, server and channel groups and their members ([Server and Channel Groups](Server-and-Channel-Groups)), [Permissions](Permissions), [Tokens](Tokens-and-Passwords), [Files](Files), uploading and deleting icons, Offline Messages, **Advanced Settings** of the virtual server, the [Rank System](Rank-System) and the Music Bots.
+* **Server Admin** — on the assigned servers: everything of the Moderator, plus client details, the [Client Database](Client-Database), adding and lifting bans, creating, editing and deleting channels, server and channel groups and their members ([Server and Channel Groups](Server-and-Channel-Groups)), [Permissions](Permissions), [Tokens](Tokens-and-Passwords), [Files](Files), uploading and deleting icons, Offline Messages, **Advanced Settings** of the virtual server, the [Rank System](Rank-System), the Music Bots and the [Telegram Bot](Telegram-Bot).
 * **Admin** — everything else: Virtual Servers (create, start, stop, delete), Statistics, the [Connection Journal](Connection-Journal), the [Change Log](Change-Log), [Backups](Backups), Server Logs, the [Query Console](Query-Console), Instance, Automatic Groups, Server Maintenance, the music request history, the server connections with their API keys, the embed widgets and all of Settings.
 
 **Choose with care.** Several permissions let their holder raise privileges on the TeamSpeak server - group membership and group rights, permissions, privilege keys, files, bot flows, which can send any query command, and the rank system, which hands out the server groups set as its tiers. The user list and the Roles tab mark them. By default they are part of Server Admin (bot flows of Bot Operator) and never of Moderator; a role of your own can never hold them.
@@ -83,6 +83,8 @@ Admins are never limited by this - they reach every connection and virtual serve
   3. At sign-in the code is asked for after the password. Ticking **Remember this device for 15 days** skips the code on that browser until then.
   4. **Disable 2FA** asks for your current password and removes the recovery codes and the remembered devices too.
 
+* **Telegram:** link your Telegram account to use the [Telegram Bot](Telegram-Bot#linking-your-telegram-account), when an admin switched it on and your role may use it.
+
 The interface language is also personal: see [Themes and Appearance](Themes-and-Appearance#language).
 
 ## Setting up Single Sign-On
@@ -97,4 +99,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.16, last edited 02.12.2026
+v0.17, last edited 08.12.2026
