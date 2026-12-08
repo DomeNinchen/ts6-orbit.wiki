@@ -20,7 +20,7 @@ Not in it:
 
 ## The key
 
-Without the key a backup still restores users, flows and settings, but the stored TeamSpeak credentials, the SSH logins, the music bots' TeamSpeak identities and everybody's two-factor secrets cannot be read. The backend still starts, with those parts switched off ([what happens and what to do](Troubleshooting#restoring-the-database-from-a-backup)). Keep the `ENCRYPTION_KEY` (or `JWT_SECRET`) somewhere separate from the backups: in a password manager, say, not on the same disk.
+Without the key a backup still restores users, flows and settings, but the stored TeamSpeak credentials, the SSH logins, the music bots' TeamSpeak identities, the [secrets of bot flows](Bot-Flows#secrets) and everybody's two-factor secrets cannot be read. The backend still starts, with those parts switched off ([what happens and what to do](Troubleshooting#restoring-the-database-from-a-backup)). Keep the `ENCRYPTION_KEY` (or `JWT_SECRET`) somewhere separate from the backups: in a password manager, say, not on the same disk.
 
 The **Test** button ([below](#testing-a-backup)) checks whether the running key can read a backup's encrypted values, and the restore asks for a second confirmation when it cannot.
 
@@ -118,4 +118,4 @@ What happens then:
 Afterwards the page shows how the restore ended and which **Before restore** backup holds the state from before, and the restored [Change Log](Change-Log) has an entry for it. [Temporary group memberships](Server-and-Channel-Groups#temporary-memberships) come back as the backup knew them, while the groups themselves live on the TeamSpeak server: a deadline that ran out since the backup is removed right after the start, and a deadline given after the backup is no longer known, so that client keeps the group until you remove it or set a new deadline. If the backend does not start at all, [Troubleshooting](Troubleshooting#restoring-the-database-from-a-backup) describes the way by hand.
 
 ***
-v0.13, last edited 15.11.2026
+v0.14, last edited 08.12.2026

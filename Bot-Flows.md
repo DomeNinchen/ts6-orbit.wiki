@@ -112,7 +112,7 @@ A flow variable belongs to one flow. When several flows need the same value — 
 
 - **Created on first write.** A flow that writes a global variable that does not exist yet creates it, just like a flow variable. A name built from placeholders (`seen_{{event.clid}}`) works too.
 - **The Global variables card** on the Bot Flows page lists the global variables of the virtual server selected at the top: value, when it last changed, and which flows use it (linked). You can create one there (letters, digits, `_` and `-`), change its value or note, and delete it; a flow that still reads a deleted variable gets an empty value until something writes it again. *Used by* is found by looking through the flows for `global.<name>` and nodes set to Global; a flow that builds the name at run time cannot be matched, the card names those flows below the list.
-- **Who can see them:** everyone who may edit bot flows (the **Bot Flows** permission) and has access to that virtual server. They are plain text — no passwords or tokens in here.
+- **Who can see them:** everyone who may edit bot flows (the **Bot Flows** permission) and has access to that virtual server. They are plain text — no passwords or tokens in here; keep those as [secrets](#secrets).
 - **Changing at the same time is safe.** When several runs change the same variable at once (three clients joining together, each counting up), each change waits for the one before it, so none is lost. This holds for flow variables too, and for changes made on the card.
 - A variable kept in the manager's database is part of every [backup](Backups); it is deleted together with its server connection.
 
@@ -126,6 +126,18 @@ Every variable — flow or global — has a type: **Text** (the default), **Numb
 - **Conditions see the type:** `var.count > 5` compares numbers, `var.enabled == true` a Yes/No, `length(var.items) == 2` counts a List.
 - **Which type applies:** a flow variable takes the type set in the node that writes it. A global variable keeps the type it has on the Global variables card; the node's type only counts when that write creates it. The card shows the type, lets you change it, and checks a value while you type. Changing the type converts the current value when it fits (`0` becomes `false` for Yes/No) and is refused when it does not.
 
+### Secrets
+
+API keys, tokens and webhook addresses that a flow sends do not belong in the flow: everyone who may edit flows can read a node's settings, and they would travel along in every export. Keep them as **secrets** instead, and write `{{secret.<name>}}` where the value is needed.
+
+- **The Secrets card** on the Bot Flows page lists the secrets of the virtual server selected at the top: name, the hosts each may be sent to, which flows use it and who changed it last. Create one with a name (letters, digits, `_` and `-`; it cannot be changed later), the value and at least one host. The value is stored encrypted and never shown again: you can replace it, change the hosts or the note, or delete the secret, but not read it back. Each virtual server has its own secrets.
+- **Only admins** manage secrets: the permission **Secrets for bot flows** is not part of any other built-in role, and a custom role cannot be given it. Anyone who edits flows may still write `{{secret.<name>}}` into a node — they use the value without seeing it.
+- **Only where a request is sent.** A secret is filled in only in the URL, the headers and the body of the **HTTP Request** and **Webhook** actions. Anywhere else — a message, a channel name, a variable, a condition — the flow cannot be saved, and the editor names the node and field. Only what is typed into the node counts: a nickname or chat message that contains `{{secret.…}}` stays as it is.
+- **Only to the listed hosts.** After the placeholders are filled in, the address must point to one of the secret's hosts (or a subdomain of one, so `discord.com` also covers `ptb.discord.com`). For any other address nothing is sent and the action fails. A secret that does not exist, or cannot be read with the running key, fails the action too.
+- **Never in the output.** Every value a run uses is replaced by `***` in the execution log and in error messages, including an answer that repeats it. [Test mode](#testing-a-flow) never reads the values and shows `***`.
+- **Switching on.** A flow can only be switched on while every secret it names exists. Deleting a secret that is still in use is allowed — the card names the flows — but their requests fail until a secret with that name exists again.
+- Secrets are part of every [backup](Backups) and, like the server credentials, readable after a restore only with the same `ENCRYPTION_KEY`.
+
 ## Placeholders and expressions
 
 Any text field in a node can contain `{{...}}` placeholders, resolved when the flow runs:
@@ -134,6 +146,7 @@ Any text field in a node can contain `{{...}}` placeholders, resolved when the f
 - `{{temp.<name>.<row>.<field>}}` — a result you stored earlier with a WebQuery action's *Store As*. **It's always a list**, so address the first row explicitly: `{{temp.myResult.0.client_unique_identifier}}`.
 - `{{var.<name>}}` — a persisted flow variable.
 - `{{global.<name>}}` — a [global variable](#global-variables), shared by the flows of this virtual server.
+- `{{secret.<name>}}` — a [secret](#secrets); only in the URL, headers and body of HTTP Request and Webhook actions.
 - `{{time.time}}`, `{{time.timestamp}}` and similar — the current time.
 - `{{flowId}}`, `{{executionId}}`, `{{configId}}`, `{{sid}}`, `{{triggerType}}` — context about this run.
 
@@ -224,13 +237,13 @@ A flow can be passed to another manager as a file. **Export as template** (in th
 **What the export changes:**
 
 - **Server objects become inputs.** Channels, server and channel groups and music bots that the flow's nodes point at become inputs, which the importer fills in for their own server. The file keeps the object names, so the import can suggest objects with the same name.
-- **Secrets are removed.** That covers webhook secrets, HTTP header values, passwords, and tokens in URLs and bodies. The import lists where they have to be entered again.
+- **Secrets are removed.** That covers webhook secrets, HTTP header values, passwords, and tokens in URLs and bodies. The import lists where they have to be entered again. A `{{secret.<name>}}` reference stays, since it holds no value.
 - **Some places are only listed.** IDs inside conditions, event filters or raw WebQuery commands cannot be turned into inputs. The export lists them; check them after the import.
 
 **Importing** is for admins only. It always creates a new, disabled flow and runs in three steps:
 
 1. **File.** The file is checked: format, known node types, at most 1 MB and 500 nodes. The dialog then lists what the flow can do, for example kick, ban, move, send HTTP requests (with the hosts) or run changing ServerQuery commands. Read this list before you go on: an imported flow is someone else's code.
-2. **Map.** Pick this server's object for every input. IDs of the exporting server are never used. Lists such as exempt groups may stay empty.
+2. **Map.** Pick this server's object for every input. IDs of the exporting server are never used. Lists such as exempt groups may stay empty. Every `{{secret.<name>}}` in the flow is assigned to one of this server's [secrets](#secrets) (one with the same name is preselected); a reference left open keeps the flow switched off until a secret of that name exists.
 3. **Test.** The new flow runs in [test mode](Bot-Flows#testing-a-flow) inside the dialog. After a test run it can be switched on from there, or left disabled and opened in the editor. The first time an imported flow is switched on, an admin has to do it (see below).
 
 ### Approving an imported flow
@@ -266,7 +279,7 @@ What a test does and does not do:
 
 - **Reads are real.** Commands that only read (client list, channel list, group members, server info …) go to the server, so loops and conditions work on real data. A test makes at most 50 such queries and stops with a clear message beyond that — every query counts towards TeamSpeak's flood protection.
 - **Nothing is written.** Kicks, bans, moves, messages, pokes, group changes, channel create/edit/delete, server name changes, client database deletions and write commands in a WebQuery action are only described, with their resolved parameters. Bulk actions (AFK mover, idle kicker, poke group, exclusive groups, rank check, temp channel cleanup) show exactly whom they would hit; a rank check looks at no more than 20 clients in a test.
-- **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
+- **No requests leave the manager.** HTTP Request and Webhook actions show the URL, method, headers (credentials masked) and body they would send, with every [secret](#secrets) shown as `***`; an address the manager would refuse is reported as blocked. Their answer is unknown, so a value stored from it stays empty and is marked **simulated** — as is anything else that would come from a change the test did not make, such as the ID of a channel it would create.
 - **Music bots are not touched**; the test shows what each voice action would tell which bot.
 - **Variables** are read from the stored values; changes stay in the test (a later node of the same test sees them) and are listed as before/after with their type, global ones as `global.<name>`. A value that does not fit its type fails in a test just as in a real run.
 - **A Delay is not waited for**; the test notes how long it would wait and goes on. An action set to [retry](#trying-an-action-again) is tried once; if it fails with an error a real run would retry, the step says so. A Debounce does not wait either: the test goes on with `{{temp.debounceCount}}` = 1 and notes that a real run would wait. The usual limits still apply: loop caps and the node-visit limit stop a test the same way they stop a real run.
@@ -301,4 +314,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.30, last edited 06.12.2026
+v1.31, last edited 08.12.2026
