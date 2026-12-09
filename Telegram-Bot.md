@@ -2,7 +2,7 @@
 
 An optional bot for a private Telegram chat, meant as a small remote control for the most common tasks. It does not replace the web interface. It is **off by default**.
 
-In the chat you can see who is online, move and kick clients, give them a server group and send messages to a client or to the whole server.
+In the chat you can see who is online, move, kick and ban clients, give them a server group and send messages to a client or to the whole server.
 
 ## How it works
 
@@ -39,13 +39,14 @@ One manager account has one Telegram account, and one Telegram account belongs t
 
 `/help` in the chat lists the commands.
 
-* **`/online`** lists who is online on your server, by channel. Below the list is a button for each person (several pages on a full server). Tap a name for its menu: **Move**, **Kick**, **Server group** and **Message**. You only see the buttons your role allows.
-* **Move, kick and server group** ask first, with **Confirm** and **Cancel**. The question is valid for 60 seconds; after that, start again with `/online`. When you confirm, the bot checks everything again: your permission, your access to the server, protected server groups and whether the person is still online.
+* **`/online`** lists who is online on your server, by channel. Below the list is a button for each person (several pages on a full server). Tap a name for its menu: **Move**, **Kick**, **Ban**, **Server group** and **Message**. You only see the buttons your role allows. On a full server, the channel and group choices have several pages too.
+* **Ban** first asks for how long: 1 hour, 1 day, 7 days or permanently. The banned person sees a neutral reason; who banned is only in the change log.
+* **Move, kick, ban and server group** ask first, with **Confirm** and **Cancel**. The question is valid for 60 seconds; after that, start again with `/online`. When you confirm, the bot checks everything again: your permission, your access to the server, protected server groups and whether the person is still online.
 * **Message:** after tapping it, send the text as your next message (at most 1000 characters). `/cancel` stops it.
 * **`/msg TEXT`** sends a message to everyone on the server. It needs the same permission as the server message in the web interface (editing the virtual server).
 * **`/server`** chooses the virtual server when you have access to more than one. The bot remembers your choice; with only one server it picks that one itself.
 
-Clients in a [protected server group](Server-and-Channel-Groups#protected-groups) cannot be kicked or moved through the bot by anyone but an admin, as in the web interface. Server groups can only be given by roles that may change group members.
+Clients in a [protected server group](Server-and-Channel-Groups#protected-groups) cannot be kicked, banned or moved through the bot by anyone but an admin, as in the web interface. Server groups can only be given by roles that may change group members.
 
 ## Who may use it
 
@@ -66,4 +67,4 @@ While the bot is used, what it sends goes through Telegram and stays in the chat
 * **The code is rejected:** codes run out after 10 minutes and work once. After several wrong codes from one Telegram account, wait 15 minutes.
 
 ***
-v0.2, last edited 09.12.2026
+v0.3, last edited 09.12.2026
