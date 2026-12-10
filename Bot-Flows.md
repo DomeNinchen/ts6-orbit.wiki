@@ -6,7 +6,7 @@ A bot flow automates something on your server: a **trigger** fires, and a chain 
 
 ## The shape of a flow
 
-Every flow starts with exactly one trigger and flows left to right through whatever you connect after it. Most nodes have a single output; conditions have two (true / false); actions can optionally expose an **error output** so the flow carries on down a different path when the action fails instead of stopping.
+Every flow starts with exactly one trigger and flows left to right through whatever you connect after it. Most nodes have a single output; conditions have two (true / false); actions can optionally expose an **error output** so the flow carries on down a different path when the action fails instead of stopping. A [subflow](#subflows) is the exception: it has no trigger and starts at its Subflow Start node.
 
 ## Triggers
 
@@ -104,6 +104,7 @@ Actions that do one thing — Message, Poke, Kick, Ban, Move, Create/Edit/Delete
 - **Variable** — set, increment, append, or get a persisted variable. Variables survive between executions. *Scope* decides whose it is: **This flow** (the default) or **Global**, shared by every flow of the virtual server — see [Global variables](#global-variables). The **List Membership** action has the same choice. *Type* says what the variable holds — see [Variable types](#variable-types) — and the node has an **error** output for a value that does not fit.
 - **Delay** — wait a fixed time (at most 5 minutes) before the next node. A run waiting in a Delay with nothing else pending behind it goes on after a backend restart, see [When the backend restarts](#when-the-backend-restarts).
 - **Loop** — iterate over an array variable (for example the rows of a stored WebQuery result), running the nodes after it once per item.
+- **Call Subflow** — runs a [subflow](#subflows) with the values you pass in and continues on the output of the exit it reached, or on **error**.
 - **Log** — write a line to the execution log at a chosen level; the fastest way to see what a flow actually did.
 
 ### Global variables
@@ -137,6 +138,20 @@ API keys, tokens and webhook addresses that a flow sends do not belong in the fl
 - **Never in the output.** Every value a run uses is replaced by `***` in the execution log and in error messages, including an answer that repeats it. [Test mode](#testing-a-flow) never reads the values and shows `***`.
 - **Switching on.** A flow can only be switched on while every secret it names exists. Deleting a secret that is still in use is allowed — the card names the flows — but their requests fail until a secret with that name exists again.
 - Secrets are part of every [backup](Backups) and, like the server credentials, readable after a restore only with the same `ENCRYPTION_KEY`.
+
+### Subflows
+
+When several flows need the same steps — check whether a client is in a server group, look someone up, write the same message — build those steps once as a **subflow** and call it from each flow. Changing the subflow changes it for all of them.
+
+- **Creating one.** On the Bot Flows page choose **New Bot** and set *Type* to **Subflow**. It starts with a **Subflow Start** node and one **Subflow Exit** called *Done*. A subflow has no trigger and no on/off switch: it runs only when a flow calls it. The list marks it with a *Subflow* badge showing its version.
+- **Parameters.** In the Subflow Start node, list what the subflow needs, each with a name and a [type](#variable-types). Inside the subflow they are `{{event.<name>}}` (and `event.<name>` in conditions). This means actions that act on `{{event.clid}}`, such as kick, move or a private message, work on the client the caller passes in. A value that does not fit the type ends the call with an error.
+- **Exits.** A subflow can have several Subflow Exit nodes, for example *Allowed* and *Denied*. Each has a name and can hand back values, such as a nickname it looked up. Reaching no exit counts as an error.
+- **Calling it.** The **Call Subflow** node (category *Subflows*) picks a subflow of the same virtual server and gets a field per parameter, where placeholders work as usual. It has one output per exit of the subflow, named after it, plus an **error** output. After the call, `{{temp.subflow.<value>}}` holds the values the exit handed back and `{{temp.subflow.exit}}` the exit's name. *Store results as* changes `subflow` to another name, for example when a flow calls two subflows.
+- **One run.** The subflow runs inside the calling flow's run. Its steps appear in the same entry of the [execution list](#watching-a-flow-run), and they count towards the same [time limit](#how-long-one-run-may-take). Each call also has its own time limit (30 seconds by default, at most 600). When it is reached, or the subflow fails, the call takes the **error** output with the reason in `{{temp.lastError}}`. If that output is not connected, the run stops.
+- **Limits.** A subflow may call another subflow, up to five levels deep. Calls that would go in a circle (A calls B, B calls A) cannot be saved.
+- **While in use.** A subflow shows which flows call it and carries a version number that goes up whenever its logic changes (moving nodes does not count). It cannot be deleted while a flow calls it. Changes take effect for every caller at once.
+- **Imported flows.** If someone who is not an admin changes a subflow, every [approved imported flow](#approving-an-imported-flow) that calls it loses its approval and is switched off, just as if the imported flow itself had been changed.
+- **Not yet:** a subflow, or a flow that calls one, cannot be [exported as a template](#sharing-flows-as-template-files), and a subflow cannot be [tested](#testing-a-flow) on its own.
 
 ## Placeholders and expressions
 
@@ -232,7 +247,7 @@ The templates are laid out as a reference for building your own: the main path r
 
 ## Sharing flows as template files
 
-A flow can be passed to another manager as a file. **Export as template** (in the flow list) saves it as a `.ts6flow.json` file with a name, an id, a version (major.minor.patch) and an optional author and description. Anyone who may edit flows can export.
+A flow can be passed to another manager as a file. **Export as template** (in the flow list) saves it as a `.ts6flow.json` file with a name, an id, a version (major.minor.patch) and an optional author and description. Anyone who may edit flows can export. [Subflows](#subflows) and flows that call them cannot be exported yet.
 
 **What the export changes:**
 
@@ -314,4 +329,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
 
 ***
-v1.31, last edited 08.12.2026
+v1.32, last edited 10.12.2026

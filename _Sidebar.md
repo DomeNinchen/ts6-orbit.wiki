@@ -269,6 +269,7 @@
 * [Global variables](Bot-Flows#global-variables)
 * [Variable types](Bot-Flows#variable-types)
 * [Secrets](Bot-Flows#secrets)
+* [Subflows](Bot-Flows#subflows)
 * [Placeholders and expressions](Bot-Flows#placeholders-and-expressions)
 * [What each event carries](Bot-Flows#what-each-event-carries)
 * [Template gallery](Bot-Flows#the-template-gallery)
