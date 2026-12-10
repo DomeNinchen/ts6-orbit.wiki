@@ -283,6 +283,17 @@ The update takes over the installed flow's mapping, unless the major version cha
 
 Secrets never appear in these comparisons. Flows from the built-in template gallery have no versions and no update panel; use **Configure template** for them.
 
+## Version history
+
+Every save that changes a flow keeps the saved state as a version, with who saved it and when. Creating and importing a flow (with the subflows an import brings along) count as versions too; renaming a flow or saving it unchanged does not. Flows that existed before this feature start with their state at the update as the first version.
+
+- **Versions** in the flow editor's toolbar opens a side panel listing them, newest first, marked as created, imported, saved or restored. Each version can get a short **note** afterwards, for example what the change was for; saving itself stays one click.
+- **Comparing:** pick one version to see what changed between it and the current one, or pick two to compare them with each other. The comparison lists nodes added, removed and changed (with each changed setting, old and new value) and how many connections were added or removed. Moving nodes does not count as a change, and [secrets](#secrets) never appear.
+- **Restoring:** with one older version picked, **Restore** puts it back as a new version; the newer versions stay in the list, so a restore can itself be undone. Unsaved edits in the editor are discarded. A restore goes through the same checks as a save: subflow calls that would go in a circle are refused, a running flow that would start deleting for real asks once more, and an [imported flow](#approving-an-imported-flow) loses its approval when someone who is not an admin restores a version that changes what it does.
+- **How many are kept:** the newest 50 versions per flow by default. An admin changes this (5 to 500) on the card described in [How long the history is kept](#how-long-the-history-is-kept); older versions go on the flow's next save, and lowering the value removes them for all flows right away. Deleting a flow deletes its versions. Versions are part of [backups](Backups), like the flows themselves.
+
+Viewing, comparing and restoring versions needs the same right as editing flows.
+
 ## Testing a flow
 
 **Test** in the flow editor's toolbar opens a side panel that runs the flow on a sample event and shows what it would do — without changing anything on the server. It runs the flow exactly as it is in the editor: unsaved edits included, and whether the flow is switched on or not.
@@ -330,7 +341,7 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 
 ### How long the history is kept
 
-Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand.
+Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.33, last edited 10.12.2026
+v1.34, last edited 10.12.2026
