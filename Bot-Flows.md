@@ -83,7 +83,7 @@ The editor groups them; the full set:
 - **Clean-up** — Inactive Channels and Inactive Clients, see [Deleting nodes](#deleting-nodes) below.
 - **Integration** — WebQuery (run a raw ServerQuery command and store its result — only commands from a fixed list: ones that would stop, delete or reconfigure the server itself, or create or read privilege keys, are refused, and the flow's execution log says "not allowed in bot flows"), HTTP Request (call an external API), Webhook (send an outgoing webhook), Generate Code.
 - **Support** — Queue for Support: moves the client of the event into the waiting channel of the [support queue](Support-Queue) you pick, which then queues them like anyone who walks in. It does nothing for a client who is already there, and skips with a warning in the execution log when the queue is off, the client is one of its supporters, or the queue takes nobody while no supporter is available.
-- **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow.
+- **Voice** — Play, Stop, Pause/Resume, Skip, Seek, Volume, Join Channel, Leave Channel, TTS — for driving a music bot from a flow. **Play** takes a song, a playlist or a radio station (of the bot's own server) and has a **Mode**: *Add to the queue* (the default; a station starts right away) or *Switch (music schedule)*, which takes the tracks of the previous switch out of the queue, keeps requests and lets a playing song finish, see [Music Bots → Music schedule](Music-Bots#music-schedule).
 
 ### Trying an action again
 

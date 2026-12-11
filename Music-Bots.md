@@ -112,6 +112,16 @@ Normally the queue plays in the order tracks were added, so someone who queues t
 
 > Radio stations and live streams are not affected: a station or live stream holds the queue until it is skipped or stopped, as described under [Live streams](#live-streams).
 
+## Music schedule
+
+A music bot can switch between playlists and radio stations at set times of day (backend 2.162.0 / frontend 3.187.0 or later), for example a morning playlist, a station in the evening. It is a bot flow, not a setting of the bot: **Bot Flows → From template → Music Schedule** asks for the music bot's ID, a time zone and one line per switch, `HH:MM playlist <id>` or `HH:MM radio <id>` (at most 12 lines, every day; lines it can't read are skipped). Like every template, the flow starts switched off. Any other schedule, weekdays for instance, can be set in the cron triggers afterwards.
+
+- **What a switch does.** The tracks of the previous switch leave the queue; requests people made stay. A song that is playing plays to its end; a station that is playing stops right away.
+- **To a playlist.** Its tracks join the queue behind the requests. With [fair queue](#fair-queue) on, they take the bot's turn between the requests.
+- **To a station.** The station starts once the queued requests have played. Nothing refills the queue after that: the station keeps playing until the next switch, a skip or a stop.
+- **The bot must be connected.** A switch on a bot that is not connected fails and shows up in the flow's execution log. A paused bot stays paused.
+- The flow node behind it is **Voice Play** with the mode *Switch (music schedule)*, see [Bot Flows → Actions](Bot-Flows#actions).
+
 ## Live streams
 
 A music bot can play the **sound** of a channel that is live right now: a Twitch or Kick channel, a YouTube live, or anything else yt-dlp reports as live. Use `!play <link>` / `!queue <link>` in the channel chat or play the link from the web interface, the same way as a song.
@@ -238,4 +248,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.29, last edited 11.12.2026
+v0.30, last edited 11.12.2026
