@@ -220,6 +220,7 @@ New flows can start from a ready-made template you then adjust — a much faster
 **Onboarding & channels:** Welcome Message, Support System, Private Channel Creator, Auto Move on Connect, Group Notify, Scheduled Announcements, Sticky Channel, Auto Channel Pool.
 **Moderation & ranks:** Auto-Rank, Last-Seen Tracker, AFK Mover, Mute Mover, Idle Kicker, Bad Name Checker, Group Protector, Exclusive Groups, Recording Guard, Bad Channel Name, Inactive Channel Cleaner, Inactive Client Cleaner, Anti-Flood, Anti-VPN.
 **Webhook-driven:** Webhook → Server Message, Webhook → Assign Group, Webhook → Update Channel.
+**Music:** Music Schedule (switches a music bot between playlists and radio stations by time of day, see [Music Bots → Music schedule](Music-Bots#music-schedule)).
 
 Templates with settings (channel IDs, groups, messages) ask for them in a setup dialog. A flow built that way remembers its template and the values: **Configure template** in the editor reopens the dialog with them and rebuilds the flow from the current version of the template. Nodes you changed by hand are replaced; nothing is stored until you press **Save**. Flows created before this button existed (frontend 3.85.0) don't have it.
 
@@ -361,4 +362,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.36, last edited 11.12.2026
+v1.37, last edited 11.12.2026
