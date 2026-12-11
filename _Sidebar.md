@@ -87,6 +87,7 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Channels">Channels</a></summary>
 
 * [The tree](Channels#the-tree)
+* [Clients in the tree](Channels#clients-in-the-tree)
 * [Creating and copying](Channels#creating-and-copying)
 * [Editing one channel](Channels#editing-one-channel)
 * [Editing several at once](Channels#editing-several-channels-at-once)

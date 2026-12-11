@@ -5,9 +5,17 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 ## The tree
 
 - Each channel shows its **ID** (`#12`) next to its name, nested the way TeamSpeak has them. The header counts the channels and the clients online.
-- The clients in a channel are listed under it. Query connections (this app's own among them) carry a **Query** badge, and away and muted clients are marked.
+- The clients in a channel are listed under it, each with a status icon and its server group icons - see [Clients in the tree](#clients-in-the-tree) below.
 - **Drag a channel onto another one to move it below that one.** (Server Admin and Admin.)
 - For admins, three small buttons appear when you point at a row: copy, edit and delete.
+
+## Clients in the tree
+
+- **Status icon** in front of the name: active, **away** (pointing at it shows the away message) or **idle**. Small extra icons follow the name for a muted microphone, muted speakers and a client that is recording. Query connections (this app's own among them) keep a terminal icon and a **Query** badge. Every icon explains itself when you point at it.
+- **When a client counts as idle** is your own setting: **Idle after** in the tree's header (default 5 minutes). It follows your account, so other users keep theirs. It goes by TeamSpeak's own idle time, which only knows that the client has not done anything - it is not a measure of whether the person is there.
+- **Recording** is what the client itself reports to TeamSpeak. A recorder outside the TeamSpeak client (screen or audio capture) is not visible.
+- **Server group icons** follow the name, in the order the server sorts its groups. Groups without an icon show nothing, and so do the TeamSpeak client's built-in icons (they are not files on the server). At most five are shown; the rest fold into **+N**, which lists all of them when you point at it or reach it with the keyboard.
+- Group icons need the right to see the server group list (**groups.view**); without it the tree shows the status icons only. Each icon is fetched once per page visit no matter how many clients share it.
 
 ## Creating and copying
 
@@ -59,4 +67,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation. Before the channel goes, the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)). For admins the "deleted" notice then offers **Bring back from the backup**: it opens the snapshot comparison with that backup and the channel already ticked, so it can be [brought back on its own](Server-Maintenance#restoring-single-groups-and-channels) - with a new ID, and files that were in it do not come back.
 
 ***
-v0.6, last edited 15.11.2026
+v0.7, last edited 11.12.2026
