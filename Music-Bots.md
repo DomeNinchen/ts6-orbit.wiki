@@ -12,7 +12,7 @@ Once a bot is in a channel, anyone in that channel can control it by typing in t
 | `!radio <id>` | Play a radio station |
 | `!play <url, search terms, or Spotify track link>` | Queue it, or start it if nothing is playing — it never cuts off a running track. Search terms are resolved via YouTube search, Spotify links via their public page |
 | `!play` | Resume paused playback |
-| `!queue <url, search terms, or Spotify track link>` (alias `!add`) | The same as `!play <url>`; the command also takes `show`, `remove <n>`, `<n>` and `clear` |
+| `!queue <url, search terms, or Spotify track link>` (alias `!add`) | The same as `!play <url>`; the command also takes `show`, `remove <n>`, `play <n>` and `clear` |
 | `!stop` | Stop playback — replies "Nothing was playing." if there wasn't any |
 | `!pause` | Toggle pause and resume |
 | `!skip` / `!next` | Next track in the queue |
@@ -98,6 +98,19 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real station: the 
 - **What a passed vote does.** Exactly what `!skip` does: the next track in the queue starts, and on the last one playback stops.
 - **Only for tracks.** Radio stations and live streams can't be voted away (backend 2.133.1 or later): while one plays, `!voteskip` and `!veto` only answer that voting isn't available, and the channel reminder isn't posted for them. The video stream has no vote either. To end a station or live stream, use `!skip` or the web interface.
 - **On or off.** New bots have it switched on; bots that existed before the update keep it off, so nothing changes for them until you switch it on. The **Create/Edit** dialog has a switch **Vote skip (!voteskip)** below *Pause when alone* (frontend 3.154.0 or later); switched on, it shows the two values as **More than (% of people)** (0–100) and **At least (votes)** (1–100). Like every chat command, `!voteskip` can be limited to server groups under [Command permissions](#command-permissions); it's open to everyone by default.
+
+## Fair queue
+
+Normally the queue plays in the order tracks were added, so someone who queues ten songs makes everybody else wait behind all ten. With **Fair queue** switched on (backend 2.161.0 / frontend 3.186.0 or later), requests from several people take turns instead.
+
+- **Switching it on.** The **Create/Edit** dialog of a bot has a switch **Fair queue**, just above *Vote skip*. It is off for every bot, new or existing, until you switch it on. The change applies to the running queue right away: switched on, the tracks already waiting are dealt out fairly; switched off, they go back to the order they were added in.
+- **How the order works.** Every person gets one track per round. The track that is playing counts as that person's turn, so someone who asks for a song while their own song plays waits for the others first. A newcomer plays right after the current round, not at the end of the queue. Example: Anna queued three songs, then Ben two and Cem one — the order becomes Anna, Ben, Cem, Anna, Ben, Anna.
+- **Who counts as a person.** In TeamSpeak, whoever typed `!play` or `!queue`/`!add` (recognised by their unique ID, shown by nickname). In the web interface, the signed-in user — a whole playlist loaded there counts as that user's tracks, one per round. Tracks the bot adds by itself (a bot flow, autoplay) share one turn as if they came from one person.
+- **What still jumps the line.** **Play now** in the web interface and `!queue play <n>` start a track immediately, fair queue or not. Moving tracks up and down by hand works as before, and a moved track stays where you put it.
+- **Shuffle.** With fair queue on, shuffle only mixes the order of each person's own tracks; the rounds stay fair.
+- **Where you see it.** The **Queue** tab shows *requested by …* under each track and a **Fair order** badge while the mode is on. `!queue` lists the name behind each track and says *fair order* in its first line.
+
+> Radio stations and live streams are not affected: a station or live stream holds the queue until it is skipped or stopped, as described under [Live streams](#live-streams).
 
 ## Live streams
 
@@ -225,4 +238,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.28, last edited 26.11.2026
+v0.29, last edited 11.12.2026
