@@ -270,6 +270,7 @@
 * [Variable types](Bot-Flows#variable-types)
 * [Secrets](Bot-Flows#secrets)
 * [Subflows](Bot-Flows#subflows)
+* [Approval before an action](Bot-Flows#approval-before-an-action)
 * [Placeholders and expressions](Bot-Flows#placeholders-and-expressions)
 * [What each event carries](Bot-Flows#what-each-event-carries)
 * [Template gallery](Bot-Flows#the-template-gallery)
