@@ -9,7 +9,7 @@ The people who are connected right now are on the [Clients](Clients) page.
 TeamSpeak hands the profiles over in blocks, and so does the page: it loads the first **200** and says how many it has ("200 of 5816 profiles loaded"). **Load 200 more** fetches the next block, **Load all** keeps going until everything is there, and **Stop** ends that after the block in flight. Leaving the page stops it too.
 
 - **The filter field** under the list narrows by nickname — but only among the profiles that are *already loaded*. To search the whole database, use the search bar below.
-- **Columns:** a status column (see below), nickname, database ID, unique ID, last seen, number of connections, last IP address and description by default. **Columns** in the header adds *First seen* and *Login name* and removes the others; **Reset to default** puts them back. Your choice is remembered in your browser. The nickname column cannot be hidden.
+- **Columns:** a status column (see below), nickname, database ID, unique ID, last seen, number of connections, last IP address and description by default. **Columns** in the header adds *First seen*, *Login name*, *TeamSpeak version* and *Operating system* and removes the others; **Reset to default** puts them back. Your choice is remembered in your browser. The nickname column cannot be hidden.
 - **Click a row** to open its profile; **⋯** at the end of a row offers *Details*, *Ban* and *Delete*.
 - **Refresh** reloads the list and the ban list.
 
@@ -36,6 +36,7 @@ The [global search](Themes-and-Appearance#finding-a-page-quickly) (Ctrl+K) runs 
 The profile dialog shows what TeamSpeak keeps about it:
 
 - database ID, **unique ID** (with a copy button), when it was first and last seen, the number of connections, the last IP address, the description, and whether it has an avatar. If the client is connected right now, it says as which client and in which channel;
+- the client's **TeamSpeak version** and **operating system**: live while it is connected, otherwise from its last visit as the [Connection Journal](Connection-Journal) recorded it, with the date it was last seen. If the journal never watched the server during one of its visits, the profile says *Not recorded*;
 - the **traffic**: uploaded and downloaded this month and in total;
 - its **server groups**, its **channel groups** (per channel), and its **custom info**;
 - the **ban rules** that cover it — with their ID, how long they last, what they name (unique ID, address, nickname) and the reason.
@@ -86,4 +87,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.7, last edited 14.11.2026
+v0.8, last edited 12.12.2026
