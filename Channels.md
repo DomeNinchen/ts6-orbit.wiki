@@ -19,7 +19,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 
 ## Creating and copying
 
-- **Create Channel** takes one name per line and makes a **permanent** channel for each, at the top level of the tree. Several lines create several channels at once; if some fail, a window shows how many were created and lists each failed name with TeamSpeak's reason. Everything beyond the name is set afterwards by editing the channel.
+- **Create Channel** takes one name per line and makes a **permanent** channel for each, at the top level of the tree. Several lines create several channels at once; if some fail, a window shows how many were created and lists each failed name with TeamSpeak's reason. Besides the name, the dialog can set [extra channel permissions](#extra-channel-permissions) on every new channel; everything else is set afterwards by editing the channel.
 - **Use as template** (the copy button on a row) makes a new channel under the same parent, with the name you give it and the original's topic, description, codec and codec quality, client limits, channel type and needed talk power. The password, the icon and any permissions set on the channel are **not** copied.
 
 ## Editing one channel
@@ -37,6 +37,23 @@ Two settings that are easy to misread:
 
 - **A server has exactly one default channel.** Switching it on here takes the flag away from whichever channel had it.
 - **Max family clients** counts the channel and all its sub-channels together. *Inherited* takes the limit from the parent.
+
+## Extra channel permissions
+
+Both the create dialog and the edit dialog have a collapsible **Additional parameters** section below the other fields. It holds ten channel permissions that are often set on a fresh channel:
+
+- the power needed to **join**, **subscribe**, **modify** and **delete** the channel, and the power needed to **see its description**
+- the power needed to **browse**, **download**, **upload** and **rename** files in the channel and to **create folders** there
+
+How it behaves:
+
+- **An empty field means "not set".** Only filled fields are written. In the edit dialog the current values are loaded when it opens; Save writes only the fields you changed, and a field you empty is removed from the channel.
+- **Whole numbers only**, the same range TeamSpeak accepts for a permission value (`-1` is allowed).
+- **Creating several channels at once** applies the same values to each of them.
+- **A channel is never undone because a permission was refused.** The channel is created or its other settings are saved first; a refused permission is reported afterwards with the channel's name, the permission and TeamSpeak's reason, and the edit dialog stays open so you can try again.
+- **The section needs the permissions.edit right** — see [Users and Roles](Users-and-Roles). Without it the dialogs look as before.
+
+These are ordinary channel permissions: they also appear on the *Channel* layer on the [Permissions](Permissions) page, and changing them there changes the same thing. A refusal usually has the same cause as for the icon — see [When the icon is refused](#when-the-icon-is-refused).
 
 ## Editing several channels at once
 
@@ -67,4 +84,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation. Before the channel goes, the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)). For admins the "deleted" notice then offers **Bring back from the backup**: it opens the snapshot comparison with that backup and the channel already ticked, so it can be [brought back on its own](Server-Maintenance#restoring-single-groups-and-channels) - with a new ID, and files that were in it do not come back.
 
 ***
-v0.7, last edited 11.12.2026
+v0.8, last edited 12.12.2026

@@ -90,6 +90,7 @@
 * [Clients in the tree](Channels#clients-in-the-tree)
 * [Creating and copying](Channels#creating-and-copying)
 * [Editing one channel](Channels#editing-one-channel)
+* [Extra channel permissions](Channels#extra-channel-permissions)
 * [Editing several at once](Channels#editing-several-channels-at-once)
 * [Channel icons](Channels#channel-icons)
 * [When the icon is refused](Channels#when-the-icon-is-refused)
