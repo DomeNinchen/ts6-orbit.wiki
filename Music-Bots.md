@@ -112,6 +112,17 @@ Normally the queue plays in the order tracks were added, so someone who queues t
 
 > Radio stations and live streams are not affected: a station or live stream holds the queue until it is skipped or stopped, as described under [Live streams](#live-streams).
 
+## Even out loudness
+
+Songs are mastered at very different loudness: a quiet old recording and a modern loud track can be 15–20 dB apart, so people keep reaching for the volume. With **Even out loudness** switched on (backend 2.164.0 / frontend 3.191.0 or later), a bot plays songs, YouTube tracks and radio stations at about the same loudness.
+
+- **Switching it on.** The **Create/Edit** dialog of a bot has a switch **Even out loudness**, below *Fair queue*. It is off for every bot, new or existing, until you switch it on. Switched on, it shows **Target loudness (LUFS)**: −16 by default, a whole number from −30 to −6 (closer to 0 is louder). The change applies from the next track.
+- **How it works.** Each song is measured once (EBU R128) and the result is stored. When it plays, the bot raises or lowers it by a fixed amount to reach the target; a limiter only catches peaks that would clip. The level inside a song is not touched, so quiet passages stay quiet and nothing pumps.
+- **Songs and YouTube.** A song that has not been measured yet is measured right before its first play, which delays that start by roughly 0.3 s per minute of audio (about 3 s for a 10-minute mix). After that it starts as fast as before.
+- **Radio stations.** A station is measured during its first minute in the background and plays unchanged meanwhile; from the next start on it is evened out.
+- **The existing library.** While at least one bot has the switch on, the backend measures the media library and the radio stations one by one in the background. The dialog shows the progress while it runs.
+- **What stays the same.** Live streams (Twitch, Kick, YouTube live) are never changed. The volume slider and `!volume` work as before, on top of the evened-out level. With the switch off, playback is exactly as it was.
+
 ## Music schedule
 
 A music bot can switch between playlists and radio stations at set times of day (backend 2.162.0 / frontend 3.187.0 or later), for example a morning playlist, a station in the evening. It is a bot flow, not a setting of the bot: **Bot Flows → From template → Music Schedule** asks for the music bot's ID, a time zone and one line per switch, `HH:MM playlist <id>` or `HH:MM radio <id>` (at most 12 lines, every day; lines it can't read are skipped). Like every template, the flow starts switched off. Any other schedule, weekdays for instance, can be set in the cron triggers afterwards.
@@ -248,4 +259,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.30, last edited 11.12.2026
+v0.31, last edited 12.12.2026

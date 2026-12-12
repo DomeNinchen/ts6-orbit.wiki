@@ -295,6 +295,7 @@
 * [Pausing when nobody is there](Music-Bots#pausing-when-nobody-is-there)
 * [Voting to skip a track](Music-Bots#voting-to-skip-a-track)
 * [Fair queue](Music-Bots#fair-queue)
+* [Even out loudness](Music-Bots#even-out-loudness)
 * [Music schedule](Music-Bots#music-schedule)
 * [Live streams](Music-Bots#live-streams)
 * [The media library](Music-Bots#the-media-library)
