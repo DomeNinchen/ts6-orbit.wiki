@@ -4,7 +4,7 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 ## What it shows
 
-The dashboard is made of nine **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
+The dashboard is made of ten **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
 - **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online).
 - **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
@@ -12,6 +12,7 @@ The dashboard is made of nine **tiles**, and every user can arrange them for the
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
 - **Server capacity**, and the **bot flows** of this server (that tile only appears when the server has any).
 - **Support** — waiting clients, available supporters and the longest current wait of the [support queues](Support-Queue), one line per queue when there are several, refreshed every 10 seconds. It only appears while the virtual server has a queue switched on, and only for users who may see the server's client list.
+- **Online by group** — who is connected from the server groups you pick, with their channel; see [Online by group](#online-by-group).
 
 Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
 
@@ -37,6 +38,15 @@ By default the online-users number counts every connected client except ServerQu
 - **this manager's music bots** — a switch that leaves them out without needing a group for them.
 
 The choice applies to the **Online users** tile and the Lounge sentence, for every user, on that virtual server. **Server capacity** keeps counting every connected client, because they occupy a slot either way, and the [history](#history-over-days-and-weeks) is not filtered. The public [widgets](Widgets#who-counts-as-online) have a separate setting of their own.
+
+## Online by group
+
+The **Online by group** tile lists who is connected from the server groups you choose, for example your admins and moderators. Its gear button opens the choice: tick the groups and set how many members each one lists (five unless you change it). The rest of a group shows as *+N more*, and every listed member comes with the channel they are in. The tile refreshes every 10 seconds.
+
+- The choice belongs to **your account** and to **one virtual server**, because server groups differ from server to server. Other users pick their own.
+- It follows the same rule as the online count: ServerQuery logins never appear, and this manager's music bots stay out when the online count leaves them out. A group you pick explicitly is always shown, even if the online count ignores it.
+- Someone in several of your groups appears under each of them.
+- The tile is only offered to roles that may see the server groups.
 
 ## The 20-minute history
 
@@ -79,4 +89,4 @@ There's a separate **Statistics** page, and it answers a different question. The
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.10, last edited 12.11.2026
+v0.11, last edited 12.12.2026
