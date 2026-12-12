@@ -7,7 +7,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 - Each channel shows its **ID** (`#12`) next to its name, nested the way TeamSpeak has them. The header counts the channels and the clients online.
 - The clients in a channel are listed under it, each with a status icon and its server group icons - see [Clients in the tree](#clients-in-the-tree) below.
 - **Drag a channel onto another one to move it below that one.** (Server Admin and Admin.)
-- For admins, three small buttons appear when you point at a row: copy, edit and delete.
+- For admins, three small buttons sit at the end of a row: copy, edit and delete. With a mouse they appear when you point at the row or reach them with the keyboard; on a touch screen they are always shown. The delete button needs the **channels.delete** right.
 
 ## Clients in the tree
 
@@ -49,7 +49,7 @@ Two settings that are easy to misread:
 
 ## Extra channel permissions
 
-Both the create dialog and the edit dialog have a collapsible **Additional parameters** section below the other fields. It holds ten channel permissions that are often set on a fresh channel:
+The create dialog, the edit dialog and [Edit Selected](#editing-several-channels-at-once) have a collapsible **Additional parameters** section below the other fields. It holds ten channel permissions that are often set on a fresh channel:
 
 - the power needed to **join**, **subscribe**, **modify** and **delete** the channel, and the power needed to **see its description**
 - the power needed to **browse**, **download**, **upload** and **rename** files in the channel and to **create folders** there
@@ -58,7 +58,7 @@ How it behaves:
 
 - **An empty field means "not set".** Only filled fields are written. In the edit dialog the current values are loaded when it opens; Save writes only the fields you changed, and a field you empty is removed from the channel.
 - **Whole numbers only**, the same range TeamSpeak accepts for a permission value (`-1` is allowed).
-- **Creating several channels at once** applies the same values to each of them.
+- **Creating several channels at once** applies the same values to each of them, and so does **Edit Selected** for the ticked channels. There an empty field leaves each channel's value as it is; to remove a permission, use the edit dialog of that one channel.
 - **A channel is never undone because a permission was refused.** The channel is created or its other settings are saved first; a refused permission is reported afterwards with the channel's name, the permission and TeamSpeak's reason, and the edit dialog stays open so you can try again.
 - **The section needs the permissions.edit right** — see [Users and Roles](Users-and-Roles). Without it the dialogs look as before.
 
@@ -66,7 +66,7 @@ These are ordinary channel permissions: they also appear on the *Channel* layer 
 
 ## Editing several channels at once
 
-Tick the boxes in front of the channels and press **Edit Selected**. You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. If some channels refuse, a window lists them with the reason.
+Tick the boxes in front of the channels and press **Edit Selected**. You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. With the **permissions.edit** right the dialog also has the [extra channel permissions](#extra-channel-permissions); filled fields there are written to every ticked channel even if no other field is ticked. If some channels refuse, a window lists them with the reason.
 
 ## Channel icons
 
@@ -92,5 +92,7 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 
 The delete button asks for confirmation. Before the channel goes, the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)). For admins the "deleted" notice then offers **Bring back from the backup**: it opens the snapshot comparison with that backup and the channel already ticked, so it can be [brought back on its own](Server-Maintenance#restoring-single-groups-and-channels) - with a new ID, and files that were in it do not come back.
 
+**Several channels at once:** tick them and press **Delete Selected**. The confirmation lists the channels that will go; their sub-channels go with them, so a ticked sub-channel of a ticked channel is not listed separately. One backup is taken first, and the notice offers the same way back. If some channels cannot be deleted, a window lists them with the reason. Deleting needs the **channels.delete** right.
+
 ***
-v0.9, last edited 12.12.2026
+v0.10, last edited 12.12.2026
