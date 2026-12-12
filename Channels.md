@@ -17,6 +17,15 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 - **Server group icons** follow the name, in the order the server sorts its groups. Groups without an icon show nothing, and so do the TeamSpeak client's built-in icons (they are not files on the server). At most five are shown; the rest fold into **+N**, which lists all of them when you point at it or reach it with the keyboard.
 - Group icons need the right to see the server group list (**groups.view**); without it the tree shows the status icons only. Each icon is fetched once per page visit no matter how many clients share it.
 
+## Client card and menu
+
+- **Point at a client's name** for a moment, **tap** it on a phone, or reach it with the keyboard and press Enter: a card opens with the client's unique ID (with a copy button), database ID, channel, TeamSpeak version, operating system, server groups and away/idle state. Admins also see the IP address; roles allowed to read the client database also see a few profile figures and a **Full profile** button that opens the same profile as the [Client Database](Client-Database) page.
+- **Right-click a client** for the same actions as a menu. Right-clicking a channel, dragging channels and selecting several stay as they were.
+- **Actions**: private message, poke, move to another channel, server groups (tick or untick several at once; each change is reported on its own), kick and ban. The kick, ban and move dialogs are the ones from the [Clients](Clients) page, so protected server groups are respected there too and a refused client is named with the reason.
+- **Only what your role allows** is offered - an action you have no right to does not appear. A role that may only send messages sees just message and poke.
+- **Query connections** only offer info and move: a message or poke would reach no one, and kicking a service only drops a connection that comes back.
+- The tree refreshes after each action.
+
 ## Creating and copying
 
 - **Create Channel** takes one name per line and makes a **permanent** channel for each, at the top level of the tree. Several lines create several channels at once; if some fail, a window shows how many were created and lists each failed name with TeamSpeak's reason. Besides the name, the dialog can set [extra channel permissions](#extra-channel-permissions) on every new channel; everything else is set afterwards by editing the channel.
@@ -84,4 +93,4 @@ Assigning an icon does not need `b_icon_manage`. Checked on TeamSpeak 6.0.0-beta
 The delete button asks for confirmation. Before the channel goes, the manager takes a backup with a snapshot of the virtual server ([Backups](Backups#before-a-deletion)). For admins the "deleted" notice then offers **Bring back from the backup**: it opens the snapshot comparison with that backup and the channel already ticked, so it can be [brought back on its own](Server-Maintenance#restoring-single-groups-and-channels) - with a new ID, and files that were in it do not come back.
 
 ***
-v0.8, last edited 12.12.2026
+v0.9, last edited 12.12.2026

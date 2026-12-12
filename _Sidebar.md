@@ -88,6 +88,7 @@
 
 * [The tree](Channels#the-tree)
 * [Clients in the tree](Channels#clients-in-the-tree)
+* [Client card and menu](Channels#client-card-and-menu)
 * [Creating and copying](Channels#creating-and-copying)
 * [Editing one channel](Channels#editing-one-channel)
 * [Extra channel permissions](Channels#extra-channel-permissions)
