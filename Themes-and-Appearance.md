@@ -40,7 +40,7 @@ So if the app doesn't look the way you set it as admin, that's expected — a us
 
 ## Language
 
-The interface is available in **English, German, French, Polish, Simplified Chinese and Brazilian Portuguese**. **Settings → WebGui → My Language** switches it, for every role.
+The interface is available in **English, German, French, Polish, Russian, Simplified Chinese and Brazilian Portuguese**. **Settings → WebGui → My Language** switches it, for every role.
 
 - **The choice belongs to the account**, not to the browser: it is saved with the user and follows them to any device or browser they sign in on.
 - **Before signing in** — the login and first-time setup screens — the interface has no account to ask, so it follows the **browser's own language** (and falls back to English for a language it does not have). The choice made once is remembered in the browser as well, for the next visit to the login page.
@@ -51,4 +51,4 @@ The interface is available in **English, German, French, Polish, Simplified Chin
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.13, last edited 13.12.2026
+v0.14, last edited 13.12.2026
