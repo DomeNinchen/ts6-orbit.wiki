@@ -46,9 +46,9 @@ The interface is available in **English, German, French, Polish, Simplified Chin
 - **Before signing in** — the login and first-time setup screens — the interface has no account to ask, so it follows the **browser's own language** (and falls back to English for a language it does not have). The choice made once is remembered in the browser as well, for the next visit to the login page.
 - **Dates and times follow the chosen language** — both their format and relative times such as "2 hours ago" — rather than the browser's own regional settings. A language whose texts are not translated yet still gets its own date format.
 - **The public [widget](Widgets) page** shows in the visitor's browser language and leaves nothing behind in the visitor's browser.
-- **Translations are community work** on [Crowdin](https://crowdin.com/project/ts6forkmanager) (French, Polish, Simplified Chinese and Brazilian Portuguese); new translations are taken into this repository from time to time with a release, also for a language that is not finished yet. A text nobody has translated yet shows in English instead of staying blank. A new language shows up in the language menu without any change to the code once its translation file exists. What the interface stores in the browser is listed under [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser).
+- **Translations are community work** on [Crowdin](https://crowdin.com/project/ts6forkmanager) (French, Polish, Russian, Simplified Chinese and Brazilian Portuguese); new translations are taken into this repository from time to time with a release, also for a language that is not finished yet. A text nobody has translated yet shows in English instead of staying blank. A new language shows up in the language menu without any change to the code once its translation file exists. What the interface stores in the browser is listed under [Privacy and Hosting](Privacy-and-Hosting#what-the-app-keeps-in-the-browser).
 
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.12, last edited 26.11.2026
+v0.13, last edited 13.12.2026
