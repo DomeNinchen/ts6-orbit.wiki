@@ -58,7 +58,7 @@ A bot's card on the **Bots** tab says what it is doing while it isn't connected 
 
 - **Connecting** — an attempt is running right now.
 - **Retrying** — the last attempt failed. The card shows the retry number (of 10) and a countdown to the next attempt. The pauses grow with every failure, and the **Stop** button cancels the retries.
-- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong server password, a full server). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
+- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong or missing server password, a full server, a permission the bot needs to connect). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
 
 Each state shows the reason below the headline in the server's own words — a ban's reason and the time left, the flood protection, an unresolvable host, a timeout — with a plain sentence for each kind of refusal. A **Start** that fails shows the same reason in its notification instead of a generic error. The list refreshes by itself every few seconds while a bot is connecting or waiting. Causes and fixes: [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
 
@@ -148,6 +148,22 @@ A music bot can play the **sound** of a channel that is live right now: a Twitch
 * **In the web interface** a live entry carries a red **LIVE** badge instead of a length (bot card, Queue tab, Video tab, request history). Whoever has the bot open gets a short notice when a live stream ends and why (channel offline, time limit, no longer reachable). If live streams are switched off, the web interface says so and offers admins a way to the setting.
 
 A live stream is continuous load: it keeps one ffmpeg process and the stream's bandwidth busy for as long as it runs. Only stream content you are allowed to pass on.
+
+## Permissions a bot needs
+
+A music bot is an ordinary TeamSpeak client: what it may do comes from its server groups, the channel it sits in and the groups of the people it talks to. A brand-new bot is only in the server's default group (usually *Guest*) until you add it to another group after its first connection, as described under [Flood protection](#flood-protection-on-the-teamspeak-server).
+
+What a bot runs into most often:
+
+| What the bot does | Permission it needs | Typical refusal |
+|---|---|---|
+| Joins its **default channel** | `i_channel_join_power` at least the channel's `i_channel_needed_join_power` (plus the channel password, if any) | A channel with a high needed join power |
+| Answers a chat command **privately** (`!np`, `!queue`, error messages) | `i_client_private_textmessage_power` at least the caller's `i_client_needed_private_textmessage_power` | Admins in a group with a high needed value (a copy of a query admin group often has 100) |
+| Posts in its **channel** (vote-skip status, hints) | `b_client_channel_textmessage_send` | A group without channel chat rights |
+
+From backend 2.168.1 and frontend 3.196.2 a refused action does not end the bot's connection. The bot stays connected, and its card on the **Bots** tab names what was refused and which permission is missing. For example, it might say that the default channel could not be joined because of `i_channel_join_power`, and the bot then waits in the server's default channel. The bot does not fall back to answering in the channel when a private reply is refused. The backend log has a line for each refusal. The note goes away with the bot's next start.
+
+To fix it, raise the bot's power in its group, or lower the needed value on the channel or on the caller's group. Then restart the bot. [Permissions](Permissions) shows which group grants a value. Before that version, every such refusal disconnected the bot with "The server password is wrong" (error 2568) — see [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
 
 ## Flood protection on the TeamSpeak server
 
@@ -259,4 +275,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.31, last edited 12.12.2026
+v0.32, last edited 13.12.2026
