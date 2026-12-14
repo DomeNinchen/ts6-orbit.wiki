@@ -462,6 +462,7 @@
 * [The storage notice](Privacy-and-Hosting#the-storage-notice)
 * [Widgets on other sites](Privacy-and-Hosting#widgets-on-other-sites)
 * [What your hosting adds](Privacy-and-Hosting#what-your-own-hosting-adds)
+* [Third-party licenses](Privacy-and-Hosting#third-party-licenses)
 
 </details>
 

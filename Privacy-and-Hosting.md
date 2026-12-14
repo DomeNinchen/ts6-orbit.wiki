@@ -91,9 +91,13 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 * **A public self-service portal.** If you switch the [self-service portal](Self-Service-Portal) on, ordinary TeamSpeak users visit pages of your installation. Its sign-in page states briefly what is sent and kept; your own privacy policy and legal notice can be linked at the foot of every portal page from the portal's admin page. Writing those is up to you.
 * **The Telegram bot.** If you switch the [Telegram Bot](Telegram-Bot) on, what users do through it (nicknames, channel names, message texts) goes through Telegram and stays in their chat history there. The manager keeps only the link to each Telegram account (user ID, name, username).
 
+## Third-party licenses
+
+The software and data the app is built from (JavaScript packages, the sidecar's Go modules, data sources such as DB-IP, and the parts ported from other projects) are listed with their licenses in [THIRD_PARTY_NOTICES.md](https://github.com/DomeNinchen/ts6forkmanager/blob/main/THIRD_PARTY_NOTICES.md). The web interface carries the same list: **Settings → Update Status → Third-party licenses**.
+
 ## After an update
 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.17, last edited 08.12.2026
+v0.18, last edited 14.12.2026
