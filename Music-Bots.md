@@ -98,9 +98,29 @@ A TeamSpeak server can require a minimum identity security level (the virtual se
 - **Not copied:** the identity - the copy gets a new one, so it has its own unique ID and none of the original's server groups ([see above](#the-bots-identity)); its playlists; and **Start on boot**, which is off until you switch it on.
 - **Default channel** only on the same virtual server. Elsewhere it stays empty and the copy joins the server's default channel until you set one.
 - **Server and channel password** only on the same connection; on another one, enter them on the copy if the target needs them. The dialog says when either of these is left out.
+- **Radio autoplay on another connection:** a radio station belongs to one connection's selection, so the copy uses the target's station with the same stream URL and adds it there if it is missing (backend 2.172.0 or later; before, such a copy played nothing).
 - **Who may:** anyone who manages music bots, onto virtual servers they have access to. The usual bot limit (Settings) counts the copy too.
 
 Making the new identity takes a few seconds, sometimes up to half a minute; the dialog says so while it works. The original bot is not changed.
+
+## Radio stations
+
+The **Radio** tab has two levels (backend 2.172.0 and frontend 3.201.0 or later):
+
+- **Station library** (button **Station library**): the built-in stations plus your own, the same for every server connection, including connections added later.
+- **The server's selection**: the stations shown in the tab for the chosen server. Only these can be played on that server, by their number with `!radio <id>`, as a bot's autoplay or from a bot flow. Each server has its own selection, so one library of 30 stations can give one server 15 and another 8.
+
+How it works:
+
+- **Add** in the library puts a station on the chosen server. A station already there shows **Added**.
+- **New station** in the library adds an own station for every connection. **Add Station** in the tab adds one directly to the server, and it joins the library too (each stream URL only once).
+- **Own stations** can be edited and deleted in the library. Servers that already added one keep their copy, unchanged, so their numbers, autoplay and flows keep working.
+- **Built-in stations** can't be deleted, only hidden, for everyone on this manager. **Hidden built-in stations** at the bottom of the library shows them again.
+- **Who may:** anyone who manages music bots. The library is shared by the whole manager, independent of which servers someone has access to.
+- **When updating** to this version, the own stations already added on your servers are copied into the library once, one per stream URL. The stations on the servers stay as they are.
+- **Reset Radio Station IDs** under Settings still empties every server's selection; the library stays.
+
+Stream URLs must be `http` or `https` and point to a public address.
 
 ## Pausing when nobody is there
 
@@ -306,4 +326,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.34, last edited 16.12.2026
+v0.35, last edited 16.12.2026
