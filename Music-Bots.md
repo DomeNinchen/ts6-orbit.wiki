@@ -90,6 +90,18 @@ A TeamSpeak server can require a minimum identity security level (the virtual se
 - One raise runs at a time for the whole manager; another bot's raise waits until it is finished or cancelled. A restart of the backend ends a running raise, keeping the level reached.
 - The new level counts from the bot's next start.
 
+## Duplicating a bot
+
+**Duplicate** on a bot's card (next to **Edit**) makes an independent copy of it, on the same connection or another one and on the same or another voice port (backend 2.171.0 and frontend 3.200.0 or later). The dialog asks for a name ("… (Copy)" to start with), the connection and the voice port.
+
+- **Copied:** all settings (nickname, volume, description, autoplay, idle pause, vote skip, fair queue, loudness, reported operating system) and the avatar.
+- **Not copied:** the identity - the copy gets a new one, so it has its own unique ID and none of the original's server groups ([see above](#the-bots-identity)); its playlists; and **Start on boot**, which is off until you switch it on.
+- **Default channel** only on the same virtual server. Elsewhere it stays empty and the copy joins the server's default channel until you set one.
+- **Server and channel password** only on the same connection; on another one, enter them on the copy if the target needs them. The dialog says when either of these is left out.
+- **Who may:** anyone who manages music bots, onto virtual servers they have access to. The usual bot limit (Settings) counts the copy too.
+
+Making the new identity takes a few seconds, sometimes up to half a minute; the dialog says so while it works. The original bot is not changed.
+
 ## Pausing when nobody is there
 
 A radio bot that plays to an empty channel all day still uses bandwidth and CPU. The **Create/Edit** dialog has a switch **Pause when alone**, below Autoplay, off by default (backend 2.60.0 and frontend 3.74.0 or later). Switched on, a field **Pause after (minutes)** appears, starting at 5. Before frontend 3.86.2 there was only the minutes field, where 0 meant off.
@@ -294,4 +306,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.33, last edited 16.12.2026
+v0.34, last edited 16.12.2026
