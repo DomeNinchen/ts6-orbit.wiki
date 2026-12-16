@@ -58,7 +58,7 @@ A bot's card on the **Bots** tab says what it is doing while it isn't connected 
 
 - **Connecting** — an attempt is running right now.
 - **Retrying** — the last attempt failed. The card shows the retry number (of 10) and a countdown to the next attempt. The pauses grow with every failure, and the **Stop** button cancels the retries.
-- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong or missing server password, a full server, a permission the bot needs to connect). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
+- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong or missing server password, a full server, a permission the bot needs to connect, an identity whose security level is below what the server requires, or the bot's unique ID already being connected - see [The bot's identity](#the-bots-identity)). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
 
 Each state shows the reason below the headline in the server's own words — a ban's reason and the time left, the flood protection, an unresolvable host, a timeout — with a plain sentence for each kind of refusal. A **Start** that fails shows the same reason in its notification instead of a generic error. The list refreshes by itself every few seconds while a bot is connecting or waiting. Causes and fixes: [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
 
@@ -66,10 +66,29 @@ Each state shows the reason below the headline in the server's own words — a b
 
 The **Edit** dialog of a bot (**Bots** tab, pencil on its card) has a read-only **Unique ID (UID)** field with a copy button (backend 2.56.0 and frontend 3.70.0 or later). It shows the ID the TeamSpeak server lists for that bot as its unique ID, so you can recognise the bot on the server side, for example with the search by unique ID on the **Client Database** page.
 
-- It belongs to the identity the app created for the bot, so it is there while the bot is stopped as well, and it stays the same for as long as the bot exists.
+- It belongs to the bot's identity (see below), so it is there while the bot is stopped as well, and it stays the same until you replace the identity.
 - The dialog for a **new** bot has no such field, because the ID only exists once the bot has been created: open **Edit** afterwards.
 - The server only has an entry for the bot after its first connection, so anything that needs that entry (a server group, for instance) comes after the first start - see below.
 - An empty field with a notice means the bot has no stored identity and connects with a new random one each time, so there is no fixed ID to show. Bots are created with an identity, so this should only affect a damaged or very old record.
+
+## The bot's identity
+
+Every bot connects with a TeamSpeak identity of its own: a key pair from which the server derives its unique ID. By default the app creates a new one when the bot is created. A bot can also use an identity you already have, for example one that already holds server groups (backend 2.170.0 and frontend 3.199.0 or later).
+
+- **Importing.** The dialog for a new bot has an optional **Identity** field, and the **Edit** dialog has **Replace identity**. Both take the identity export of a TeamSpeak client (the `.ini` file, loaded with **Choose file** or pasted) or just its identity value (a number, `V`, then the key). The TeamSpeak 6 client cannot export identities yet; export it from the TeamSpeak 3 client, whose identities TeamSpeak 6 uses as they are. Something the app cannot read is refused with a notice and nothing is saved.
+- **Replacing** asks for confirmation first, because the bot then has the new identity's unique ID. Server groups and permissions belong to the old unique ID and are not carried over; assign them to the new one yourself. A running bot keeps its connection and uses the new identity from its next start.
+- **The private key** is stored encrypted. The interface shows only the unique ID and the security level; the key is never shown, exported or written to the change log.
+- **One identity per bot.** The same identity should not be used by a TeamSpeak client and a bot at the same time: a server that allows only one connection per unique ID refuses the second one, and the bot's card then says so (**Failed**, no automatic retry).
+
+### Security level
+
+A TeamSpeak server can require a minimum identity security level (the virtual server setting for the needed security level). A bot below it is refused, and its card shows the level the server needs. The **Edit** dialog shows the bot's current **Security level** and can raise it:
+
+- Choose a target level (at most 36) and press **Start**. Only you start it; the app never raises a level by itself. The unique ID stays the same.
+- It runs in the background, also while the dialog is closed, and shows the level reached so far and how long it has been running. Each level costs about twice as long as the one before: on one CPU core roughly 50 minutes for level 30, 3.5 hours for 32 and two days for 36. Pick the level the server needs, not more.
+- **Cancel** stops it and keeps the best level reached so far, which is saved as soon as it is found.
+- One raise runs at a time for the whole manager; another bot's raise waits until it is finished or cancelled. A restart of the backend ends a running raise, keeping the level reached.
+- The new level counts from the bot's next start.
 
 ## Pausing when nobody is there
 
@@ -275,4 +294,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.32, last edited 13.12.2026
+v0.33, last edited 16.12.2026
