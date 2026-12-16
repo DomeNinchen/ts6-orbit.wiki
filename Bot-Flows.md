@@ -298,11 +298,23 @@ The update takes over the installed flow's mapping, unless the major version cha
 
 Secrets never appear in these comparisons. Flows from the built-in template gallery have no versions and no update panel; use **Configure template** for them.
 
+### Duplicating a flow
+
+**Duplicate** (in the flow list, next to **Export as template**) makes an independent copy of a flow without a file in between. The dialog asks for a name (the original's name plus "(Copy)" to start with) and works like an export followed by an import:
+
+- **Subflows** the flow calls are always copied as new subflows, also the ones they call themselves; the copy never uses a subflow that already exists.
+- **Same virtual server:** channels, groups and music bots stay as they are (still changeable in the dialog). Anyone who may edit flows can duplicate here.
+- **Another connection or virtual server** is for admins only, like an import. Channels, groups and music bots start empty and have to be picked on the target, with the original object's name shown as a hint. Every `{{secret.<name>}}` is assigned to one of the target's [secrets](#secrets).
+- **What is not copied:** the version history and the runs of the original, and secret values such as webhook secrets or passwords in headers (the same ones an export removes). The copy starts with one version marked "duplicated".
+- **Approval:** a copy on another virtual server counts as imported, so it and its subflows need an admin's [approval](#approving-an-imported-flow) before they run. On the same virtual server a copy of an imported flow stays marked as imported but needs a new approval; a copy of your own flow is a normal flow.
+
+The copy is always switched off. Afterwards the dialog lists what still needs attention: secrets to enter again, secrets the target does not have yet, and [global variables](#global-variables) the target does not have yet (a flow creates them on its first write). The original stays unchanged.
+
 ## Version history
 
-Every save that changes a flow keeps the saved state as a version, with who saved it and when. Creating and importing a flow (with the subflows an import brings along) count as versions too; renaming a flow or saving it unchanged does not. Flows that existed before this feature start with their state at the update as the first version.
+Every save that changes a flow keeps the saved state as a version, with who saved it and when. Creating, importing and duplicating a flow (with the subflows an import or a duplicate brings along) count as versions too; renaming a flow or saving it unchanged does not. Flows that existed before this feature start with their state at the update as the first version.
 
-- **Versions** in the flow editor's toolbar opens a side panel listing them, newest first, marked as created, imported, saved or restored. Each version can get a short **note** afterwards, for example what the change was for; saving itself stays one click.
+- **Versions** in the flow editor's toolbar opens a side panel listing them, newest first, marked as created, imported, duplicated, saved or restored. Each version can get a short **note** afterwards, for example what the change was for; saving itself stays one click.
 - **Comparing:** pick one version to see what changed between it and the current one, or pick two to compare them with each other. The comparison lists nodes added, removed and changed (with each changed setting, old and new value) and how many connections were added or removed. Moving nodes does not count as a change, and [secrets](#secrets) never appear.
 - **Restoring:** with one older version picked, **Restore** puts it back as a new version; the newer versions stay in the list, so a restore can itself be undone. Unsaved edits in the editor are discarded. A restore goes through the same checks as a save: subflow calls that would go in a circle are refused, a running flow that would start deleting for real asks once more, and an [imported flow](#approving-an-imported-flow) loses its approval when someone who is not an admin restores a version that changes what it does.
 - **How many are kept:** the newest 50 versions per flow by default. An admin changes this (5 to 500) on the card described in [How long the history is kept](#how-long-the-history-is-kept); older versions go on the flow's next save, and lowering the value removes them for all flows right away. Deleting a flow deletes its versions. Versions are part of [backups](Backups), like the flows themselves.
@@ -362,4 +374,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.37, last edited 11.12.2026
+v1.38, last edited 16.12.2026
