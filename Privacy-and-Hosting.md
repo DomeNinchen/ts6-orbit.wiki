@@ -30,7 +30,7 @@ The application sets **no HTTP cookies**. What it keeps is in the browser's `loc
 | `ts6-search-recent:<id>` | the last five pages and server objects opened from the [global search](Themes-and-Appearance#finding-a-page-quickly), one list per user account |
 | `ts6-console-events-<id>`, `ts6-console-history-<id>` | the Query console's chosen event categories and its command history, one pair per user account (a command carrying a password is never kept) |
 
-The public widget page (`/widget/<token>`), which is meant to sit in an iframe on other sites, stores nothing at all and does not show the storage notice.
+The public widget page (`/widget/<token>`) and the public server page (`/s/<name>`), which are meant to be opened by anyone or to sit in an iframe on other sites, store nothing at all and do not show the storage notice.
 
 Two consequences worth knowing:
 
@@ -75,7 +75,7 @@ The same caveat as above applies: how long you keep this, and what you tell peop
 
 ## Widgets on other sites
 
-A [widget](Widgets) page is meant to sit in an iframe on somebody else's site. It does not show the storage notice and does not even ask for the setting, and it stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server.
+A [widget](Widgets) page is meant to sit in an iframe on somebody else's site, and a [public server page](Widgets#the-public-server-page) is opened by anyone. Neither loads anything from other sites. Neither shows the storage notice or even asks for the setting, and neither stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server.
 
 Like any request, a visit still reaches your server, and with it the visitor's IP address (see the next section). What the *embedding* site tells its own visitors is that site's business.
 
@@ -100,4 +100,4 @@ The software and data the app is built from (JavaScript packages, the sidecar's 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.18, last edited 14.12.2026
+v0.19, last edited 18.12.2026

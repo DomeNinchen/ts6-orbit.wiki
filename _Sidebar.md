@@ -321,6 +321,8 @@
 <summary><a href="/DomeNinchen/ts6forkmanager/wiki/Widgets">Server Widgets</a></summary>
 
 * [Creating one](Widgets#creating-one)
+* [Visible channels](Widgets#choosing-the-visible-channels)
+* [Public server page](Widgets#the-public-server-page)
 * [Embedding and the token](Widgets#how-its-embedded--and-the-token)
 * [Embedded widget stays blank](Widgets#if-the-embedded-widget-stays-blank)
 * [Image stays blank](Widgets#if-an-svg-or-png-image-stays-blank-on-another-site)
