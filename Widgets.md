@@ -50,6 +50,27 @@ There is one text per page, not one per language: write it in the language of yo
 
 Publishing it is up to you: a domain, HTTPS and your reverse proxy in front of the manager, which has to pass `/s/` through like `/widget/` when you use readable addresses.
 
+### Making a page the start page of a domain
+
+To have visitors of a domain land on one public page right away, let your reverse proxy answer the bare root address (`/`) with a temporary redirect to the readable address, and pass everything else on to the manager as before. Only the root itself may be redirected: the page loads its scripts, styles and data from other paths of the same domain. The address bar then shows `/s/<name>`; serving the page under `/` itself does not work, because the app decides what to show from the address.
+
+In nginx, and in proxy managers built on it that let you add your own configuration to a host, the idea looks roughly like this:
+
+```nginx
+absolute_redirect off;
+location = / {
+    return 302 /s/your-page;
+}
+```
+
+Use your page's name instead of `your-page`, and put it where your setup takes extra configuration for that host. `absolute_redirect off` keeps the redirect relative, so the browser stays on the scheme, domain and port it came in on, also when HTTPS ends at the proxy. Other proxies have their own redirect rule for a single path. To check it, ask for the root and look at the headers:
+
+```bash
+curl -sI https://your-domain.example/
+```
+
+The answer should be a `302` with a `Location` line ending in `/s/your-page`.
+
 ## How it's embedded — and the token
 
 Each widget gets its own **token**, and that token is the public key to it: anyone with the URL can view the widget without logging in, and only that one widget's data is exposed. Three forms are served, all under `/api/widget/<token>/`:
@@ -103,4 +124,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.9, last edited 18.12.2026
+v0.10, last edited 18.12.2026
