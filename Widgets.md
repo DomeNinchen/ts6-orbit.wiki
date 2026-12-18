@@ -23,6 +23,10 @@ A widget's user count leaves out ServerQuery logins. An admin can narrow it furt
 
 With *Selected channels* the dialog lists the channel tree with a tick box per channel. Ticking a sub-channel ticks the channels above it too, because a channel only shows when everything above it shows; unticking a channel unticks what is below it. Hidden channels and the users in them are left out everywhere the widget is public: the live page, the JSON, both images and the online count. A channel created later stays hidden until you tick it, so a new private channel never appears by surprise.
 
+## Spacer channels
+
+Spacer channels look in every widget — the live page, the public server page and both images — the way the TeamSpeak 6 client shows them: a separator line, an empty row, or text that is aligned or repeated across the row, depending on the name. Only permanent channels at the top level count as spacers, as in the client; anywhere else such a name is an ordinary channel.
+
 ## The public server page
 
 The display *Public server page* turns a widget into a page of its own for your community: a navigation bar with the server name, the full channel tree in the middle and a box with the server address, the online count and a **Join server** button. It works on phones as well (the box moves above the tree).
@@ -99,4 +103,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.8, last edited 18.12.2026
+v0.9, last edited 18.12.2026
