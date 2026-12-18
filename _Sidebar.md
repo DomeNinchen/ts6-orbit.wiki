@@ -298,6 +298,7 @@
 * [Permissions a bot needs](Music-Bots#permissions-a-bot-needs)
 * [The bot's identity](Music-Bots#the-bots-identity)
 * [Duplicating a bot](Music-Bots#duplicating-a-bot)
+* [Bot templates](Music-Bots#bot-templates)
 * [Radio stations](Music-Bots#radio-stations)
 * [Pausing when nobody is there](Music-Bots#pausing-when-nobody-is-there)
 * [Voting to skip a track](Music-Bots#voting-to-skip-a-track)

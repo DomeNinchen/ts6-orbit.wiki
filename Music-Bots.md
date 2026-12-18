@@ -103,6 +103,18 @@ A TeamSpeak server can require a minimum identity security level (the virtual se
 
 Making the new identity takes a few seconds, sometimes up to half a minute; the dialog says so while it works. The original bot is not changed.
 
+## Bot templates
+
+A template is a music bot saved once for the whole manager, independent of its connection (backend 2.176.0 and frontend 3.205.0 or later). Use it for a bot you want to set up the same way on several servers, also after the original bot is gone.
+
+- **Saving:** the bookmark button **Save as template** on a bot's card asks for a name and a description. Anyone who manages music bots can save a bot they have access to. Saving again can replace one of your own templates instead of adding a new one; its version goes up (1.0.0, 1.1.0, ...).
+- **Stored:** the settings (nickname, volume, description, autoplay, idle pause, vote skip, fair queue, loudness, reported operating system), the avatar and the autoplay radio station.
+- **Never stored:** the identity, the server and channel passwords, the default channel and the playlists.
+- **Deploying:** **Templates** at the top of the bot list shows every template with its creator and date. **Deploy** asks for a name, the connection and the voice port, and creates a new, independent bot like a [duplicate onto another server](#duplicating-a-bot): a new identity, the server's default channel, **Start on boot** off. Enter passwords on the new bot if the server needs them. The radio station is matched by its stream URL on the target connection and added there if it is missing; an autoplay song is kept only if it still exists.
+- **Who may:** anyone who manages music bots sees the list and deploys onto virtual servers they have access to. Only the creator of a template or an admin replaces or deletes it. A template stays when its bot or server is removed, and deleting a template leaves the bots made from it alone.
+
+Templates for bot flows live in the [flow template library](Bot-Flows#the-template-library).
+
 ## Radio stations
 
 The **Radio** tab has two levels (backend 2.172.0 and frontend 3.201.0 or later):
@@ -326,4 +338,4 @@ The description refreshes whenever something actually changes, plus roughly ever
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
 ***
-v0.35, last edited 16.12.2026
+v0.36, last edited 18.12.2026

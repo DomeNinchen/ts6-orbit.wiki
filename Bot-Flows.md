@@ -321,6 +321,8 @@ The template library holds flows saved once for the whole manager, independent o
 - **Files:** every entry can be downloaded as a template file, and an admin can add a template file to the library with **Add file** (checked like an import, secrets removed).
 - **Deleting and replacing** an entry is up to the user who saved it, or an admin. Flows deployed from it stay.
 
+Music bots have templates of their own on the music bot page, see [Music Bots](Music-Bots#bot-templates).
+
 ## Version history
 
 Every save that changes a flow keeps the saved state as a version, with who saved it and when. Creating, importing and duplicating a flow (with the subflows an import or a duplicate brings along) count as versions too; renaming a flow or saving it unchanged does not. Flows that existed before this feature start with their state at the update as the first version.
@@ -385,4 +387,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.39, last edited 18.12.2026
+v1.40, last edited 18.12.2026
