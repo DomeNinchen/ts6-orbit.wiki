@@ -282,6 +282,7 @@
 * [Approving an imported flow](Bot-Flows#approving-an-imported-flow)
 * [Updating an imported flow](Bot-Flows#updating-an-imported-flow)
 * [Duplicating a flow](Bot-Flows#duplicating-a-flow)
+* [Template library](Bot-Flows#the-template-library)
 * [Version history](Bot-Flows#version-history)
 * [Testing a flow](Bot-Flows#testing-a-flow)
 * [Watching a flow run](Bot-Flows#watching-a-flow-run)

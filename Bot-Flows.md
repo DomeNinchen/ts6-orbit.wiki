@@ -310,6 +310,17 @@ Secrets never appear in these comparisons. Flows from the built-in template gall
 
 The copy is always switched off. Afterwards the dialog lists what still needs attention: secrets to enter again, secrets the target does not have yet, and [global variables](#global-variables) the target does not have yet (a flow creates them on its first write). The original stays unchanged.
 
+### The template library
+
+The template library holds flows saved once for the whole manager, independent of any server connection. Use it for a flow you want on several servers without passing files around.
+
+- **Saving:** the bookmark button **Save as template** in the flow list opens a dialog like the export, with a name, an optional author and a description. Anyone who may edit flows can save. The flow is stored exactly like an [export](#sharing-flows-as-template-files): with the subflows it calls, server objects as inputs (with their names as hints) and secrets removed. No secret value is ever kept in the library.
+- **Finding it:** **From Template** has two tabs, **Built-in** (the [gallery](#the-template-gallery)) and **My templates**. Every entry shows its version, who saved it and when. An entry stays when the original flow or its server is deleted.
+- **Deploying** is for admins only, like an import: **Deploy** opens the [import dialog](#sharing-flows-as-template-files) for the server selected in the flow list, with the same three steps (what the flow can do, mapping of channels, groups and secrets, test). The new flow starts disabled and counts as imported, so it and its subflows need an admin's [approval](#approving-an-imported-flow). A template can be deployed as often as needed; every deploy is an independent flow.
+- **Saving again:** when saving, **Save as** can replace one of your own entries instead of adding a new one. The entry then gets the next minor version, so a later deploy shows as an [update](#updating-an-imported-flow) of flows deployed from the older version.
+- **Files:** every entry can be downloaded as a template file, and an admin can add a template file to the library with **Add file** (checked like an import, secrets removed).
+- **Deleting and replacing** an entry is up to the user who saved it, or an admin. Flows deployed from it stay.
+
 ## Version history
 
 Every save that changes a flow keeps the saved state as a version, with who saved it and when. Creating, importing and duplicating a flow (with the subflows an import or a duplicate brings along) count as versions too; renaming a flow or saving it unchanged does not. Flows that existed before this feature start with their state at the update as the first version.
@@ -374,4 +385,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.38, last edited 16.12.2026
+v1.39, last edited 18.12.2026
