@@ -75,7 +75,7 @@ The same caveat as above applies: how long you keep this, and what you tell peop
 
 ## Widgets on other sites
 
-A [widget](Widgets) page is meant to sit in an iframe on somebody else's site, and a [public server page](Widgets#the-public-server-page) is opened by anyone. Neither loads anything from other sites. Neither shows the storage notice or even asks for the setting, and neither stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server.
+A [widget](Widgets) page is meant to sit in an iframe on somebody else's site, and a [public server page](Widgets#the-public-server-page) is opened by anyone. Neither loads anything from other sites. Neither shows the storage notice or even asks for the setting, and neither stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server. Links you put into a public page's rules or FAQ lead to another site only when a visitor clicks one, and that text cannot contain images.
 
 Like any request, a visit still reaches your server, and with it the visitor's IP address (see the next section). What the *embedding* site tells its own visitors is that site's business.
 
@@ -100,4 +100,4 @@ The software and data the app is built from (JavaScript packages, the sidecar's 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.19, last edited 18.12.2026
+v0.20, last edited 18.12.2026

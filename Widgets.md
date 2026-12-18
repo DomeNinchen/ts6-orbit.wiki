@@ -32,6 +32,18 @@ The display *Public server page* turns a widget into a page of its own for your 
 * **Addresses.** The page is reachable under its token link `/widget/<token>`, and optionally under a readable address `/s/<name>`: 3 to 40 characters, lowercase letters, digits and `-`, and each name only once. The readable address only answers while the widget is set to *Public server page*.
 * **Language and look.** The page follows the visitor's browser language and the widget's **Theme**, and refreshes on its own every 45 seconds.
 
+### Rules and FAQ
+
+A public server page can also have a **Rules** and a **FAQ** section. Both are set up at the end of the widget's edit form, each with its own switch; they exist only for the display *Public server page*, the simple widget never shows them.
+
+* **Text.** Rules and FAQ answers take simple formatting: headings, **bold**, *italic*, bulleted and numbered lists, and links. The buttons above the text field insert the marks, and the **Preview** tab shows the result as the page will. Links work only with `http://` or `https://` and open in a new tab; anything else, HTML included, stays visible as plain text. Images are not possible, so the page still loads nothing from other sites.
+* **FAQ entries.** Each entry needs a question and an answer. Add, change or remove entries, and change their order by dragging the handle (also with the keyboard: Space to pick up, arrow keys to move, Space to drop) or with the arrow buttons.
+* **In the navigation.** A section that is switched off, or has no text or no entries, does not appear in the page's navigation at all. The channel tree always stays the first section and the start page.
+* **Limits.** Rules up to 20,000 characters; up to 50 FAQ entries, each question up to 200 and each answer up to 4,000 characters.
+* **When it shows.** A saved change reaches the page within the 45-second refresh.
+
+There is one text per page, not one per language: write it in the language of your community.
+
 Publishing it is up to you: a domain, HTTPS and your reverse proxy in front of the manager, which has to pass `/s/` through like `/widget/` when you use readable addresses.
 
 ## How it's embedded — and the token
@@ -82,9 +94,9 @@ The `Cross-Origin-Resource-Policy` line should say `cross-origin`.
 
 ## What it does and doesn't expose
 
-A widget shows only what you enabled — channel tree and/or client list for the one virtual server, limited to the visible channels. Of a client it shows the nickname and status, and on the public page the server group icons; never the unique ID, IP address or TeamSpeak version. It's read-only and carries no management access whatsoever; the token can't be used against the rest of the API. Still, it *is* public, so don't enable the client list on a widget if who's connected is something you'd rather not put on a public page.
+A widget shows only what you enabled — channel tree and/or client list for the one virtual server, limited to the visible channels. Of a client it shows the nickname and status, and on the public page the server group icons; never the unique ID, IP address or TeamSpeak version. It's read-only and carries no management access whatsoever; the token can't be used against the rest of the API. Still, it *is* public, so don't enable the client list on a widget if who's connected is something you'd rather not put on a public page. The same goes for rules and FAQ: while a section is switched on, its text is public; while it is off, the text stays in the manager and is not sent to the page.
 
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.7, last edited 18.12.2026
+v0.8, last edited 18.12.2026
