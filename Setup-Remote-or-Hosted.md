@@ -1,6 +1,6 @@
 # Setup: TeamSpeak elsewhere (or rented)
 
-Your TeamSpeak server runs on a different machine than TS6 Manager — another VPS of yours, a box at home, or a server rented from a TeamSpeak host.
+Your TeamSpeak server runs on a different machine than TS6 Orbit — another VPS of yours, a box at home, or a server rented from a TeamSpeak host.
 
 If both run on the same host, use [Setup: TeamSpeak on the same machine](Setup-Same-Machine) instead.
 
@@ -172,4 +172,4 @@ Any HTTP status code means the certificate and the name check passed; an error s
 | Worked over HTTPS, then certificate errors from one day to the next | The certificate was renewed, but TeamSpeak still serves the old one until it restarts |
 
 ***
-v0.9, last edited 14.10.2026
+v0.10, last edited 19.12.2026

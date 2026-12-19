@@ -1,6 +1,6 @@
 # Setup: TeamSpeak on the same machine
 
-Both TS6 Manager and your TeamSpeak server run on one host. This is the common setup for a home server or a single VPS.
+Both TS6 Orbit and your TeamSpeak server run on one host. This is the common setup for a home server or a single VPS.
 
 If your TeamSpeak server lives somewhere else, use [Setup: TeamSpeak elsewhere](Setup-Remote-or-Hosted) instead.
 
@@ -104,4 +104,4 @@ Enable it on the TeamSpeak server (`TSSERVER_QUERY_SSH_ENABLED=1`, default port 
 | `invalid apikey` (error 5122) | The stored key doesn't match this server's current data volume — re-fetch it from the logs |
 
 ***
-v0.7, last edited 14.10.2026
+v0.8, last edited 19.12.2026

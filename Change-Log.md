@@ -81,7 +81,7 @@ The address can be switched off on the page's *Settings* tab. That applies to ne
 
 ## A copy in the TeamSpeak server log
 
-Off by default. Switched on, every **successful** change on a TeamSpeak server also leaves a line in that server's own log, `[TS6 Manager] <user>: <method> <route>` - the same form the Query Console uses - so an admin reading the log in TeamSpeak sees which web user was behind the shared query identity. Changes that do not touch a TeamSpeak server (users, the app's settings) have no server to write to.
+Off by default. Switched on, every **successful** change on a TeamSpeak server also leaves a line in that server's own log, `[TS6 Orbit] <user>: <method> <route>` - the same form the Query Console uses - so an admin reading the log in TeamSpeak sees which web user was behind the shared query identity. Changes that do not touch a TeamSpeak server (users, the app's settings) have no server to write to.
 
 Each line is one extra query to the server, which counts against its flood limits; the row in the list shows *Also noted in the TeamSpeak server log* when it went through. If the query identity may not write to the log, the change still happens and only the mark is missing.
 
@@ -100,4 +100,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.12, last edited 02.12.2026
+v0.13, last edited 19.12.2026

@@ -20,7 +20,7 @@ The level menu and the text filter work on the lines that are **loaded** — the
 
 ## What shows up from this app
 
-* A command from the [Query Console](Query-Console#the-audit-trail) that **changes** something leaves a line `[TS6 Manager] <user>: <command>` here. Commands that only read leave none.
+* A command from the [Query Console](Query-Console#the-audit-trail) that **changes** something leaves a line `[TS6 Orbit] <user>: <command>` here (up to backend 2.176.0 the prefix was `[TS6 Manager]`). Commands that only read leave none.
 * Which events TeamSpeak writes into the log at all is set per virtual server under **Advanced Settings → Moderation & Logging → Event Logging** ([Virtual Servers and Instance](Virtual-Servers-and-Instance#moderation--logging)): clients, ServerQuery clients, channels, permissions, server changes and file transfers. With *Clients* off the log shows no connects and disconnects, and with *ServerQuery Clients* off none of the query connections. The [Connection Journal](Connection-Journal#teamspeak) does not depend on these switches.
 
 ## Permissions
@@ -28,4 +28,4 @@ The level menu and the text filter work on the lines that are **loaded** — the
 TeamSpeak lets an account read the log of a virtual server with `b_virtualserver_log_view` and the instance log with `b_serverinstance_log_view`. The account the manager connects with needs the one that fits; without it TeamSpeak refuses and the page shows its message.
 
 ***
-v0.1, last edited 09.10.2026
+v0.2, last edited 19.12.2026

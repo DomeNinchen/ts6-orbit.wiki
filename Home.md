@@ -1,6 +1,8 @@
-# TS6 Manager Wiki
+# TS6 Orbit Wiki
 
-![TS6 Manager](https://github.com/DomeNinchen/ts6forkmanager/raw/main/docs/logo.png)
+![TS6 Orbit](https://github.com/DomeNinchen/ts6forkmanager/raw/main/docs/logo.png)
+
+**Beyond Server Management.** Until December 2026 the project was called *TS6 Manager Fork*; it is still based on [clusterzx/ts6-manager](https://github.com/clusterzx/ts6-manager).
 
 A web interface for administering TeamSpeak servers. This wiki explains **how to actually use it**, and why some things behave the way they do.
 
@@ -73,4 +75,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.31, last edited 18.12.2026
+v0.32, last edited 19.12.2026
