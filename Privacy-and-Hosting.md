@@ -93,11 +93,11 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 
 ## Third-party licenses
 
-The software and data the app is built from (JavaScript packages, the sidecar's Go modules, data sources such as DB-IP, and the parts ported from other projects) are listed with their licenses in [THIRD_PARTY_NOTICES.md](https://github.com/DomeNinchen/ts6forkmanager/blob/main/THIRD_PARTY_NOTICES.md). The web interface carries the same list: **Settings → Update Status → Third-party licenses**.
+The software and data the app is built from (JavaScript packages, the sidecar's Go modules, data sources such as DB-IP, and the parts ported from other projects) are listed with their licenses in [THIRD_PARTY_NOTICES.md](https://github.com/DomeNinchen/ts6-orbit/blob/main/THIRD_PARTY_NOTICES.md). The web interface carries the same list: **Settings → Update Status → Third-party licenses**.
 
 ## After an update
 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.20, last edited 18.12.2026
+v0.21, last edited 19.12.2026

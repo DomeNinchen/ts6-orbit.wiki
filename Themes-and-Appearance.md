@@ -51,4 +51,4 @@ The interface is available in **English, German, French, Polish, Russian, Simpli
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.14, last edited 13.12.2026
+v0.15, last edited 19.12.2026

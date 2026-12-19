@@ -67,8 +67,8 @@ The repository goes into the new user's home directory; the images are built fro
 
 ```bash
 cd ~
-git clone https://github.com/DomeNinchen/ts6forkmanager.git
-cd ts6forkmanager
+git clone https://github.com/DomeNinchen/ts6-orbit.git
+cd ts6-orbit
 ```
 
 Create the `.env` file with two random secrets and the address you will open the manager at:
@@ -106,10 +106,10 @@ Open `http://<server-ip>:3000/setup` and create your admin account - there are n
 
 ## Updating
 
-**Settings → Update Status** shows when there is something new. Then, from the repository directory:
+**Settings → Update Status** shows when there is something new. Then, from the repository directory (installed with this guide before 19.12.2026, it is still called `~/ts6forkmanager`; use that folder instead, nothing needs to be renamed):
 
 ```bash
-cd ~/ts6forkmanager
+cd ~/ts6-orbit
 git pull --autostash && docker compose up -d --build
 ```
 
@@ -130,4 +130,4 @@ Your `.env` stays as it is.
 [Troubleshooting](Troubleshooting) covers the rest.
 
 ***
-v0.3, last edited 22.10.2026
+v0.4, last edited 19.12.2026

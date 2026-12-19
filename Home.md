@@ -1,12 +1,12 @@
 # TS6 Orbit Wiki
 
-![TS6 Orbit](https://github.com/DomeNinchen/ts6forkmanager/raw/main/docs/logo.png)
+![TS6 Orbit](https://github.com/DomeNinchen/ts6-orbit/raw/main/docs/logo.png)
 
 **Beyond Server Management.** Until December 2026 the project was called *TS6 Manager Fork*; it is still based on [clusterzx/ts6-manager](https://github.com/clusterzx/ts6-manager).
 
 A web interface for administering TeamSpeak servers. This wiki explains **how to actually use it**, and why some things behave the way they do.
 
-The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version — what this is and how to get it running. Everything longer lives here.
+The [README](https://github.com/DomeNinchen/ts6-orbit) is the short version — what this is and how to get it running. Everything longer lives here.
 
 ## Where do I go for what?
 
@@ -58,7 +58,7 @@ The [README](https://github.com/DomeNinchen/ts6forkmanager) is the short version
 
 It started as a fork of [clusterzx/ts6-manager](https://github.com/clusterzx/ts6-manager), because of a persistent video-streaming stutter that was never resolved upstream and a set of untriaged security findings. Both were fixed here, and it has grown well past that since — a bot flow engine, music bots with video streaming, SSO, two-factor authentication, role-based access, and a considerably deeper permission editor.
 
-The [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md) documents every user-visible change in the order it shipped, including the reasoning behind the more unusual decisions; each finished month also appears under [Releases](https://github.com/DomeNinchen/ts6forkmanager/releases).
+The [Changelog](https://github.com/DomeNinchen/ts6-orbit/blob/main/CHANGELOG.md) documents every user-visible change in the order it shipped, including the reasoning behind the more unusual decisions; each finished month also appears under [Releases](https://github.com/DomeNinchen/ts6-orbit/releases).
 
 ## The shape of the thing
 
@@ -75,4 +75,4 @@ Your TeamSpeak server itself is *not* part of this. It runs wherever it runs; th
 TeamSpeak's permission system is the single most confusing part of administering a server, and it is where this app can help the most — but only if you understand the model. The [Permissions](Permissions) page explains the five layers and, crucially, **which one wins when two of them disagree** — including the `skip` and `negate` flags, which are easy to miss and change the outcome completely.
 
 ***
-v0.32, last edited 19.12.2026
+v0.33, last edited 19.12.2026

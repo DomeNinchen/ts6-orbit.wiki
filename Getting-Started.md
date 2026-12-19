@@ -1,6 +1,6 @@
 # Getting Started
 
-Getting the containers running takes about two minutes — the [README's Quick Start](https://github.com/DomeNinchen/ts6forkmanager#quick-start-docker) has the exact commands. Starting from a fresh server? [Install on Debian 13](Install-on-Debian-13) walks through everything from the first login, Docker included.
+Getting the containers running takes about two minutes — the [README's Quick Start](https://github.com/DomeNinchen/ts6-orbit#quick-start-docker) has the exact commands. Starting from a fresh server? [Install on Debian 13](Install-on-Debian-13) walks through everything from the first login, Docker included.
 
 Connecting it to your TeamSpeak server is the part that actually trips people up, and how you do it depends on where that server lives. **Pick your situation:**
 
@@ -60,4 +60,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.12, last edited 31.10.2026
+v0.13, last edited 19.12.2026

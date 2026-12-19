@@ -42,7 +42,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 
 * **Restart Backend** and **Restart Sidecar** are separate switches, both off by default; switch on only what your setup has (the sidecar is only restarted when the backend knows its address, `SIDECAR_URL`).
 * **Time** (default 04:00) and **Days** (all of them by default). The time is the clock of the *backend container* — compose does not set a time zone for it, so it normally runs in UTC. Save it with the button below; nothing changes until you do.
-* How it works: at the set time the backend (and/or the sidecar) shuts down cleanly and Docker's `restart: unless-stopped` policy, which both shipped compose files set, starts it again. A backend that is not run by something that restarts it would simply stay down. Because the process shuts down cleanly on the signal, the query session and the music bots disconnect properly and reconnect on their own right after (this is the fix described in the [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md) under Reliability).
+* How it works: at the set time the backend (and/or the sidecar) shuts down cleanly and Docker's `restart: unless-stopped` policy, which both shipped compose files set, starts it again. A backend that is not run by something that restarts it would simply stay down. Because the process shuts down cleanly on the signal, the query session and the music bots disconnect properly and reconnect on their own right after (this is the fix described in the [Changelog](https://github.com/DomeNinchen/ts6-orbit/blob/main/CHANGELOG.md) under Reliability).
 
 ## Update status
 
@@ -75,4 +75,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.15, last edited 14.12.2026
+v0.16, last edited 19.12.2026

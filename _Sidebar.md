@@ -1,14 +1,14 @@
 **Getting started**
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Home">Home</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Home">Home</a></summary>
 
 * [Where do I go for what?](Home#where-do-i-go-for-what)
 
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Getting-Started">Getting Started</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Getting-Started">Getting Started</a></summary>
 
 * [What WebQuery is, and why it must be on](Getting-Started#what-webquery-is-and-why-it-has-to-be-on)
 * [Do I need SSH?](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)
@@ -17,7 +17,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Install-on-Debian-13">Install on Debian 13</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Install-on-Debian-13">Install on Debian 13</a></summary>
 
 * [Install Docker](Install-on-Debian-13#2-install-docker)
 * [A user for the manager](Install-on-Debian-13#3-create-a-user-for-the-manager)
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Setup-Same-Machine">Setup: same machine</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Setup-Same-Machine">Setup: same machine</a></summary>
 
 * [1. Enable WebQuery](Setup-Same-Machine#1-enable-webquery-on-the-teamspeak-server)
 * [2. Get the API key](Setup-Same-Machine#2-get-the-api-key)
@@ -37,7 +37,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Setup-Remote-or-Hosted">Setup: elsewhere / rented</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Setup-Remote-or-Hosted">Setup: elsewhere / rented</a></summary>
 
 * [What's different here](Setup-Remote-or-Hosted#whats-different-about-this-setup)
 * [Opening the query port safely](Setup-Remote-or-Hosted#3-make-the-query-port-reachable--and-only-to-you)
@@ -48,7 +48,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Users-and-Roles">Users and Roles</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Users-and-Roles">Users and Roles</a></summary>
 
 * [What each role sees](Users-and-Roles#what-each-role-sees)
 * [Managing users](Users-and-Roles#managing-users)
@@ -62,7 +62,7 @@
 **Using the app**
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Dashboard">Dashboard</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Dashboard">Dashboard</a></summary>
 
 * [What it shows](Dashboard#what-it-shows)
 * [Arranging the tiles](Dashboard#arranging-the-tiles)
@@ -75,7 +75,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Virtual-Servers-and-Instance">Virtual Servers and Instance</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Virtual-Servers-and-Instance">Virtual Servers and Instance</a></summary>
 
 * [Virtual Servers](Virtual-Servers-and-Instance#virtual-servers)
 * [Deleting a virtual server](Virtual-Servers-and-Instance#deleting-a-virtual-server)
@@ -85,7 +85,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Channels">Channels</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Channels">Channels</a></summary>
 
 * [The tree](Channels#the-tree)
 * [Clients in the tree](Channels#clients-in-the-tree)
@@ -100,7 +100,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Clients">Clients</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Clients">Clients</a></summary>
 
 * [The list](Clients#the-list)
 * [One client](Clients#one-client)
@@ -110,7 +110,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Support-Queue">Support Queue</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Support-Queue">Support Queue</a></summary>
 
 * [Setting it up](Support-Queue#setting-it-up)
 * [How a case moves](Support-Queue#how-a-case-moves)
@@ -124,7 +124,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Self-Service-Portal">Self-Service Portal</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Self-Service-Portal">Self-Service Portal</a></summary>
 
 * [Switching it on](Self-Service-Portal#switching-it-on)
 * [Functions and who may use them](Self-Service-Portal#functions-and-who-may-use-them)
@@ -139,7 +139,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Telegram-Bot">Telegram Bot</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Telegram-Bot">Telegram Bot</a></summary>
 
 * [How it works](Telegram-Bot#how-it-works)
 * [Switching it on](Telegram-Bot#switching-it-on)
@@ -152,7 +152,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Client-Database">Client Database</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Client-Database">Client Database</a></summary>
 
 * [The list](Client-Database#the-list)
 * [Searching the whole database](Client-Database#searching-the-whole-database)
@@ -165,7 +165,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Permissions">Permissions</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Permissions">Permissions</a></summary>
 
 * [The five layers](Permissions#the-five-layers)
 * [Which layer wins](Permissions#which-layer-wins)
@@ -183,7 +183,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-and-Channel-Groups">Server and Channel Groups</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Server-and-Channel-Groups">Server and Channel Groups</a></summary>
 
 * [Server Groups](Server-and-Channel-Groups#server-groups)
 * [Protected groups](Server-and-Channel-Groups#protected-groups)
@@ -195,7 +195,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Moderation">Moderation</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Moderation">Moderation</a></summary>
 
 * [Bans](Moderation#bans)
 * [Complaints](Moderation#complaints)
@@ -204,7 +204,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Rank-System">Rank System</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Rank-System">Rank System</a></summary>
 
 * [Setting it up](Rank-System#setting-it-up)
 * [What counts as active](Rank-System#what-counts-as-active)
@@ -219,7 +219,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Raid-Protection">Raid Protection</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Raid-Protection">Raid Protection</a></summary>
 
 * [Setting it up](Raid-Protection#setting-it-up)
 * [The rules](Raid-Protection#the-rules)
@@ -232,7 +232,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Tokens-and-Passwords">Tokens and Passwords</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Tokens-and-Passwords">Tokens and Passwords</a></summary>
 
 * [Privilege keys](Tokens-and-Passwords#privilege-keys)
 * [Temporary server passwords](Tokens-and-Passwords#temporary-server-passwords)
@@ -240,7 +240,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Files">Files</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Files">Files</a></summary>
 
 * [What it needs](Files#what-it-needs)
 * [Browsing](Files#browsing)
@@ -251,7 +251,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Icons">Icons</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Icons">Icons</a></summary>
 
 * [The pool](Icons#the-pool)
 * [Adding icons](Icons#adding-icons)
@@ -260,7 +260,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Bot-Flows">Bot Flows</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Bot-Flows">Bot Flows</a></summary>
 
 * [Triggers](Bot-Flows#triggers)
 * [Calling a webhook](Bot-Flows#calling-a-webhook)
@@ -291,7 +291,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Music-Bots">Music Bots</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Music-Bots">Music Bots</a></summary>
 
 * [Chat commands](Music-Bots#chat-commands)
 * [Command permissions](Music-Bots#command-permissions)
@@ -320,7 +320,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Widgets">Server Widgets</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Widgets">Server Widgets</a></summary>
 
 * [Creating one](Widgets#creating-one)
 * [Visible channels](Widgets#choosing-the-visible-channels)
@@ -336,7 +336,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-Maintenance">Server Maintenance</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Server-Maintenance">Server Maintenance</a></summary>
 
 * [Snapshots](Server-Maintenance#snapshots)
 * [Comparing a snapshot](Server-Maintenance#comparing-a-snapshot-with-the-server)
@@ -347,7 +347,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Server-Logs">Server Logs</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Server-Logs">Server Logs</a></summary>
 
 * [Reading it](Server-Logs#reading-it)
 * [Adding your own entry](Server-Logs#adding-your-own-entry)
@@ -355,7 +355,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Query-Console">Query Console</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Query-Console">Query Console</a></summary>
 
 * [Typing a command](Query-Console#typing-a-command)
 * [Completion and help](Query-Console#completion-and-help)
@@ -367,7 +367,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Connection-Journal">Connection Journal</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Connection-Journal">Connection Journal</a></summary>
 
 * [What is recorded](Connection-Journal#what-is-recorded)
 * [Reading it](Connection-Journal#reading-it)
@@ -379,7 +379,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Change-Log">Change Log</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Change-Log">Change Log</a></summary>
 
 * [What is recorded](Change-Log#what-is-recorded)
 * [Before and after](Change-Log#before-and-after)
@@ -392,7 +392,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Backups">Backups</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Backups">Backups</a></summary>
 
 * [What is in a backup](Backups#what-is-in-a-backup-and-what-is-not)
 * [The key](Backups#the-key)
@@ -412,7 +412,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Themes-and-Appearance">Themes and Appearance</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Themes-and-Appearance">Themes and Appearance</a></summary>
 
 * [Finding a page quickly](Themes-and-Appearance#finding-a-page-quickly)
 * [Installation default vs. personal](Themes-and-Appearance#installation-default-vs-personal-choice)
@@ -423,7 +423,7 @@
 **Running it**
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Administration">Administration</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Administration">Administration</a></summary>
 
 * [Settings, tab by tab](Administration#settings-tab-by-tab)
 * [Connections](Administration#connections)
@@ -434,7 +434,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Configuration">Configuration</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Configuration">Configuration</a></summary>
 
 * [The two that matter first](Configuration#the-two-that-matter-from-the-start)
 * [Backend variables](Configuration#backend)
@@ -445,7 +445,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Deployment">Deployment</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Deployment">Deployment</a></summary>
 
 * [The one thing that always bites](Deployment#the-one-thing-that-always-bites)
 * [Coolify](Deployment#coolify)
@@ -466,7 +466,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Privacy-and-Hosting">Privacy and Hosting</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Privacy-and-Hosting">Privacy and Hosting</a></summary>
 
 * [What the app loads](Privacy-and-Hosting#what-the-app-loads)
 * [What it keeps in the browser](Privacy-and-Hosting#what-the-app-keeps-in-the-browser)
@@ -480,7 +480,7 @@
 **When something is odd**
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Tips-and-Pitfalls">Tips and Pitfalls</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Tips-and-Pitfalls">Tips and Pitfalls</a></summary>
 
 * [Permissions](Tips-and-Pitfalls#permissions)
 * [Bot Flows](Tips-and-Pitfalls#bot-flows)
@@ -490,7 +490,7 @@
 </details>
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Troubleshooting">Troubleshooting</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Troubleshooting">Troubleshooting</a></summary>
 
 * [Start here: debug logging](Troubleshooting#start-here-turn-on-debug-logging)
 * [Connection won't establish](Troubleshooting#the-connection-wont-establish)
@@ -510,7 +510,7 @@
 **Contributing**
 
 <details>
-<summary><a href="/DomeNinchen/ts6forkmanager/wiki/Development">Development</a></summary>
+<summary><a href="/DomeNinchen/ts6-orbit/wiki/Development">Development</a></summary>
 
 * [Architecture](Development#architecture)
 * [Tech stack](Development#tech-stack)
@@ -521,5 +521,5 @@
 
 ---
 
-[Repository](https://github.com/DomeNinchen/ts6forkmanager) ·
-[Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md)
+[Repository](https://github.com/DomeNinchen/ts6-orbit) ·
+[Changelog](https://github.com/DomeNinchen/ts6-orbit/blob/main/CHANGELOG.md)

@@ -86,11 +86,11 @@ The Docker images apply pending migrations on startup by themselves, with a back
 
 ## How changes are documented
 
-Every user-visible change is recorded in the [Changelog](https://github.com/DomeNinchen/ts6forkmanager/blob/main/CHANGELOG.md), in the order it shipped, usually including the reasoning behind it and anything that was ruled out along the way. It is the best starting point for understanding *why* something is built the way it is — several entries document TeamSpeak server behaviour that is either undocumented or documented incorrectly elsewhere.
+Every user-visible change is recorded in the [Changelog](https://github.com/DomeNinchen/ts6-orbit/blob/main/CHANGELOG.md), in the order it shipped, usually including the reasoning behind it and anything that was ruled out along the way. It is the best starting point for understanding *why* something is built the way it is — several entries document TeamSpeak server behaviour that is either undocumented or documented incorrectly elsewhere.
 
 Backend, frontend and sidecar each carry their own independent version number, bumped whenever that component changes.
 
-Each finished month of the changelog is also published as a [GitHub release](https://github.com/DomeNinchen/ts6forkmanager/releases) on the 1st of the next, tagged `vYYYY.MM` at the last commit on `main` in that month. `.github/workflows/release.yml` does this with `.github/scripts/monthly-release.sh`; a month that already has a release is skipped, and *Run workflow* with an empty month catches up any that are missing. A month whose last commit has older workflow files than `main` can only be tagged with the optional `RELEASE_TOKEN` secret described in `release.yml`.
+Each finished month of the changelog is also published as a [GitHub release](https://github.com/DomeNinchen/ts6-orbit/releases) on the 1st of the next, tagged `vYYYY.MM` at the last commit on `main` in that month. `.github/workflows/release.yml` does this with `.github/scripts/monthly-release.sh`; a month that already has a release is skipped, and *Run workflow* with an empty month catches up any that are missing. A month whose last commit has older workflow files than `main` can only be tagged with the optional `RELEASE_TOKEN` secret described in `release.yml`.
 
 ***
-v0.7, last edited 23.11.2026
+v0.8, last edited 19.12.2026
