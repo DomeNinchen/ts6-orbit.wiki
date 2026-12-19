@@ -90,6 +90,7 @@ The app cannot see, and this page cannot cover, what sits around it. Things wort
 * **Backups.** `data/` holds every setting, user and connection, with credentials encrypted. See [Deployment → What to back up](Deployment#what-to-back-up).
 * **A public self-service portal.** If you switch the [self-service portal](Self-Service-Portal) on, ordinary TeamSpeak users visit pages of your installation. Its sign-in page states briefly what is sent and kept; your own privacy policy and legal notice can be linked at the foot of every portal page from the portal's admin page. Writing those is up to you.
 * **The Telegram bot.** If you switch the [Telegram Bot](Telegram-Bot) on, what users do through it (nicknames, channel names, message texts) goes through Telegram and stays in their chat history there. The manager keeps only the link to each Telegram account (user ID, name, username).
+* **Bot flows that call other services.** A flow's HTTP Request node sends what you put into it to the address you name. The **Anti-VPN** template ([Bot Flows](Bot-Flows#the-template-gallery)) sends the IP address of every client that connects to your TeamSpeak server to the VPN detection service you choose. What that service keeps, for how long and where, is in its own privacy policy: [vpnapi.io](https://vpnapi.io/privacy-policy), [VPNDetection](https://vpndetection.io/privacy), [proxycheck.io](https://proxycheck.io/privacy/). The template asks proxycheck.io not to store the lookup.
 
 ## Third-party licenses
 
@@ -100,4 +101,4 @@ The software and data the app is built from (JavaScript packages, the sidecar's 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.21, last edited 19.12.2026
+v0.22, last edited 19.12.2026
