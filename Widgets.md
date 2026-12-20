@@ -29,7 +29,7 @@ Spacer channels look in every widget — the live page, the public server page a
 
 ## The public server page
 
-The display *Public server page* turns a widget into a page of its own for your community: a navigation bar with the server name, the full channel tree in the middle and a box with the server address, the online count and a **Join server** button. It works on phones as well (the box moves above the tree).
+The display *Public server page* turns a widget into a page of its own for your community: a navigation bar with the server name, the full channel tree in the middle and a box with the server address, the online count and a **Join server** button. At the bottom it carries the TS6 Orbit logo and tagline *Beyond Server Management*, with a small logo at the end of the navigation bar; both link to the project on GitHub, and the logo comes from the manager itself, nothing from other sites. It works on phones as well (the box moves above the tree).
 
 * **Join links.** Every channel is a `ts3server://` link that opens TeamSpeak and joins that channel. Password-protected channels show a lock and no link, and a channel the visitor may not join sends TeamSpeak to the default channel instead. TeamSpeak ignores such links when it is already connected to that server, which the page also tells the visitor. If visitors reach your server under a different name than the manager does (the manager often uses an internal address), enter that name in **Public address for join links**; empty uses the address of the server connection.
 * **Users.** Pointing at a user (or tapping on a phone) shows a small card with nickname, status (online, away, idle, muted) and the icons of their server groups, with the group name on hover. The tree marks the status the way the dashboard's channel tree does: a moon for away, a crossed-out microphone for a muted microphone, and a clock with a dimmed name for someone idle, meaning no input for 5 minutes (the dashboard's default limit). The page only shows *that* someone is idle, never for how long, and never the away message. Nothing else about a client is sent to the page. The page reads the server every 45 seconds, so a status change can take up to about a minute and a half to show. The group icons are read from the TeamSpeak server over the connection's SSH access, so a connection without SSH shows the page without icons.
@@ -124,4 +124,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.12, last edited 20.12.2026
+v0.13, last edited 20.12.2026
