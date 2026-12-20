@@ -25,7 +25,7 @@ With *Selected channels* the dialog lists the channel tree with a tick box per c
 
 ## Spacer channels
 
-Spacer channels look in every widget — the live page, the public server page and both images — the way the TeamSpeak 6 client shows them: a separator line, an empty row, or text that is aligned or repeated across the row, depending on the name. Only permanent channels at the top level count as spacers, as in the client; anywhere else such a name is an ordinary channel.
+Spacer channels look in every widget — the live page, the public server page and both images — the way the TeamSpeak 6 client shows them: a separator line, an empty row, or text that is aligned or repeated across the row, depending on the name. Only permanent channels at the top level count as spacers, as in the client; anywhere else such a name is an ordinary channel. Sub-channels of a spacer, and users sitting directly in it, are listed one level below it (always expanded); the channel selection applies to them like to any other channel, so a hidden sub-channel stays hidden. The **Channels** page in the manager shows spacers the same way and keeps their edit, delete and drag actions.
 
 ## The public server page
 
@@ -124,4 +124,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.11, last edited 19.12.2026
+v0.12, last edited 20.12.2026
