@@ -16,6 +16,8 @@ The layout decides how the interface is arranged and set; colours come from the 
 
 Petrol and Chalk were made for Lounge but work with both layouts, as do all the other themes. Switching the layout keeps the page you are on.
 
+**Accent in the Cockpit sidebar:** the section headings of the sidebar (Overview, Management, ...) show in the accent colour, a little softer than the active page. With Chalk, whose sidebar is dark, the sidebar uses lighter tones of the accent so headings and the active page stay readable.
+
 **Red accent:** with red as the accent, delete buttons, delete icons and error colours turn orange, so a delete action never looks like a main action.
 
 ## Finding a page quickly
@@ -51,4 +53,4 @@ The interface is available in **English, German, French, Polish, Russian, Simpli
 TeamSpeak's own error messages that appear in the interface are translated where the app has a translation for them; the text of anything that TeamSpeak sends as free text (a channel name, a server log line) is shown as it arrived.
 
 ***
-v0.16, last edited 21.12.2026
+v0.17, last edited 21.12.2026
