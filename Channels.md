@@ -33,7 +33,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 
 ## Editing one channel
 
-The pencil on a row opens a dialog with four tabs. It loads the channel's settings fresh from the server every time it opens, so what you see is what the server has.
+The pencil on a row, or **Edit Selected** with exactly one channel ticked, opens a dialog with four tabs. It loads the channel's settings fresh from the server every time it opens, so what you see is what the server has.
 
 | Tab | What's in it |
 |---|---|
@@ -66,7 +66,7 @@ These are ordinary channel permissions: they also appear on the *Channel* layer 
 
 ## Editing several channels at once
 
-Tick the boxes in front of the channels and press **Edit Selected**. You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. With the **permissions.edit** right the dialog also has the [extra channel permissions](#extra-channel-permissions); filled fields there are written to every ticked channel even if no other field is ticked. If some channels refuse, a window lists them with the reason.
+Tick the boxes in front of two or more channels and press **Edit Selected**. (With a single ticked channel the button opens its [full edit dialog](#editing-one-channel) instead, and the channel stays ticked after saving.) You choose which of **codec, codec quality, needed talk power and permanent** to apply — only the ticked fields are written, everything else on each channel stays as it is. With the **permissions.edit** right the dialog also has the [extra channel permissions](#extra-channel-permissions); filled fields there are written to every ticked channel even if no other field is ticked. If some channels refuse, a window lists them with the reason.
 
 ## Channel icons
 
@@ -95,4 +95,4 @@ The delete button asks for confirmation. Before the channel goes, the manager ta
 **Several channels at once:** tick them and press **Delete Selected**. The confirmation lists the channels that will go; their sub-channels go with them, so a ticked sub-channel of a ticked channel is not listed separately. One backup is taken first, and the notice offers the same way back. If some channels cannot be deleted, a window lists them with the reason. Deleting needs the **channels.delete** right.
 
 ***
-v0.10, last edited 12.12.2026
+v0.11, last edited 22.12.2026
