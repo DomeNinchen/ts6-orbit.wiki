@@ -85,7 +85,15 @@ There's also a live embed (an `<iframe>` snippet the manager gives you) for a se
 
 Because the token grants public read access, treat it like a shared link: regenerating or deleting the widget invalidates the old URL. Widget responses are briefly cached, so a change on your server shows up within a short delay rather than instantly.
 
+## Switching a widget off for a while
+
+Each widget in the list has a switch next to **Delete**. Switching it off takes the widget offline without deleting it: the live page, the readable address, the JSON, both images and the group icons answer as if the widget did not exist, so visitors cannot tell a switched-off widget from one that was never there. Images embedded in a forum or on a website stay empty for that time.
+
+The widget stays in the list, greyed out and marked **Disabled**, and keeps its settings, its token and its readable address; you can go on editing it. Switching it on again brings everything back under the same addresses. The change takes effect on the server right away; a browser that had the widget open just before can show the old state for up to 45 seconds.
+
 ## If the embedded widget stays blank
+
+First check in the widget list that the widget is not [switched off](#switching-a-widget-off-for-a-while).
 
 The live widget page (`/widget/<token>`) and the public server page (also under `/s/<name>`) are the only pages of the app that other sites may put in an iframe. Every other page refuses to be framed from another site, on purpose.
 
@@ -124,4 +132,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.13, last edited 20.12.2026
+v0.14, last edited 22.12.2026

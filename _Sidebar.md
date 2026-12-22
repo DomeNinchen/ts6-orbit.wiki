@@ -329,6 +329,7 @@
 * [Start page of a domain](Widgets#making-a-page-the-start-page-of-a-domain)
 * [Rules and FAQ](Widgets#rules-and-faq)
 * [Embedding and the token](Widgets#how-its-embedded--and-the-token)
+* [Switching a widget off](Widgets#switching-a-widget-off-for-a-while)
 * [Embedded widget stays blank](Widgets#if-the-embedded-widget-stays-blank)
 * [Image stays blank](Widgets#if-an-svg-or-png-image-stays-blank-on-another-site)
 * [What it exposes](Widgets#what-it-does-and-doesnt-expose)
