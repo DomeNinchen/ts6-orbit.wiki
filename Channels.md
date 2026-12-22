@@ -12,7 +12,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 ## Clients in the tree
 
 - **Status icon** in front of the name: active, **away** (pointing at it shows the away message) or **idle**. Small extra icons follow the name for a muted microphone, muted speakers and a client that is recording. Query connections (this app's own among them) keep a terminal icon and a **Query** badge. Every icon explains itself when you point at it.
-- **When a client counts as idle** is your own setting: **Idle after** in the tree's header (default 5 minutes). It follows your account, so other users keep theirs. It goes by TeamSpeak's own idle time, which only knows that the client has not done anything - it is not a measure of whether the person is there.
+- **When a client counts as idle** is your own setting: **Idle after** in the tree's header (default 5 minutes). It follows your account, so other users keep theirs, and it also applies to the dashboard's [Online by group](Dashboard#online-by-group) tile. It goes by TeamSpeak's own idle time, which only knows that the client has not done anything - it is not a measure of whether the person is there.
 - **Recording** is what the client itself reports to TeamSpeak. A recorder outside the TeamSpeak client (screen or audio capture) is not visible.
 - **Server group icons** follow the name, in the order the server sorts its groups. Groups without an icon show nothing, and so do the TeamSpeak client's built-in icons (they are not files on the server). At most five are shown; the rest fold into **+N**, which lists all of them when you point at it or reach it with the keyboard.
 - Group icons need the right to see the server group list (**groups.view**); without it the tree shows the status icons only. Each icon is fetched once per page visit no matter how many clients share it.
@@ -95,4 +95,4 @@ The delete button asks for confirmation. Before the channel goes, the manager ta
 **Several channels at once:** tick them and press **Delete Selected**. The confirmation lists the channels that will go; their sub-channels go with them, so a ticked sub-channel of a ticked channel is not listed separately. One backup is taken first, and the notice offers the same way back. If some channels cannot be deleted, a window lists them with the reason. Deleting needs the **channels.delete** right.
 
 ***
-v0.11, last edited 22.12.2026
+v0.12, last edited 22.12.2026
