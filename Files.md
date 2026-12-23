@@ -13,12 +13,12 @@ TeamSpeak's WebQuery has no file-transfer commands, so this page works over two 
 
 Pick a channel in the list on the left; its files appear on the right. Folders are listed first, then files alphabetically, with their size and the time they were last modified. The path above the list is clickable (`/` is the top of the channel's area), the arrow goes one level up, and the counter shows how many items the folder holds. The listing is always fetched fresh, so an upload that finished while you were on another page shows up when you come back.
 
-Point at a row and its buttons appear:
+Point at a row, or reach it with the keyboard, and its buttons appear; on a touch screen they are always there:
 
 | Button | What it does |
 |---|---|
 | **Preview** (eye) | Shows a picture in a window; only on pictures, see below. |
-| **Make channel banner** | Only on pictures: sets the picture as the banner of this channel, see [below](#the-channels-banner). |
+| **Make channel banner** | Only on pictures: sets the picture as the banner of this channel, see [below](#the-channels-banner). On the picture that is the banner already it reads **Remove channel banner**. |
 | **Download** | Starts a download in your browser. On a folder it reads **Download as ZIP**. |
 | **Move to another channel** | Files only. Pick the target channel; the file is moved on the TeamSpeak server itself, its bytes never pass through the manager. |
 | **Delete** | After a confirmation. A folder is deleted **with everything in it**, and there is no undo. |
@@ -53,9 +53,10 @@ The eye button, or a click on the picture's name, opens it in a window; the **ar
 **Make channel banner** sets a picture as the banner of the channel it is stored in: one click, and TeamSpeak 6 clients show it behind the channel's name. The picture stays on your TeamSpeak server, so no image host is needed. The [live widget and the public server page](Widgets#channel-banners) show it too. The button is there for the picture types the preview knows (PNG, JPEG, GIF, BMP, WebP), in folders too.
 
 * **The current banner is marked** in the list, and so is the folder it is in. The mark is read from the server, so a banner set in the TeamSpeak client shows up as well.
+* **Remove channel banner** takes the banner off the channel again. It stands in place of *Make channel banner* on the picture that is the current banner, works without a question, and leaves the picture where it is, so you can set it again at any time. If somebody has given the channel another banner in the meantime, that one stays and the page says so. A banner that is not a file of this channel, a web address for example, is removed by emptying the banner address in the channel's edit dialog.
 * **If the banner's file leaves the channel**, because you delete it or move it to another channel, the page warns you first and then clears the channel's banner. That also goes for deleting a folder with the banner in it. Files moved or deleted in the TeamSpeak client are not noticed.
 * **If the channel already has a banner from elsewhere**, a web address for example, the page shows that address and asks before it replaces it.
-* **Permissions:** setting a banner needs **channels.edit** on top of **files.manage**.
+* **Permissions:** setting or removing a banner needs **channels.edit** on top of **files.manage**.
 * **Channels with a password:** what counts is where the picture is stored, because the client has to load it from there. If it is stored in a channel with a password, guests do not see the banner, while server admins do. If it is stored in a channel without a password, everyone sees it, also as the banner of a channel that has one; the button always uses the channel the picture is in, so for that you enter the picture's address in the channel's settings yourself. To check what guests see, use a picture the client has not shown before and an identity without admin rights: a client keeps showing a banner it has loaded once.
 
 ## When it doesn't work
@@ -65,4 +66,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.5, last edited 23.12.2026
+v0.6, last edited 23.12.2026
