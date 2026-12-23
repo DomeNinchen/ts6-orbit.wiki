@@ -16,6 +16,17 @@ The dashboard is made of eleven **tiles**, and every user can arrange them for t
 
 Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
 
+## All servers at a glance
+
+The server selector's first entry on this page, **All servers**, shows every virtual server you may use, on every connection, side by side. Each gets a small panel with its status, online users and slots, channels, uptime, ping and server version, refreshed every 10 seconds.
+
+- **Click a server's name** to open its own dashboard with all its tiles. The selector then stands on that server.
+- **Servers that are offline come last**, with the reason instead of figures; see [Online or offline](#online-or-offline). They return to their place by themselves.
+- **Every connection is asked on its own.** A slow or unreachable TeamSpeak server keeps only its own panel waiting, never the others.
+- **You only see servers you were given access to**, the same ones the selector lists. Connections without WebQuery access have no figures and so no panel.
+- The [online-count filter](#who-counts-as-online) of each server applies here too.
+- **The choice is remembered.** Pages that need a single server keep using the last one you selected, and back on the dashboard **All servers** is still on until you pick a server there.
+
 ## Online or offline
 
 Next to the server's name the dashboard shows whether the server is **Online** or **Offline**; the **Server monitoring** tile shows the name and the status as well. It is checked every 10 seconds together with the figures.
@@ -107,11 +118,11 @@ By default it times a connection to the same host the manager already uses to re
 
 ## Statistics vs. the Dashboard
 
-There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *one virtual server* — the one you've selected. Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth, ping and connection quality described [above](#history-over-days-and-weeks).
+There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *virtual servers* — the one you've selected, or each of yours with [All servers](#all-servers-at-a-glance). Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth, ping and connection quality described [above](#history-over-days-and-weeks).
 
 ## Prometheus and other monitoring tools
 
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.15, last edited 23.12.2026
+v0.16, last edited 23.12.2026
