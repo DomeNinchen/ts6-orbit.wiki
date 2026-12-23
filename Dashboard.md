@@ -4,10 +4,10 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 ## What it shows
 
-The dashboard is made of ten **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
+The dashboard is made of eleven **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
-- **Online users** against the server's slot limit, **channels** and **uptime** — the same figures `serverinfo` reports, refreshed every 10 seconds. The server's name, version and platform sit in the header above the tiles. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online).
-- **Ping** — see [what "ping" actually measures](#what-ping-actually-measures) below; it's real network reachability, not the number TeamSpeak calls "ping".
+- **Server monitoring** — the server at a glance in one card: online users against the slot limit, server version, platform, channels, uptime, and the **ping** with its target and a chart of [the last 20 minutes](#the-20-minute-history). The figures are the ones `serverinfo` reports, refreshed every 10 seconds. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online); for the ping see [what "ping" actually measures](#what-ping-actually-measures), it's real network reachability, not the number TeamSpeak calls "ping".
+- **Online users**, **Channels**, **Uptime** and **Ping** — the same figures as four single tiles. They start switched off because the server monitoring tile already shows them; switch them on under **Customise** if you prefer them.
 - **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
 - **Server capacity**, and the **bot flows** of this server (that tile only appears when the server has any).
@@ -22,13 +22,13 @@ Admins also have an **Embed widgets** button in the header. It manages the embed
 
 - **change its place** — drag it by its handle (mouse or touch) or use the arrow buttons. It works from the keyboard too: focus the handle, press space or enter to pick the tile up, move it with the arrow keys, drop it with space or enter, or cancel with escape;
 - **show or hide it** with the eye button;
-- **set its width** to a third, two thirds or the whole row. On a narrow screen such as a phone every tile takes the whole width anyway, in the same order.
+- **set its width** to a third, two thirds or the whole row (**Server monitoring** needs at least two thirds). On a narrow screen such as a phone every tile takes the whole width anyway, in the same order.
 
 Nothing changes until you press **Save**; **Cancel** throws the changes away. **Reset** puts the built-in layout back into the customise mode, and saving that removes your own layout, so from then on you simply follow the default again.
 
-The layout belongs to your **user account**, not to the browser: it is the same on every device you sign in with, it survives clearing the browser's data, and every user has their own. It is one layout for all servers, not one per server. Every role can arrange its own dashboard — it only decides which tiles that user sees and where, never what a role is allowed to see. A tile that a later version adds shows up at the end of a saved layout, visible, so it doesn't go unnoticed; hide it if you don't want it.
+The layout belongs to your **user account**, not to the browser: it is the same on every device you sign in with, it survives clearing the browser's data, and every user has their own. It is one layout for all servers, not one per server. Every role can arrange its own dashboard — it only decides which tiles that user sees and where, never what a role is allowed to see. A tile that a later version adds shows up at the end of a saved layout, usually visible, so it doesn't go unnoticed; hide it if you don't want it.
 
-In the **Lounge** layout (see [Themes and Appearance](Themes-and-Appearance#layouts)) the dashboard opens with a sentence that already says the online users, uptime, channels and ping, so the four tiles with those numbers are not shown there. The customise mode marks them with *In the sentence* and locks their show/hide button; in the **Cockpit** layout they behave as described above.
+In the **Lounge** layout (see [Themes and Appearance](Themes-and-Appearance#layouts)) the dashboard opens with a sentence that already says the online users, uptime, channels and ping, so the four tiles with those numbers are not shown there. The customise mode marks them with *In the sentence* and locks their show/hide button; in the **Cockpit** layout they behave as described above. For the same reason **Server monitoring** starts switched off in Lounge, but you can switch it on there. A saved layout applies in both.
 
 ## Height of a tile
 
@@ -47,7 +47,7 @@ By default the online-users number counts every connected client except ServerQu
 - **server groups** — clients in any of the ticked groups are not counted (handy for a bot or AFK group);
 - **this manager's music bots** — a switch that leaves them out without needing a group for them.
 
-The choice applies to the **Online users** tile and the Lounge sentence, for every user, on that virtual server. **Server capacity** keeps counting every connected client, because they occupy a slot either way, and the [history](#history-over-days-and-weeks) is not filtered. The public [widgets](Widgets#who-counts-as-online) have a separate setting of their own.
+The choice applies to the **Server monitoring** and **Online users** tiles and the Lounge sentence, for every user, on that virtual server. **Server capacity** keeps counting every connected client, because they occupy a slot either way, and the [history](#history-over-days-and-weeks) is not filtered. The public [widgets](Widgets#who-counts-as-online) have a separate setting of their own.
 
 ## Online by group
 
@@ -62,7 +62,7 @@ An icon in front of each name shows the same status as the [channel tree](Channe
 
 ## The 20-minute history
 
-The bandwidth chart and the small ping graph always show the **last 20 minutes the moment you open the page** — they don't start empty and fill in while you watch.
+The bandwidth and ping charts always show the **last 20 minutes the moment you open the page** — they don't start empty and fill in while you watch. Point at the ping chart to see the exact value and time of each measurement; one that got no answer is a gap in the line, marked `timeout`, not a 0.
 
 That's because the backend measures every *running* virtual server continuously, on its own, from the moment it starts — whether or not anyone has a dashboard open. It takes a sample every 30 seconds, re-checks every couple of minutes which virtual servers are actually online (so one you start later is picked up without restarting the backend), and stores the samples in its database. Because they're in the database and not just in memory, the history is still there right after a backend restart or a deployment, instead of being wiped every time the container restarts.
 
@@ -101,4 +101,4 @@ There's a separate **Statistics** page, and it answers a different question. The
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.13, last edited 23.12.2026
+v0.14, last edited 23.12.2026
