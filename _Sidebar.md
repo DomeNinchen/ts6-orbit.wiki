@@ -73,6 +73,7 @@
 * [The 20-minute history](Dashboard#the-20-minute-history)
 * [What "ping" measures](Dashboard#what-ping-actually-measures)
 * [Statistics vs. the Dashboard](Dashboard#statistics-vs-the-dashboard)
+* [All servers on the Statistics page](Dashboard#all-servers-on-the-statistics-page)
 * [Prometheus and monitoring tools](Dashboard#prometheus-and-other-monitoring-tools)
 
 </details>

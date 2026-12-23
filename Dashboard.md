@@ -120,9 +120,18 @@ By default it times a connection to the same host the manager already uses to re
 
 There's a separate **Statistics** page, and it answers a different question. The Dashboard is about *virtual servers* — the one you've selected, or each of yours with [All servers](#all-servers-at-a-glance). Statistics is **instance-wide**: how many virtual servers are online out of the total, combined users and channels across all of them, the instance uptime, and current bandwidth for the whole instance. Use the Dashboard for day-to-day watching of a server, Statistics for the health of the whole TeamSpeak instance at once. Statistics also has the **History** tab, the long-term view of a server's user count, bandwidth, ping and connection quality described [above](#history-over-days-and-weeks).
 
+### All servers on the Statistics page
+
+With **All servers** in the selector the Statistics page shows every server below the other, each in a frame with its name and [status](#online-or-offline):
+
+- **Overview** has one frame per *connection*, because its figures describe the whole TeamSpeak instance.
+- **Virtual Servers** and **History** have one frame per virtual server. Under History you choose the figure, the range and the time zone once, and it applies to all charts, which makes servers easy to compare.
+- **Click a name** to open that server alone; you stay on the same tab.
+- **Servers that are offline come last.** Their recorded history is still shown, since it comes from the manager's own database. Only a connection that hasn't answered since you opened the page shows just the notice.
+
 ## Prometheus and other monitoring tools
 
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.16, last edited 23.12.2026
+v0.17, last edited 23.12.2026
