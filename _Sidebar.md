@@ -327,7 +327,7 @@
 * [Spacer channels](Widgets#spacer-channels)
 * [Public server page](Widgets#the-public-server-page)
 * [Start page of a domain](Widgets#making-a-page-the-start-page-of-a-domain)
-* [Rules and FAQ](Widgets#rules-and-faq)
+* [About us, rules and FAQ](Widgets#about-us-rules-and-faq)
 * [Embedding and the token](Widgets#how-its-embedded--and-the-token)
 * [Switching a widget off](Widgets#switching-a-widget-off-for-a-while)
 * [Embedded widget stays blank](Widgets#if-the-embedded-widget-stays-blank)
