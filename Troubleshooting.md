@@ -43,7 +43,7 @@ The WebQuery causes it tells apart:
 
 These are the two things that need **SSH ServerQuery**, not just WebQuery ([why](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it)). A cron- or webhook-triggered flow that works while an event-triggered one doesn't is the giveaway that SSH is the problem.
 
-- **`ECONNREFUSED` on the SSH port.** SSH ServerQuery isn't enabled on the TeamSpeak server, or the port is wrong (defaults to `10022`).
+- **`ECONNREFUSED` on the SSH port.** SSH ServerQuery isn't enabled on the TeamSpeak server, or the port is wrong (defaults to `10022`). It also shows up for a moment when the backend starts before the TeamSpeak server: the manager then tries again by itself, with a pause that grows up to 30 seconds. Before backend 4.12.1 it did not when the very first attempt failed, and the backend had to be restarted.
 - **"All configured authentication methods failed".** The SSH username or password is wrong. Note these are the **ServerQuery** login credentials, which are separate from the WebQuery API key — having a working WebQuery connection tells you nothing about whether SSH will authenticate.
 - **"The server closed the connection before the login".** Two things look the same here: the SSH port points at something that is not SSH query (often the WebQuery port), or TeamSpeak is blocking the manager's address after failed logins. From an address that is not on the query allowlist, TeamSpeak 6 blocks SSH query after the second failed login for roughly ten minutes, and during that time the right password is refused too. Check the port first; if it is right, wait for the block to end.
 - **It worked, then stopped, and now even correct credentials fail.** Repeated failed ServerQuery logins can trip the **TeamSpeak server's own query ban**, and a few more of them can get the address banned for WebQuery as well ("you are banned"), even an address on the allowlist. The manager tries a refused SSH login only once: none of its parts (event sessions, the Connection Journal, the console, the test) logs in with the same credentials again until they are changed or the backend restarts, and the report then says the refusal is remembered. So fix the credentials, clear a ban on the server if there is one, and save the connection. This is a server-side protection, not something this app can override.
@@ -255,4 +255,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.52, last edited 16.12.2026
+v1.53, last edited 23.12.2026
