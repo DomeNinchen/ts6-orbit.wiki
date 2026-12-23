@@ -11,6 +11,7 @@ In the widget manager, **Create** and set:
 - **Theme** — a visual style for the rendered banner.
 - **Show Channel Tree** / **Show Clients** — what the widget includes.
 - **Hide Empty Channels** and **Max Channel Depth** — trim a large tree down to something that fits in a banner (the public page always shows the full depth).
+- **Show Channel Banners** — the banners of the channels, see [below](#channel-banners); on by default.
 - **Display** — *Simple widget* (the banner) or *Public server page*.
 - **Visible channels** — *All channels*, or only the ticked ones (see [below](#choosing-the-visible-channels)).
 - **Public address for join links** — optional; see [below](#the-public-server-page).
@@ -27,11 +28,24 @@ With *Selected channels* the dialog lists the channel tree with a tick box per c
 
 Spacer channels look in every widget — the live page, the public server page and both images — the way the TeamSpeak 6 client shows them: a separator line, an empty row, or text that is aligned or repeated across the row, depending on the name. Only permanent channels at the top level count as spacers, as in the client; anywhere else such a name is an ordinary channel. Sub-channels of a spacer, and users sitting directly in it, are listed one level below it (always expanded); the channel selection applies to them like to any other channel, so a hidden sub-channel stays hidden. The **Channels** page in the manager shows spacers the same way and keeps their edit, delete and drag actions.
 
+## Channel banners
+
+The live widget and the public server page show the banner of a channel as a strip behind its name, the way the TeamSpeak 6 client does in its channel tree; on the public page the channel's card also shows the whole picture. The SVG and PNG images never contain banners. **Show Channel Banners** in the widget dialog switches them off for one widget.
+
+A banner shows when all of this is true:
+
+* **The picture is stored on the TeamSpeak server**, in the files of any channel, and the channel's banner points to it. The easiest way is **Make channel banner** on the [Files](Files) page. A banner with a web address is not shown.
+* **A guest could see it in TeamSpeak too.** A picture stored in a channel with a password is left out, and so is one in a channel that needs more file download power than the server's default group has. To show it, store it in an open channel; a password channel itself can carry a banner that is stored elsewhere.
+* **It is an image** (PNG, JPEG, GIF, WebP or SVG) **of at most 2 MB.** Bigger pictures are not scaled down, they are left out.
+* **The connection has SSH access**, which the manager needs to read files, as for the group icons.
+
+Visitors get the pictures from the manager, never from another address. The manager keeps a picture for some minutes, so a file replaced under the same name can take up to about a quarter of an hour to change; a banner that points to a new file changes with the next refresh. On a page with many different banners they appear one after another at the first visit.
+
 ## The public server page
 
 The display *Public server page* turns a widget into a page of its own for your community: a navigation bar with the server name, the full channel tree in the middle and a box with the server address, the online count and a **Join server** button. At the bottom it carries the TS6 Orbit logo and tagline *Beyond Server Management*, with a small logo at the end of the navigation bar; both link to the project on GitHub, and the logo comes from the manager itself, nothing from other sites. It works on phones as well (the box moves above the tree).
 
-* **Join links.** Every channel is a `ts3server://` link that opens TeamSpeak and joins that channel. Password-protected channels show a lock and no link, and a channel the visitor may not join sends TeamSpeak to the default channel instead. TeamSpeak ignores such links when it is already connected to that server, which the page also tells the visitor. If visitors reach your server under a different name than the manager does (the manager often uses an internal address), enter that name in **Public address for join links**; empty uses the address of the server connection.
+* **Join links.** A click, tap or Enter on a channel opens its card with the [banner](#channel-banners), if it has one, and a button with a `ts3server://` link that opens TeamSpeak and joins that channel. Password-protected channels show a lock and no link, and a channel the visitor may not join sends TeamSpeak to the default channel instead. TeamSpeak ignores such links when it is already connected to that server, which the page also tells the visitor. If visitors reach your server under a different name than the manager does (the manager often uses an internal address), enter that name in **Public address for join links**; empty uses the address of the server connection.
 * **Users.** Pointing at a user (or tapping on a phone) shows a small card with nickname, status (online, away, idle, muted) and the icons of their server groups, with the group name on hover. The tree marks the status the way the dashboard's channel tree does: a moon for away, a crossed-out microphone for a muted microphone, and a clock with a dimmed name for someone idle, meaning no input for 5 minutes (the dashboard's default limit). The page only shows *that* someone is idle, never for how long, and never the away message. Nothing else about a client is sent to the page. The page reads the server every 45 seconds, so a status change can take up to about a minute and a half to show. The group icons are read from the TeamSpeak server over the connection's SSH access, so a connection without SSH shows the page without icons.
 * **Addresses.** The page is reachable under its token link `/widget/<token>`, and optionally under a readable address `/s/<name>`: 3 to 40 characters, lowercase letters, digits and `-`, and each name only once. The readable address only answers while the widget is set to *Public server page*.
 * **Language and look.** The page follows the visitor's browser language and the widget's **Theme**, and refreshes on its own every 45 seconds.
@@ -87,7 +101,7 @@ Because the token grants public read access, treat it like a shared link: regene
 
 ## Switching a widget off for a while
 
-Each widget in the list has a switch next to **Delete**. Switching it off takes the widget offline without deleting it: the live page, the readable address, the JSON, both images and the group icons answer as if the widget did not exist, so visitors cannot tell a switched-off widget from one that was never there. Images embedded in a forum or on a website stay empty for that time.
+Each widget in the list has a switch next to **Delete**. Switching it off takes the widget offline without deleting it: the live page, the readable address, the JSON, both images, the group icons and the channel banners answer as if the widget did not exist, so visitors cannot tell a switched-off widget from one that was never there. Images embedded in a forum or on a website stay empty for that time.
 
 The widget stays in the list, greyed out and marked **Disabled**, and keeps its settings, its token and its readable address; you can go on editing it. Switching it on again brings everything back under the same addresses. The change takes effect on the server right away; a browser that had the widget open just before can show the old state for up to 45 seconds.
 
@@ -132,4 +146,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.15, last edited 23.12.2026
+v0.16, last edited 23.12.2026

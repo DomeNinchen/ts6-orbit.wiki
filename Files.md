@@ -50,7 +50,7 @@ The eye button, or a click on the picture's name, opens it in a window; the **ar
 
 ## The channel's banner
 
-**Make channel banner** sets a picture as the banner of the channel it is stored in: one click, and TeamSpeak 6 clients show it behind the channel's name. The picture stays on your TeamSpeak server, so no image host is needed. The button is there for the picture types the preview knows (PNG, JPEG, GIF, BMP, WebP), in folders too.
+**Make channel banner** sets a picture as the banner of the channel it is stored in: one click, and TeamSpeak 6 clients show it behind the channel's name. The picture stays on your TeamSpeak server, so no image host is needed. The [live widget and the public server page](Widgets#channel-banners) show it too. The button is there for the picture types the preview knows (PNG, JPEG, GIF, BMP, WebP), in folders too.
 
 * **The current banner is marked** in the list, and so is the folder it is in. The mark is read from the server, so a banner set in the TeamSpeak client shows up as well.
 * **If the banner's file leaves the channel**, because you delete it or move it to another channel, the page warns you first and then clears the channel's banner. That also goes for deleting a folder with the banner in it. Files moved or deleted in the TeamSpeak client are not noticed.
@@ -65,4 +65,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.4, last edited 23.12.2026
+v0.5, last edited 23.12.2026
