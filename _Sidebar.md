@@ -65,6 +65,7 @@
 <summary><a href="/DomeNinchen/ts6-orbit/wiki/Dashboard">Dashboard</a></summary>
 
 * [What it shows](Dashboard#what-it-shows)
+* [Online or offline](Dashboard#online-or-offline)
 * [Arranging the tiles](Dashboard#arranging-the-tiles)
 * [Height of a tile](Dashboard#height-of-a-tile)
 * [Online by group](Dashboard#online-by-group)

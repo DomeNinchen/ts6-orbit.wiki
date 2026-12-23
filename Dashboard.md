@@ -6,7 +6,7 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 The dashboard is made of eleven **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
-- **Server monitoring** — the server at a glance in one card: online users against the slot limit, server version, platform, channels, uptime, and the **ping** with its target and a chart of [the last 20 minutes](#the-20-minute-history). The figures are the ones `serverinfo` reports, refreshed every 10 seconds. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online); for the ping see [what "ping" actually measures](#what-ping-actually-measures), it's real network reachability, not the number TeamSpeak calls "ping".
+- **Server monitoring** — the server at a glance in one card: its name with the [status](#online-or-offline), online users against the slot limit, server version, platform, channels, uptime, and the **ping** with its target and a chart of [the last 20 minutes](#the-20-minute-history). The figures are the ones `serverinfo` reports, refreshed every 10 seconds. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online); for the ping see [what "ping" actually measures](#what-ping-actually-measures), it's real network reachability, not the number TeamSpeak calls "ping".
 - **Online users**, **Channels**, **Uptime** and **Ping** — the same figures as four single tiles. They start switched off because the server monitoring tile already shows them; switch them on under **Customise** if you prefer them.
 - **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
@@ -15,6 +15,19 @@ The dashboard is made of eleven **tiles**, and every user can arrange them for t
 - **Online by group** — who is connected from the server groups you pick, with their channel; see [Online by group](#online-by-group).
 
 Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
+
+## Online or offline
+
+Next to the server's name the dashboard shows whether the server is **Online** or **Offline**; the **Server monitoring** tile shows the name and the status as well. It is checked every 10 seconds together with the figures.
+
+**Offline** means one of two things, and the notice below the name says which:
+
+- **Connection failed** — the TeamSpeak server doesn't answer: it is down, or the manager can't reach it with the address and port of the connection.
+- **Virtual server is stopped** — the TeamSpeak server itself answers, but the selected virtual server isn't running.
+
+While the server is offline the notice takes the place of the tiles, so you never look at outdated figures. You don't have to reload: once the server is back, the dashboard returns by itself.
+
+A **Connection failed** without a status next to the name means the manager can't tell. Either your browser doesn't reach the manager's own backend, or the TeamSpeak server answers but refuses the request, for example because of a revoked API key.
 
 ## Arranging the tiles
 
@@ -101,4 +114,4 @@ There's a separate **Statistics** page, and it answers a different question. The
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.14, last edited 23.12.2026
+v0.15, last edited 23.12.2026
