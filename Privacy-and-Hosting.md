@@ -6,7 +6,7 @@ What the web interface loads and keeps in a visitor's browser, what the storage 
 
 A visitor's browser talks only to the server the app runs on. The interface's fonts are bundled with it and served from that same origin; nothing is fetched from a font service or any other third party. The frontend container's Content-Security-Policy backs that up: it names no external source at all, so a stray external script, style, font or image would be blocked rather than loaded.
 
-The *server* side is separate. The backend contacts what you configure or use: your TeamSpeak servers, an OpenID Connect provider if you set one up, GitHub for the update check, YouTube through yt-dlp, and whatever URLs you put into bot flows. None of that involves a visitor's browser.
+The *server* side is separate. The backend contacts what you configure or use: your TeamSpeak servers, an OpenID Connect provider if you set one up, GitHub for the update check, YouTube through yt-dlp, the hosts of channel banners with an `https://` address when a [widget](Widgets#channel-banners) shows them, and whatever URLs you put into bot flows. None of that involves a visitor's browser.
 
 **How to check it yourself:** open the browser's developer tools, switch to the *Network* tab, reload the login page (and a widget page), and look at the domain of every request. With a default setup there is only your own domain.
 
@@ -75,7 +75,7 @@ The same caveat as above applies: how long you keep this, and what you tell peop
 
 ## Widgets on other sites
 
-A [widget](Widgets) page is meant to sit in an iframe on somebody else's site, and a [public server page](Widgets#the-public-server-page) is opened by anyone. Neither loads anything from other sites; [channel banners](Widgets#channel-banners) come from the manager, which reads them from your TeamSpeak server. Neither shows the storage notice or even asks for the setting, and neither stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server. Links you put into a public page's rules or FAQ lead to another site only when a visitor clicks one, and that text cannot contain images.
+A [widget](Widgets) page is meant to sit in an iframe on somebody else's site, and a [public server page](Widgets#the-public-server-page) is opened by anyone. Neither loads anything from other sites; [channel banners](Widgets#channel-banners) come from the manager, which reads them from your TeamSpeak server or fetches them from their `https://` address itself, so that host sees your server and not the visitor. Neither shows the storage notice or even asks for the setting, and neither stores **nothing** in the visitor's browser: no cookie, no `localStorage`, no `sessionStorage`. The SVG and PNG variants are plain images served from your server. Links you put into a public page's rules or FAQ lead to another site only when a visitor clicks one, and that text cannot contain images.
 
 Like any request, a visit still reaches your server, and with it the visitor's IP address (see the next section). What the *embedding* site tells its own visitors is that site's business.
 
@@ -101,4 +101,4 @@ The software and data the app is built from (JavaScript packages, the sidecar's 
 The bundled fonts and the notice arrived with the frontend, so an installation updated the usual way (see [Deployment → Updating](Deployment#updating)) has them after the rebuild. There is nothing to configure.
 
 ***
-v0.23, last edited 23.12.2026
+v0.24, last edited 23.12.2026

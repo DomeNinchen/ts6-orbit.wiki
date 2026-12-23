@@ -34,10 +34,10 @@ The live widget and the public server page show the banner of a channel as a str
 
 A banner shows when all of this is true:
 
-* **The picture is stored on the TeamSpeak server**, in the files of any channel, and the channel's banner points to it. The easiest way is **Make channel banner** on the [Files](Files) page. A banner with a web address is not shown.
-* **A guest could see it in TeamSpeak too.** A picture stored in a channel with a password is left out, and so is one in a channel that needs more file download power than the server's default group has. To show it, store it in an open channel; a password channel itself can carry a banner that is stored elsewhere.
+* **The picture is stored on the TeamSpeak server or has an `https://` address.** On the server it can lie in the files of any channel; the easiest way is **Make channel banner** on the [Files](Files) page. A banner with an `http://` address is not shown, because the TeamSpeak 6 client does not load it either.
+* **A guest could see it in TeamSpeak too.** A picture stored in the files of a channel with a password is left out, and so is one in a channel that needs more file download power than the server's default group has. To show it, store it in an open channel; a password channel itself can carry a banner that is stored elsewhere.
 * **It is an image** (PNG, JPEG, GIF, WebP or SVG) **of at most 2 MB.** Bigger pictures are not scaled down, they are left out.
-* **The connection has SSH access**, which the manager needs to read files, as for the group icons.
+* **The manager can reach it.** For pictures on the TeamSpeak server it needs the connection's SSH access, as for the group icons. For an `https://` address the host has to be on the public internet: addresses in your own network are refused, on purpose, because everyone who may edit a channel can enter one.
 
 Visitors get the pictures from the manager, never from another address. The manager keeps a picture for some minutes, so a file replaced under the same name can take up to about a quarter of an hour to change; a banner that points to a new file changes with the next refresh. On a page with many different banners they appear one after another at the first visit.
 
@@ -146,4 +146,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.16, last edited 23.12.2026
+v0.17, last edited 23.12.2026
