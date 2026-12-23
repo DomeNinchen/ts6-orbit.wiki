@@ -18,6 +18,7 @@ Point at a row and its buttons appear:
 | Button | What it does |
 |---|---|
 | **Preview** (eye) | Shows a picture in a window; only on pictures, see below. |
+| **Make channel banner** | Only on pictures: sets the picture as the banner of this channel, see [below](#the-channels-banner). |
 | **Download** | Starts a download in your browser. On a folder it reads **Download as ZIP**. |
 | **Move to another channel** | Files only. Pick the target channel; the file is moved on the TeamSpeak server itself, its bytes never pass through the manager. |
 | **Delete** | After a confirmation. A folder is deleted **with everything in it**, and there is no undo. |
@@ -47,6 +48,16 @@ The eye button, or a click on the picture's name, opens it in a window; the **ar
 * **The backend decides again by looking at the bytes**, not at the name: a file called `.png` that is something else is refused with "not a picture the preview can show". **SVG is never shown**, whatever it is called, because it can carry scripts.
 * At most four previews run at once so that they cannot use up the server's few transfer slots; if one says the server is busy, press *Try again*.
 
+## The channel's banner
+
+**Make channel banner** sets a picture as the banner of the channel it is stored in: one click, and TeamSpeak 6 clients show it behind the channel's name. The picture stays on your TeamSpeak server, so no image host is needed. The button is there for the picture types the preview knows (PNG, JPEG, GIF, BMP, WebP), in folders too.
+
+* **The current banner is marked** in the list, and so is the folder it is in. The mark is read from the server, so a banner set in the TeamSpeak client shows up as well.
+* **If the banner's file leaves the channel**, because you delete it or move it to another channel, the page warns you first and then clears the channel's banner. That also goes for deleting a folder with the banner in it. Files moved or deleted in the TeamSpeak client are not noticed.
+* **If the channel already has a banner from elsewhere**, a web address for example, the page shows that address and asks before it replaces it.
+* **Permissions:** setting a banner needs **channels.edit** on top of **files.manage**.
+* **Channels with a password:** clients that are outside and have not entered the password do not see a banner stored in that channel.
+
 ## When it doesn't work
 
 The page's own messages (SSH missing, port unreachable, name refused by the server, HTTP 413 from a reverse proxy) and what to do about each are collected in [Troubleshooting → The Files page](Troubleshooting#the-files-page-uploads-and-downloads). A reverse proxy of your own in front of the app needs a larger request-size limit for the upload route; the directives are sketched under [Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy).
@@ -54,4 +65,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.2, last edited 30.10.2026
+v0.3, last edited 23.12.2026

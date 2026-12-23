@@ -248,6 +248,7 @@
 * [Uploading](Files#uploading)
 * [Downloading](Files#downloading)
 * [Previewing pictures](Files#previewing-pictures)
+* [The channel's banner](Files#the-channels-banner)
 
 </details>
 
