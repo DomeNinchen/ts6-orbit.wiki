@@ -56,7 +56,7 @@ The eye button, or a click on the picture's name, opens it in a window; the **ar
 * **If the banner's file leaves the channel**, because you delete it or move it to another channel, the page warns you first and then clears the channel's banner. That also goes for deleting a folder with the banner in it. Files moved or deleted in the TeamSpeak client are not noticed.
 * **If the channel already has a banner from elsewhere**, a web address for example, the page shows that address and asks before it replaces it.
 * **Permissions:** setting a banner needs **channels.edit** on top of **files.manage**.
-* **Channels with a password:** clients that are outside and have not entered the password do not see a banner stored in that channel.
+* **Channels with a password:** what counts is where the picture is stored, because the client has to load it from there. If it is stored in a channel with a password, guests do not see the banner, while server admins do. If it is stored in a channel without a password, everyone sees it, also as the banner of a channel that has one; the button always uses the channel the picture is in, so for that you enter the picture's address in the channel's settings yourself. To check what guests see, use a picture the client has not shown before and an identity without admin rights: a client keeps showing a banner it has loaded once.
 
 ## When it doesn't work
 
@@ -65,4 +65,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.3, last edited 23.12.2026
+v0.4, last edited 23.12.2026
