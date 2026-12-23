@@ -6,6 +6,7 @@ The **Channels** page shows the channel tree of the selected virtual server, wit
 
 - Each channel shows its **ID** (`#12`) next to its name, nested the way TeamSpeak has them. The header counts the channels and the clients online.
 - The clients in a channel are listed under it, each with a status icon and its server group icons - see [Clients in the tree](#clients-in-the-tree) below.
+- **Height** in the tree's header sets how tall the tree is: a fixed height (600 px unless you change it, or a value of your own from 200 to 2000 px), **Automatic** (the whole tree, the page scrolls) or **Fill the window** (down to the bottom of the window, scrolling inside). It follows your account, like the same setting of some [dashboard tiles](Dashboard#height-of-a-tile).
 - **Drag a channel onto another one to move it below that one.** (Server Admin and Admin.)
 - For admins, three small buttons sit at the end of a row: copy, edit and delete. With a mouse they appear when you point at the row or reach them with the keyboard; on a touch screen they are always shown. The delete button needs the **channels.delete** right.
 
@@ -95,4 +96,4 @@ The delete button asks for confirmation. Before the channel goes, the manager ta
 **Several channels at once:** tick them and press **Delete Selected**. The confirmation lists the channels that will go; their sub-channels go with them, so a ticked sub-channel of a ticked channel is not listed separately. One backup is taken first, and the notice offers the same way back. If some channels cannot be deleted, a window lists them with the reason. Deleting needs the **channels.delete** right.
 
 ***
-v0.12, last edited 22.12.2026
+v0.13, last edited 23.12.2026

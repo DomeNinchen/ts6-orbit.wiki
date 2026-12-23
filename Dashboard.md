@@ -30,6 +30,16 @@ The layout belongs to your **user account**, not to the browser: it is the same 
 
 In the **Lounge** layout (see [Themes and Appearance](Themes-and-Appearance#layouts)) the dashboard opens with a sentence that already says the online users, uptime, channels and ping, so the four tiles with those numbers are not shown there. The customise mode marks them with *In the sentence* and locks their show/hide button; in the **Cockpit** layout they behave as described above.
 
+## Height of a tile
+
+**Online by group**, **Bot Flows** and **Support** grow with what they list, and a long one stretches the tiles next to it. The arrow button in the header of each of them sets its height:
+
+- **Automatic** — as tall as its content (this is where every tile starts);
+- **300, 450, 600 or 800 px**, or **Custom** with a value from 200 to 2000 px — the list scrolls inside the tile;
+- **Fill the window** — the tile uses the free space down to the bottom of the window, follows the window's size and scrolls inside. A tile further down the page, with hardly any space left below it, becomes as tall as the window instead, so it fills it once you scroll there.
+
+The height is saved right away, per tile and to your **user account**, so it is the same on every device and other users keep theirs. The other tiles have content of a fixed size and no such button. The [channel tree](Channels#the-tree) has the same setting.
+
 ## Who counts as online
 
 By default the online-users number counts every connected client except ServerQuery logins. Admins can narrow that per virtual server with the **Online count** button in the dashboard's header:
@@ -91,4 +101,4 @@ There's a separate **Statistics** page, and it answers a different question. The
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.12, last edited 22.12.2026
+v0.13, last edited 23.12.2026

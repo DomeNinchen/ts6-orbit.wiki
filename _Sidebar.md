@@ -66,6 +66,7 @@
 
 * [What it shows](Dashboard#what-it-shows)
 * [Arranging the tiles](Dashboard#arranging-the-tiles)
+* [Height of a tile](Dashboard#height-of-a-tile)
 * [Online by group](Dashboard#online-by-group)
 * [The 20-minute history](Dashboard#the-20-minute-history)
 * [What "ping" measures](Dashboard#what-ping-actually-measures)
