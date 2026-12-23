@@ -20,7 +20,7 @@ Point at a row, or reach it with the keyboard, and its buttons appear; on a touc
 | **Preview** (eye) | Shows a picture in a window; only on pictures, see below. |
 | **Make channel banner** | Only on pictures: sets the picture as the banner of this channel, see [below](#the-channels-banner). On the picture that is the banner already it reads **Remove channel banner**. |
 | **Download** | Starts a download in your browser. On a folder it reads **Download as ZIP**. |
-| **Move to another channel** | Files only. Pick the target channel; the file is moved on the TeamSpeak server itself, its bytes never pass through the manager. |
+| **Move to another channel** | Files only. Pick the target channel; the file is moved on the TeamSpeak server itself, its bytes never pass through the manager. It keeps its folder, so a file from `/maps` needs a folder `/maps` in the target channel. If the target channel already has a file or folder of that name, the move is refused and both stay as they are. |
 | **Delete** | After a confirmation. A folder is deleted **with everything in it**, and there is no undo. |
 
 **New Folder** in the header makes a folder in the folder you are looking at. A name that TeamSpeak cannot store (empty, containing `/` or a backslash, `.` or `..`, longer than 255 bytes) is flagged before you can press *Create*.
@@ -61,9 +61,11 @@ The eye button, or a click on the picture's name, opens it in a window; the **ar
 
 ## When it doesn't work
 
+When creating a folder, deleting, moving or uploading fails, the message says why: the name is taken, the file, folder or channel is gone, the query login lacks a permission (it is named), or the TeamSpeak server did not answer.
+
 The page's own messages (SSH missing, port unreachable, name refused by the server, HTTP 413 from a reverse proxy) and what to do about each are collected in [Troubleshooting → The Files page](Troubleshooting#the-files-page-uploads-and-downloads). A reverse proxy of your own in front of the app needs a larger request-size limit for the upload route; the directives are sketched under [Deployment](Deployment#file-uploads-and-downloads-behind-a-reverse-proxy).
 
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.7, last edited 23.12.2026
+v0.8, last edited 23.12.2026
