@@ -46,7 +46,7 @@ A **Connection failed** without a status next to the name means the manager can'
 
 - **change its place** — drag it by its handle (mouse or touch) or use the arrow buttons. It works from the keyboard too: focus the handle, press space or enter to pick the tile up, move it with the arrow keys, drop it with space or enter, or cancel with escape;
 - **show or hide it** with the eye button;
-- **set its width** to a third, two thirds or the whole row (**Server monitoring** needs at least two thirds). On a narrow screen such as a phone every tile takes the whole width anyway, in the same order.
+- **set its width** to a third, two thirds or the whole row. On a narrow screen such as a phone every tile takes the whole width anyway, in the same order. At a third the **Server monitoring** tile gets tall, so it sits best next to another tall tile.
 
 Nothing changes until you press **Save**; **Cancel** throws the changes away. **Reset** puts the built-in layout back into the customise mode, and saving that removes your own layout, so from then on you simply follow the default again.
 
@@ -134,4 +134,4 @@ With **All servers** in the selector the Statistics page shows every server belo
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.17, last edited 23.12.2026
+v0.18, last edited 23.12.2026
