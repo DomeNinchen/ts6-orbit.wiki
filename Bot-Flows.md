@@ -8,6 +8,15 @@ A bot flow automates something on your server: a **trigger** fires, and a chain 
 
 Every flow starts with exactly one trigger and flows left to right through whatever you connect after it. Most nodes have a single output; conditions have two (true / false); actions can optionally expose an **error output** so the flow carries on down a different path when the action fails instead of stopping. A [subflow](#subflows) is the exception: it has no trigger and starts at its Subflow Start node.
 
+## Which server's flows you see
+
+The **Bot Flows** page follows the server selector at the top: it lists the flows of the selected virtual server. The selector's first entry on this page, **All servers**, lists the flows of every server you may use instead; each card names its server.
+
+- **Creating with All servers:** a new flow, a template and an import ask for the connection and the virtual server the flow belongs to, starting with the last single server you had selected.
+- **Global variables and secrets** belong to one virtual server, so they only show while a single server is selected.
+- **The choice is remembered.** Pages that need a single server keep using the last one you selected, and back on the Bot Flows page **All servers** is still on until you pick a server there.
+- A flow whose virtual server was deleted belongs to none you could select. You find it under **All servers**.
+
 ## Triggers
 
 | Trigger | Fires when | Needs |
@@ -320,7 +329,7 @@ The template library holds flows saved once for the whole manager, independent o
 
 - **Saving:** the bookmark button **Save as template** in the flow list opens a dialog like the export, with a name, an optional author and a description. Anyone who may edit flows can save. The flow is stored exactly like an [export](#sharing-flows-as-template-files): with the subflows it calls, server objects as inputs (with their names as hints) and secrets removed. No secret value is ever kept in the library.
 - **Finding it:** **From Template** has two tabs, **Built-in** (the [gallery](#the-template-gallery)) and **My templates**. Every entry shows its version, who saved it and when. An entry stays when the original flow or its server is deleted.
-- **Deploying** is for admins only, like an import: **Deploy** opens the [import dialog](#sharing-flows-as-template-files) for the server selected in the flow list, with the same three steps (what the flow can do, mapping of channels, groups and secrets, test). The new flow starts disabled and counts as imported, so it and its subflows need an admin's [approval](#approving-an-imported-flow). A template can be deployed as often as needed; every deploy is an independent flow.
+- **Deploying** is for admins only, like an import: **Deploy** opens the [import dialog](#sharing-flows-as-template-files) for the selected server (with [All servers](#which-servers-flows-you-see) it asks which one), with the same three steps (what the flow can do, mapping of channels, groups and secrets, test). The new flow starts disabled and counts as imported, so it and its subflows need an admin's [approval](#approving-an-imported-flow). A template can be deployed as often as needed; every deploy is an independent flow.
 - **Saving again:** when saving, **Save as** can replace one of your own entries instead of adding a new one. The entry then gets the next minor version, so a later deploy shows as an [update](#updating-an-imported-flow) of flows deployed from the older version.
 - **Files:** every entry can be downloaded as a template file, and an admin can add a template file to the library with **Add file** (checked like an import, secrets removed).
 - **Deleting and replacing** an entry is up to the user who saved it, or an admin. Flows deployed from it stay.
@@ -391,4 +400,4 @@ A Delay waits at most 5 minutes. Something that has to happen much later is bett
 Every run adds rows to the execution history, and a flow on a busy event trigger can add a lot of them. An admin-only card on the Bot Flows page (**Executions: retention and limit**) sets how long that history is kept — a **retention in days** and a **row cap per table** (the default is 30 days and 50 000 rows). Dropped triggers are kept the same way, as one entry per flow and minute rather than one per trigger. The setting is instance-wide across all flows; anything past the window or the cap is removed automatically about once an hour, and lowering either value prunes right away. There is no need to clear the history by hand. The same card sets how many [versions](#version-history) are kept per flow.
 
 ***
-v1.42, last edited 22.12.2026
+v1.43, last edited 23.12.2026

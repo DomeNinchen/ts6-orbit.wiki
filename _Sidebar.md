@@ -265,6 +265,7 @@
 <details>
 <summary><a href="/DomeNinchen/ts6-orbit/wiki/Bot-Flows">Bot Flows</a></summary>
 
+* [Which server's flows you see](Bot-Flows#which-servers-flows-you-see)
 * [Triggers](Bot-Flows#triggers)
 * [Calling a webhook](Bot-Flows#calling-a-webhook)
 * [Signed webhook calls](Bot-Flows#signed-webhook-calls)
