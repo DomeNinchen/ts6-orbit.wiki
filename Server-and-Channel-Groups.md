@@ -7,6 +7,7 @@ Two pages that manage the groups themselves — creating, deleting, membership, 
 - **Members** — pick a group to see who's in it, and use the searchable client picker to **Add Member**; each member has a remove button. The picker searches your server's client database, so it finds offline clients too, not just people currently online. To change one group for many people at once, the [Client Database](Client-Database#group-mode)'s group mode does that in a table.
 - **Create and delete** groups. Only real, assignable groups are shown for actions — TeamSpeak's built-in **template** groups (the ones new servers are seeded from) can't be assigned to clients and are filtered out, which is why one you expect to see may be missing; see [Tips and Pitfalls](Tips-and-Pitfalls).
 - **Icons** — each group shows its actual icon, not a generic glyph.
+- **Height** next to the page title sets how tall the group list and the member list are: **Automatic**, a fixed height, a value of your own, or **Fill the window** (from backend 4.17.0 and frontend 4.23.0). It is saved to your account, for this page alone. It is hidden while groups are ticked, because their buttons need the room.
 
 ### Protected groups
 
@@ -54,4 +55,4 @@ Both pages let you tick several groups with checkboxes and **delete them in one 
 Select groups and **export** them to a JSON file holding each group's name and full permission set. **Import** reads that file back onto the current server — the detail of merging into the current selection versus replacing it, and why exports deliberately contain permissions but **not** membership, is covered in [Permissions → Exporting and importing groups](Permissions#exporting-and-importing-groups). Import always creates **new** groups; it never overwrites an existing one, even on a name collision.
 
 ***
-v1.7, last edited 15.11.2026
+v1.8, last edited 24.12.2026

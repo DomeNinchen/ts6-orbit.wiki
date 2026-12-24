@@ -13,6 +13,8 @@ TeamSpeak's WebQuery has no file-transfer commands, so this page works over two 
 
 Pick a channel in the list on the left; its files appear on the right. Folders are listed first, then files alphabetically, with their size and the time they were last modified. The path above the list is clickable (`/` is the top of the channel's area), the arrow goes one level up, and the counter shows how many items the folder holds. The listing is always fetched fresh, so an upload that finished while you were on another page shows up when you come back.
 
+**Height** next to the page title sets how tall the channel list and the file list are: **Automatic** (as long as their content, the page scrolls), a fixed height, a value of your own, or **Fill the window** (from backend 4.17.0 and frontend 4.23.0). It is saved to your account, for this page alone.
+
 Point at a row, or reach it with the keyboard, and its buttons appear; on a touch screen, or when the list is too narrow for them, they are always there, on a line of their own:
 
 | Button | What it does |
@@ -68,4 +70,4 @@ The page's own messages (SSH missing, port unreachable, name refused by the serv
 The server's **icon pool** is a different thing and has its own page: [Icons](Icons).
 
 ***
-v0.8, last edited 23.12.2026
+v0.9, last edited 24.12.2026

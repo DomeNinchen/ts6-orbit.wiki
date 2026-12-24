@@ -12,6 +12,8 @@ The *in use* marks (below) come over WebQuery and keep working even then.
 
 ## The pool
 
+**Height** next to the page title sets how tall the list of icons is: **Automatic**, a fixed height, a value of your own, or **Fill the window** (from backend 4.17.0 and frontend 4.23.0). It is saved to your account, for this page alone.
+
 Every icon is a tile with its picture, its ID (`#1234567890`) and its size, newest first. The header counts the icons and shows the biggest icon this server accepts (`i_max_icon_filesize`). The search field filters by ID.
 
 * **Click a tile** to select it (click again to deselect); a bar appears with **Delete selected** and **Clear**. Point at a tile and a trash can appears for deleting just that one.
@@ -31,4 +33,4 @@ Every icon is a tile with its picture, its ID (`#1234567890`) and its size, newe
 Deleting removes the icon from the pool, and **cannot be undone**. If a selected icon is still assigned, the confirmation names where; deleting it anyway leaves those assignments pointing at an icon that no longer exists — the thing then simply shows no icon. Remove it from the channel or group first if you want it clean. When several icons are selected, the confirmation first checks them (**Check**): it shows how many would be deleted and which would be skipped, for example an icon that is no longer in the pool; the next click deletes. If some icons of a selection cannot be deleted, a window lists them with the reason; the others are deleted.
 
 ***
-v0.4, last edited 31.10.2026
+v0.5, last edited 24.12.2026
