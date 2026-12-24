@@ -267,7 +267,28 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 Sources can be YouTube, Twitch, Kick, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** for the bot's [server connection](#stream-settings-per-server-connection) (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube, Twitch and Kick sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
-**One stream at a time.** Only one music bot of the whole installation can stream a video at any moment, whatever server it belongs to. If a second bot is told to start one, it refuses and names the bot that is already streaming, or just says that a bot on another server is, if you have no access to that one; the running stream carries on untouched (backend 4.14.1 and frontend 4.19.1 or later; before that the second start broke the first stream). Stop the running stream first, or queue the video on the bot that is streaming.
+### Several streams at the same time
+
+Each music bot can stream its own video, with its own picture, queue, viewers and preview. Stopping or skipping one leaves the others alone (backend 4.15.0, frontend 4.21.0 and sidecar 4.1.0 or later).
+
+**As shipped, one stream runs at a time.** An admin can allow more under **Settings → Streaming**, where two limits work together:
+
+- **Limit for the whole manager**: how many streams may run at once across all servers, from 1 (the default) up to 20.
+- **Video streams at a time on this connection**: how many of them the bots of one server connection may use. 0 (the default) means no limit of its own, so only the limit for the whole manager counts.
+
+A start above a limit is refused, in the web interface and with `!stream`. The message says which limit is reached and which bots are streaming; bots you have no access to are only counted. Lowering a limit does not end streams that are already running.
+
+**What a stream costs.** Every stream is encoded separately, and every viewer gets a copy of their own. Rough values from a test on a desktop processor:
+
+| Preset | CPU per stream | Upload per viewer |
+|---|---|---|
+| 480p | about a third of a core | about 2 Mbit/s |
+| 720p | about one core | about 4.5 Mbit/s |
+| 1080p | a little over one and a half cores | about 7 Mbit/s |
+
+Raise the limit step by step and watch the processor load while the streams run. If it gets tight, pictures start to stutter for the viewers of all streams.
+
+**Viewers share one range of UDP ports.** A viewer takes several ports of it, so the shipped range is enough for about 20 viewers over all streams together. When it is used up, the next viewer is turned away with a private message that says so. How to make the range larger: [Configuration](Configuration#sidecar-video-streaming).
 
 ### Video length limit
 
@@ -291,7 +312,7 @@ What a bare `!stream <url>` uses is configurable under **Settings → Streaming*
 
 ### Stream settings per server connection
 
-Every server connection has its own values under **Settings → Streaming** (backend 4.14.0 and frontend 4.19.0 or later): quality, volume, the longest video, when an unwatched stream ends, and the switches and time limit for live streams. A bot always uses the values of the connection it belongs to.
+Every server connection has its own values under **Settings → Streaming** (backend 4.14.0 and frontend 4.19.0 or later): quality, volume, the longest video, when an unwatched stream ends, the switches and time limit for live streams, and [how many of its bots may stream at the same time](#several-streams-at-the-same-time). A bot always uses the values of the connection it belongs to.
 
 - **Which connection you see.** The page follows the server selector at the top and names the connection it shows. The values belong to the connection, so they apply to all its virtual servers.
 - **All servers.** With **All servers** in the selector you set several connections at once. A field whose value is not the same everywhere says **differs**. Saving first asks, naming the connections, and then writes only the fields you changed; everything else stays as it is on each connection.
@@ -363,4 +384,4 @@ yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — u
 The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
 
 ***
-v0.40, last edited 24.12.2026
+v0.41, last edited 24.12.2026
