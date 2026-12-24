@@ -317,6 +317,7 @@
 * [Video length limit](Music-Bots#video-length-limit)
 * [The stream queue](Music-Bots#the-stream-queue)
 * [Quality](Music-Bots#quality)
+* [Stream settings per connection](Music-Bots#stream-settings-per-server-connection)
 * [Ending an unwatched stream](Music-Bots#ending-a-stream-nobody-is-watching)
 * [Volume](Music-Bots#volume)
 * [Avatar and description](Music-Bots#the-bots-appearance)

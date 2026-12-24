@@ -52,7 +52,7 @@ The frontend container needs no variables. These two only matter on a container 
 
 ## Sidecar (video streaming)
 
-> Looking for the stream's resolution, frame rate, bitrate or volume? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
+> Looking for the stream's resolution, frame rate, bitrate or volume? Those are **not** environment variables. They live in the web interface under **Settings → Streaming**, [separately for each server connection](Music-Bots#stream-settings-per-server-connection), which sets what `!stream` uses when nobody names a quality — see [Music Bots](Music-Bots). The variables below are the sidecar's own fallbacks for when no preset is in play at all.
 
 These are tuning knobs — none are required for a working setup, except `ICE_ANNOUNCE_IPS` when the manager runs on a home server or behind NAT. Defaults below are the sidecar's own built-in fallbacks, read from `packages/sidecar/main.go`. The shipped `docker-compose.yml` raises `VIDEO_QUEUE_SIZE` and `AUDIO_QUEUE_SIZE` to `8192`/`16384`, sized for the server this fork was tuned against rather than as a hard requirement.
 
@@ -97,4 +97,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries, the [webhook limits](Bot-Flows#calling-a-webhook), the [longest runtime of a flow execution](Bot-Flows#how-long-one-run-may-take) and the [self-service portal](Self-Service-Portal) settings — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.28, last edited 01.12.2026
+v0.29, last edited 24.12.2026

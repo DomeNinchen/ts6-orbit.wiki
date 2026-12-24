@@ -203,7 +203,7 @@ A music bot can play the **sound** of a channel that is live right now: a Twitch
 * **It plays until it is stopped or skipped.** A live entry has no length, so it holds the queue: what comes after it starts once someone skips or stops it, or the channel ends its broadcast.
 * **Short dropouts are bridged.** If the connection breaks, the bot looks the stream up again, up to three times in a row. If the stream delivers too little sound for a while, the bot pauses until a few seconds are buffered instead of stuttering.
 * **When the channel goes offline,** the bot stops, says so in its channel and goes on with the queue. Asking for a channel that is not live is answered with *The channel is not live right now*.
-* **Switch and time limit.** Under **Settings → Streaming** an admin can switch live streams off (on by default) and set a limit in minutes after which a live stream ends (0 = no limit). [Pausing when nobody is there](#pausing-when-nobody-is-there) applies to live streams as well.
+* **Switch and time limit.** Under **Settings → Streaming** an admin can switch live streams off (on by default) and set a limit in minutes after which a live stream ends (0 = no limit), [separately for each server connection](#stream-settings-per-server-connection). [Pausing when nobody is there](#pausing-when-nobody-is-there) applies to live streams as well.
 * **Signed-in content** (subscriber-only, age-restricted) uses the same cookie file as YouTube, see [Age-restricted and members-only content](#age-restricted-and-members-only-content).
 * **Not for the library.** A live link cannot be downloaded into the media library; that request is refused with a message.
 * **As a video stream** (`!stream` or the Video tab) a live channel plays with picture and sound, see [Video streaming](#video-streaming). That is a separate switch, off by default.
@@ -255,7 +255,7 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 ## Video streaming
 
-Sources can be YouTube, Twitch, Kick, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube, Twitch and Kick sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
+Sources can be YouTube, Twitch, Kick, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** for the bot's [server connection](#stream-settings-per-server-connection) (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube, Twitch and Kick sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
 ### Video length limit
 
@@ -275,7 +275,18 @@ A queued link is only fetched when its turn comes, so queueing ten videos does n
 
 Presets are 480p (1500k, 30fps), 720p (4000k, 60fps) and 1080p (6000k, 60fps). A preset sets resolution, frame rate and bitrate together.
 
-What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. The same tab sets when a stream nobody watches ends, see [below](#ending-a-stream-nobody-is-watching), and the [longest video](#video-length-limit) a stream accepts. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+What a bare `!stream <url>` uses is configurable under **Settings → Streaming** — resolution, frame rate, bitrate and volume, with one button to put the shipped values back. The **Video** and **Library** tabs start from the same values, for everyone who may manage the bot's connection. The same tab sets when a stream nobody watches ends, see [below](#ending-a-stream-nobody-is-watching), and the [longest video](#video-length-limit) a stream accepts. Naming a preset in chat still wins for that one stream. Raise or lower these to match what your server can actually push: both upload bandwidth and CPU are shared by every bot on the machine, and viewers reporting stutter is the signal to come down a step.
+
+### Stream settings per server connection
+
+Every server connection has its own values under **Settings → Streaming** (backend 4.14.0 and frontend 4.19.0 or later): quality, volume, the longest video, when an unwatched stream ends, and the switches and time limit for live streams. A bot always uses the values of the connection it belongs to.
+
+- **Which connection you see.** The page follows the server selector at the top and names the connection it shows. The values belong to the connection, so they apply to all its virtual servers.
+- **All servers.** With **All servers** in the selector you set several connections at once. A field whose value is not the same everywhere says **differs**. Saving first asks, naming the connections, and then writes only the fields you changed; everything else stays as it is on each connection.
+- **After the update.** Every connection that already existed took over the values that applied to the whole instance before. A connection you add later starts with the shipped values.
+- **Who may do what.** Only admins change the values. Whoever may manage the music bots of a connection can stream with them.
+
+Bandwidth and CPU are still shared by all bots on the machine, whatever connection they belong to. The YouTube settings (cookies) apply to the whole instance as before.
 
 ### Ending a stream nobody is watching
 
@@ -292,7 +303,7 @@ Checked against a TeamSpeak 6.0.0-beta13.1 test server with a real bot and sidec
 
 Streams start at **10% of the video's own level**, and that is almost certainly what you want. A video is mastered at whatever loudness its creator chose, which is routinely far above the level people speak at in a channel — a stream at its own level arrives as a shout. Viewers can turn their own player up; they cannot turn down something that is already too loud for them.
 
-The percentage is set under **Settings → Streaming** and applies from the next stream on. There is no control on a running stream on purpose: ffmpeg fixes the level when it starts, so changing it mid-stream would mean restarting the video for everyone watching. Decide before you start, or restart the stream.
+The percentage is set under **Settings → Streaming** for each [server connection](#stream-settings-per-server-connection) and applies from the next stream on. There is no control on a running stream on purpose: ffmpeg fixes the level when it starts, so changing it mid-stream would mean restarting the video for everyone watching. Decide before you start, or restart the stream.
 
 The level in force is shown in the stream's status line in the web interface, next to the preset — worth a look if someone reports that a stream is inaudible.
 
@@ -340,4 +351,4 @@ yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — u
 The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
 
 ***
-v0.37, last edited 24.12.2026
+v0.38, last edited 24.12.2026
