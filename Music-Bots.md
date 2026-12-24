@@ -257,6 +257,8 @@ New uploads and downloads are sorted into `music/` and `video/` subfolders autom
 
 Sources can be YouTube, Twitch, Kick, a direct URL, or a video already in your library. A channel that is live right now can be streamed too, once an admin switches on **Settings → Streaming → Play live streams as video** for the bot's [server connection](#stream-settings-per-server-connection) (off by default; the [time limit for live streams](#live-streams) applies here as well). It is streamed straight from the source, not downloaded, and runs until it is stopped or skipped or the channel goes offline; then the bot says so in its channel and goes on with the stream queue. If the picture breaks off or stands still for about 20 seconds, the stream is looked up again (up to three times) while viewers stay connected. During a **Twitch ad break** viewers see a notice saying so instead of the ad, and the stream picks up again right after it. YouTube, Twitch and Kick sources are downloaded once before playback starts rather than streamed live from the CDN — that avoids a rate-limited source and gives noticeably better quality, at the cost of a short wait before the stream begins.
 
+**One stream at a time.** Only one music bot of the whole installation can stream a video at any moment, whatever server it belongs to. If a second bot is told to start one, it refuses and names the bot that is already streaming, or just says that a bot on another server is, if you have no access to that one; the running stream carries on untouched (backend 4.14.1 and frontend 4.19.1 or later; before that the second start broke the first stream). Stop the running stream first, or queue the video on the bot that is streaming.
+
 ### Video length limit
 
 YouTube, Twitch and Kick videos are limited to **15 minutes by default**. An admin can raise that under **Settings → Streaming → Longest video for a stream (minutes)**, from 1 up to 240 minutes (backend 2.99.0 and frontend 3.116.0 or later; before that the 15 minutes were fixed). A longer video is refused with a message that names the limit and where to raise it. Because the whole video is downloaded before it plays, a long one takes correspondingly longer to start; the time the download may take grows with the limit. Library files and direct URLs are not affected by the limit.
@@ -351,4 +353,4 @@ yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — u
 The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
 
 ***
-v0.38, last edited 24.12.2026
+v0.39, last edited 24.12.2026
