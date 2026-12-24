@@ -76,7 +76,7 @@ These are tuning knobs — none are required for a working setup, except `ICE_AN
 | `AUDIO_BITRATE` | `128k` | Audio encode bitrate |
 | `AUDIO_DELAY_MS` | `0` | Manual audio delay (`adelay` filter); expected to stay `0` under the current pacing logic |
 | `VIDEO_CPU_USED` | `4` | libvpx `-cpu-used` — a speed/quality tradeoff (0 = slowest/best, 8 = fastest/worst), **not** a core count |
-| `VIDEO_ENCODE_THREADS` | host CPU cores | `-threads` passed to libvpx, which unlike most ffmpeg encoders doesn't auto-scale across cores |
+| `VIDEO_ENCODE_THREADS` | `2` (`1` with a single CPU) | Encoder threads per stream (`-threads` passed to libvpx). More threads cost a lot of CPU, because they mostly wait for each other, and rarely encode faster. Raise it only if a stream stutters although the CPU still has room. Before sidecar 4.0.1 the default was one thread per CPU; on an older sidecar set `2` yourself |
 | `VIDEO_BUFSIZE` | 2× the target bitrate | ffmpeg `-bufsize` rate-control buffer. Scales with bitrate so high-bitrate streams aren't limited by too small a buffer; set explicitly to override |
 
 ## GitHub API Token (Update Status)
@@ -97,4 +97,4 @@ Paste the token into **Settings → Update Status → GitHub API Token → Save*
 Anything configured through the web interface — server connections, users, bot flows, music bots, debug toggles, the accent colour, the storage-notice switch, scheduled restarts, how long the [Connection Journal](Connection-Journal) keeps its entries, the [webhook limits](Bot-Flows#calling-a-webhook), the [longest runtime of a flow execution](Bot-Flows#how-long-one-run-may-take) and the [self-service portal](Self-Service-Portal) settings — is stored in the database, not in environment variables. That means it survives container rebuilds, and that **`data/` is what you back up**.
 
 ***
-v0.29, last edited 24.12.2026
+v0.30, last edited 24.12.2026
