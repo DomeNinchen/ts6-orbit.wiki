@@ -4,13 +4,14 @@ The dashboard is what you land on after logging in and picking a server. It's a 
 
 ## What it shows
 
-The dashboard is made of eleven **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
+The dashboard is made of twelve **tiles**, and every user can arrange them for themselves (see [Arranging the tiles](#arranging-the-tiles)). Out of the box they are:
 
 - **Server monitoring** — the server at a glance in one card: its name with the [status](#online-or-offline), online users against the slot limit, server version, platform, channels, uptime, and the **ping** with its target and a chart of [the last 20 minutes](#the-20-minute-history). The figures are the ones `serverinfo` reports, refreshed every 10 seconds. Which clients count as online can be narrowed by an admin, see [Who counts as online](#who-counts-as-online); for the ping see [what "ping" actually measures](#what-ping-actually-measures), it's real network reachability, not the number TeamSpeak calls "ping".
 - **Online users**, **Channels**, **Uptime** and **Ping** — the same figures as four single tiles. They start switched off because the server monitoring tile already shows them; switch them on under **Customise** if you prefer them.
 - **Users, last 24 hours** — how many users were on the server over the past day; see [History over days and weeks](#history-over-days-and-weeks).
 - **Bandwidth** — incoming and outgoing bytes per second, as a chart of [the last 20 minutes](#the-20-minute-history).
 - **Server capacity**, and the **bot flows** of this server (that tile only appears when the server has any).
+- **Music bots** — the [music bots](Music-Bots) of this server with their status and the current title (from backend 4.18.0 and frontend 4.24.0). A click on a bot opens its settings. The tile is only there for roles that may manage music bots, and only when the server has any. The status can be up to 15 seconds old.
 - **Support** — waiting clients, available supporters and the longest current wait of the [support queues](Support-Queue), one line per queue when there are several, refreshed every 10 seconds. It only appears while the virtual server has a queue switched on, and only for users who may see the server's client list.
 - **Online by group** — who is connected from the server groups you pick, with their channel; see [Online by group](#online-by-group).
 
@@ -56,7 +57,7 @@ In the **Lounge** layout (see [Themes and Appearance](Themes-and-Appearance#layo
 
 ## Height of a tile
 
-**Online by group**, **Bot Flows** and **Support** grow with what they list, and a long one stretches the tiles next to it. The arrow button in the header of each of them sets its height:
+**Online by group**, **Bot Flows**, **Music Bots** and **Support** grow with what they list, and a long one stretches the tiles next to it. The arrow button in the header of each of them sets its height:
 
 - **Automatic** — as tall as its content (this is where every tile starts);
 - **300, 450, 600 or 800 px**, or **Custom** with a value from 200 to 2000 px — the list scrolls inside the tile;
@@ -134,4 +135,4 @@ With **All servers** in the selector the Statistics page shows every server belo
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.19, last edited 24.12.2026
+v0.20, last edited 24.12.2026
