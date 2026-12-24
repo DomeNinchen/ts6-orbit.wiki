@@ -337,5 +337,7 @@ The description refreshes whenever something actually changes, plus roughly ever
 
 yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — upload a `cookies.txt` or paste its contents. They are validated against YouTube on upload, every six hours, and on demand, because cookies rotate and quietly go stale; a banner appears when they stop working.
 
+The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
+
 ***
-v0.36, last edited 18.12.2026
+v0.37, last edited 24.12.2026

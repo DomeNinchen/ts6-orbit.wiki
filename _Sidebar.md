@@ -501,6 +501,7 @@
 <summary><a href="/DomeNinchen/ts6-orbit/wiki/Troubleshooting">Troubleshooting</a></summary>
 
 * [Start here: debug logging](Troubleshooting#start-here-turn-on-debug-logging)
+* [What an error message tells you](Troubleshooting#what-an-error-message-tells-you)
 * [Connection won't establish](Troubleshooting#the-connection-wont-establish)
 * [Triggers/commands don't fire](Troubleshooting#event-triggers-and-chat-commands-dont-fire)
 * [A flow does nothing](Troubleshooting#a-bot-flow-runs-but-nothing-happens)
