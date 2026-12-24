@@ -299,6 +299,7 @@
 <details>
 <summary><a href="/DomeNinchen/ts6-orbit/wiki/Music-Bots">Music Bots</a></summary>
 
+* [Which bots you see](Music-Bots#which-bots-you-see)
 * [Chat commands](Music-Bots#chat-commands)
 * [Command permissions](Music-Bots#command-permissions)
 * [Permissions a bot needs](Music-Bots#permissions-a-bot-needs)

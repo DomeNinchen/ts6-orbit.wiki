@@ -2,6 +2,16 @@
 
 A music bot is a real TeamSpeak client this app connects to your server. You can run several per server, each with its own queue, volume and playback state.
 
+## Which bots you see
+
+The **Music Bots** page follows the server selector at the top (frontend 4.20.0 or later; before, it listed every bot regardless of the selector).
+
+- **A single server** shows only the bots of that virtual server. A bot belongs to the virtual server whose voice port it connects to. A bot whose voice port is on none of the known virtual servers shows for every virtual server of its connection, so it can't get lost.
+- **All servers** shows the bots of every server you may use. The bot lists in the tabs then name the server next to the bot.
+- **Queue** and **Video** offer the same bots. **Library**, **Radio** and **Permissions** belong to the connection of the chosen server; with **All servers** each has its own server choice, starting with the last single server you had selected. **Playlists** shows the same list everywhere; with **All servers**, adding songs asks from which server.
+- **New bots and templates** go to the chosen virtual server, with its voice port filled in. With **All servers** the dialog asks for the connection.
+- **No bots, but there should be some?** The page says so when there are bots on other servers: choose **All servers** to see them.
+
 ## Chat commands
 
 Once a bot is in a channel, anyone in that channel can control it by typing in the channel chat. This is how most people use it day to day — no web interface needed.
@@ -110,7 +120,7 @@ A template is a music bot saved once for the whole manager, independent of its c
 - **Saving:** the bookmark button **Save as template** on a bot's card asks for a name and a description. Anyone who manages music bots can save a bot they have access to. Saving again can replace one of your own templates instead of adding a new one; its version goes up (1.0.0, 1.1.0, ...).
 - **Stored:** the settings (nickname, volume, description, autoplay, idle pause, vote skip, fair queue, loudness, reported operating system), the avatar and the autoplay radio station.
 - **Never stored:** the identity, the server and channel passwords, the default channel and the playlists.
-- **Deploying:** **Templates** at the top of the bot list shows every template with its creator and date. **Deploy** asks for a name, the connection and the voice port, and creates a new, independent bot like a [duplicate onto another server](#duplicating-a-bot): a new identity, the server's default channel, **Start on boot** off. Enter passwords on the new bot if the server needs them. The radio station is matched by its stream URL on the target connection and added there if it is missing; an autoplay song is kept only if it still exists.
+- **Deploying:** **Templates** at the top of the bot list shows every template with its creator and date. **Deploy** asks for a name and the voice port, with **All servers** in the [server selector](#which-bots-you-see) also for the connection, and creates a new, independent bot like a [duplicate onto another server](#duplicating-a-bot): a new identity, the server's default channel, **Start on boot** off. Enter passwords on the new bot if the server needs them. The radio station is matched by its stream URL on the target connection and added there if it is missing; an autoplay song is kept only if it still exists.
 - **Who may:** anyone who manages music bots sees the list and deploys onto virtual servers they have access to. Only the creator of a template or an admin replaces or deletes it. A template stays when its bot or server is removed, and deleting a template leaves the bots made from it alone.
 
 Templates for bot flows live in the [flow template library](Bot-Flows#the-template-library).
@@ -353,4 +363,4 @@ yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — u
 The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
 
 ***
-v0.39, last edited 24.12.2026
+v0.40, last edited 24.12.2026
