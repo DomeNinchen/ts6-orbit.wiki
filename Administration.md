@@ -46,7 +46,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 
 ## Update status
 
-**Settings → Update Status** compares your running **backend**, **frontend** and **sidecar** against the latest on each component's `main` branch and shows, per component, the current and latest version and whether an update is available. The three are versioned independently, so it's normal for one to have an update while the others don't. It only tells you — nothing updates automatically. Actually applying an update is a deployment step, covered in [Deployment → Updating](Deployment#updating). A GitHub token for the check is described under [Configuration](Configuration#github-api-token-update-status). The card also links the list of third-party licenses ([Privacy and Hosting → Third-party licenses](Privacy-and-Hosting#third-party-licenses)).
+**Settings → Update Status** compares your running **backend**, **frontend** and **sidecar** against the latest on each component's `main` branch and shows, per component, the current and latest version and whether an update is available. The three are versioned independently, so it's normal for one to have an update while the others don't. If GitHub cannot be reached, the card says that the check did not work and why, and keeps the last known result. It only tells you — nothing updates automatically. Actually applying an update is a deployment step, covered in [Deployment → Updating](Deployment#updating). A GitHub token for the check is described under [Configuration](Configuration#github-api-token-update-status). The card also links the list of third-party licenses ([Privacy and Hosting → Third-party licenses](Privacy-and-Hosting#third-party-licenses)).
 
 ## Users and sessions
 
@@ -75,4 +75,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.16, last edited 19.12.2026
+v0.17, last edited 24.12.2026
