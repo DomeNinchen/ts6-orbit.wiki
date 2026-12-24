@@ -11,7 +11,7 @@ In the widget manager, **Create** and set:
 - **Theme** — a visual style for the rendered banner.
 - **Show Channel Tree** / **Show Clients** — what the widget includes.
 - **Hide Empty Channels** and **Max Channel Depth** — trim a large tree down to something that fits in a banner (the public page always shows the full depth).
-- **Show Channel Banners** — the banners of the channels, see [below](#channel-banners); on by default.
+- **Show Channel Banners** — the banners of the channels, see [below](#channel-banners); off for a new widget.
 - **Display** — *Simple widget* (the banner) or *Public server page*.
 - **Visible channels** — *All channels*, or only the ticked ones (see [below](#choosing-the-visible-channels)).
 - **Public address for join links** — optional; see [below](#the-public-server-page).
@@ -30,16 +30,29 @@ Spacer channels look in every widget — the live page, the public server page a
 
 ## Channel banners
 
-The live widget and the public server page show the banner of a channel as a strip behind its name, the way the TeamSpeak 6 client does in its channel tree; on the public page the channel's card also shows the whole picture. The SVG and PNG images never contain banners. **Show Channel Banners** in the widget dialog switches them off for one widget.
+The live widget and the public server page show the banner of a channel as a strip behind its name, the way the TeamSpeak 6 client does in its channel tree; on the public page the channel's card also shows the whole picture. The SVG and PNG images never contain banners. **Show Channel Banners** in the widget dialog switches them on or off for one widget. A new widget starts without them (from frontend 4.22.0); a widget you already had keeps its setting.
 
 A banner shows when all of this is true:
 
 * **The picture is stored on the TeamSpeak server or has an `https://` address.** On the server it can lie in the files of any channel; the easiest way is **Make channel banner** on the [Files](Files) page. A banner with an `http://` address is not shown, because the TeamSpeak 6 client does not load it either.
-* **A guest could see it in TeamSpeak too.** A picture stored in the files of a channel with a password is left out, and so is one in a channel that needs more file download power than the server's default group has. To show it, store it in an open channel; a password channel itself can carry a banner that is stored elsewhere.
+* **A guest could see it in TeamSpeak too, or you released its channel.** A picture is left out if the channel it is stored in needs more file download power (`i_ft_needed_file_download_power`) than the server's default group has (`i_ft_file_download_power`). You can change one of the two permissions, store the picture in an open channel, or [release the channel](#releasing-a-channel-for-banners).
+* **It is not stored in a channel with a password.** Files of such a channel never appear. The password channel itself can carry a banner that is stored elsewhere.
 * **It is an image** (PNG, JPEG, GIF, WebP or SVG) **of at most 2 MB.** Bigger pictures are not scaled down, they are left out.
 * **The manager can reach it.** For pictures on the TeamSpeak server it needs the connection's SSH access, as for the group icons. For an `https://` address the host has to be on the public internet: addresses in your own network are refused, on purpose, because everyone who may edit a channel can enter one.
 
 Visitors get the pictures from the manager, never from another address. The manager keeps a picture for some minutes, so a file replaced under the same name can take up to about a quarter of an hour to change; a banner that points to a new file changes with the next refresh. On a page with many different banners they appear one after another at the first visit.
+
+If a banner is missing, the backend log says why, in a line that begins with `[Banner]` (from backend 4.16.0): for example the download power that is needed and the one a guest has, a file that is too big, or the error of the TeamSpeak or web server. After you changed a permission in TeamSpeak it can take about ten minutes until the manager looks again.
+
+### Releasing a channel for banners
+
+With **Show Channel Banners** switched on, the widget dialog has the list **Channels released for banners** (from backend 4.16.0 and frontend 4.22.0). Pictures in the files of a ticked channel appear as banners even if guests cannot download them in TeamSpeak.
+
+* **It covers every picture in the files of that channel.** Whoever may edit a channel can choose which of them is shown as a banner, so release only channels whose pictures may be public.
+* **What counts is the channel the picture is stored in**, not the one that shows it. If the channel *News* shows a picture from the files of *Staff*, release *Staff*.
+* **Every channel is ticked on its own**; the channels below it are not included. Channels with a password cannot be ticked.
+* **The list belongs to one widget.** Another widget of the same server does not show these pictures unless you release the channel there too.
+* **Taking a release back counts at once.** Only a browser that already loaded the picture may keep it for up to five minutes.
 
 ## The public server page
 
@@ -146,4 +159,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.17, last edited 23.12.2026
+v0.18, last edited 24.12.2026

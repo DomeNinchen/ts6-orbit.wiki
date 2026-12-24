@@ -334,6 +334,7 @@
 * [Visible channels](Widgets#choosing-the-visible-channels)
 * [Spacer channels](Widgets#spacer-channels)
 * [Channel banners](Widgets#channel-banners)
+* [Releasing a channel for banners](Widgets#releasing-a-channel-for-banners)
 * [Public server page](Widgets#the-public-server-page)
 * [Start page of a domain](Widgets#making-a-page-the-start-page-of-a-domain)
 * [About us, rules and FAQ](Widgets#about-us-rules-and-faq)
