@@ -15,7 +15,7 @@ A privilege key hands a group to whoever **redeems** it in their TeamSpeak clien
 * for a channel group, the **channel** the group applies in;
 * an optional **description**, so you remember who it was for.
 
-The new key is **copied to your clipboard** the moment it is created. It also appears in the list below, which shows every key that has not been used yet — the key itself with a copy button, its type, the group's ID (the list shows the number, not the name) and the description. The bin deletes a key **without asking**. The search field looks through the descriptions.
+The new key is **copied to your clipboard** the moment it is created, as long as the browser allows it (over https or on localhost); the message only says "copied" when it was. It also appears in the list below, which shows every key that has not been used yet — the key itself with a copy button, its type, the group's ID (the list shows the number, not the name) and the description. The bin deletes a key **without asking**. The search field looks through the descriptions.
 
 Treat a key like a password: whoever holds it can claim the group. If you handed one out by mistake, delete it here.
 
@@ -33,4 +33,4 @@ A temporary password lets people onto a server that has a password, for a limite
 The list shows each password in clear (with a copy button), its description, the target channel, **how long it has left** (or *Expired*) and who created it. The bin deletes one without asking, so nobody can join with it any more. The search field looks through the descriptions.
 
 ***
-v0.4, last edited 30.10.2026
+v0.5, last edited 24.12.2026

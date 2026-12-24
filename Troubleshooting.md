@@ -21,14 +21,16 @@ Almost every section below is quicker to diagnose with ServerQuery Debug on.
 
 ## What an error message tells you
 
-From backend 4.12.4 and frontend 4.17.5 an error message says what failed and, below it, why. Update both together: an older backend still sends some causes as "Internal server error". What the reason points to:
+From backend 4.12.4 and frontend 4.17.5 an error message says what failed and, below it, why. Update both together: an older backend still sends some causes as "Internal server error". From frontend 4.18.1 buttons that used to do nothing when they failed (deleting a ban or a key, the playback buttons of a music bot, and others) show the reason too, and so do lists that cannot be loaded. What the reason points to:
 
 - **A missing permission, with its name.** The query login of the connection lacks it on the TeamSpeak server, or its value is too low. Your role in this app is not the cause; that has a message of its own ("Your role in this app does not allow this").
 - **"TeamSpeak refused it", with a number.** TeamSpeak's own answer, passed on as it came.
+- **TeamSpeak changed nothing.** The entry is already gone, for example a privilege key that was used in the meantime, or it already was the way you wanted it. Reload the page to see the current state.
 - **TeamSpeak or the manager could not be reached.** Two different things: the first is the connection between the manager and TeamSpeak ([below](#the-connection-wont-establish)), the second the one between your browser and the manager, for example during a restart.
 - **The manager did not answer in time.** The action may still have been carried out, so look before you repeat it.
 - **TeamSpeak refuses every query from the manager's address.** The address is banned, or TeamSpeak's flood protection stepped in after too many queries in a short time. TeamSpeak's own words follow in brackets; if they name a waiting time, the block lifts by itself after it.
 - **An unexpected error in the backend.** The cause is only in the backend's log.
+- **"Could not copy".** Browsers only let a page use the clipboard over https or on localhost. Select the text and copy it by hand, or put the manager behind https.
 
 ## The connection won't establish
 
@@ -271,4 +273,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.56, last edited 24.12.2026
+v1.57, last edited 24.12.2026
