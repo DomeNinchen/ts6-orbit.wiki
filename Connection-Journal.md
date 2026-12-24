@@ -27,7 +27,7 @@ Not recorded: the token refresh a signed-in browser does every quarter of an hou
 
 One row per **client connection**: the nickname, the unique ID, the address, the client's version and platform, which connection and virtual server, when it joined and - when it has left - when, how long it stayed and the reason TeamSpeak gave (`leaving`, `connection lost`, ...). A client that is still there shows as *online now*.
 
-How the joins are seen depends on the connection, and **Settings → Connections** has a *Record who joins* switch for each of them:
+Each connection has a *Record who joins* switch, under **Settings → Connections** and on this page's [*Settings* tab](#keeping-it). How the joins are seen depends on the connection:
 
 * **With an SSH login** the app listens to the server's live events. Nothing is missed, however short the visit, and every end comes with its reason. TeamSpeak's event carries no address, so each join is followed by one question to the server for it.
 * **Without SSH** (or while it is down) the app asks the server who is there every 15 seconds. A client that joins and leaves between two questions is not seen, and the end of a session has no reason - the page shows "the end was not seen".
@@ -48,13 +48,15 @@ When the app restarts, clients that stayed keep their row; the ones that left me
 
 ## Reading it
 
+The page follows the server selector at the top. With a single server chosen it shows the TeamSpeak entries of that virtual server and **every sign-in to the web interface** - those belong to no server, and a failed sign-in should not drop out of sight because a server is chosen. **All servers**, the selector's first entry on this page, shows everything. The **By address** tab and the country filter follow the selector as well.
+
 The page opens on the last seven days. Above the list:
 
 * a search for part of an **account name, nickname, unique ID, connection name or address**,
 * the **period** (24 hours, 7 days, 30 days, everything),
 * the **source** (web or TeamSpeak), the **event** and the **result**,
 * the **country**, once a country database is installed - the list offers the countries that occur, with how many entries each has,
-* for TeamSpeak, the **server** connection (when there is more than one) and **Online now**, which keeps just the clients on a server right now,
+* for TeamSpeak, **Online now**, which keeps just the clients on a server right now,
 * an **address chip** - click any address in the list and the list narrows to exactly that address; the chip's cross or *Reset filters* takes it away.
 
 Click a column heading to sort by it (time, source, event, result, account, address, country, details); a second click reverses it. The list is sorted and paged by the server, 25, 50, 100 or 200 entries at a time, so it stays fast on a large journal, and it refreshes itself every 15 seconds. Addresses sort as text, not by number.
@@ -113,11 +115,11 @@ The **Settings** tab of the page:
 * **Keep for (days)** - 30 by default, 1 to 365.
 * **Keep at most (entries)** - 100 000 by default, 1 000 to 1 000 000. Beyond it the oldest entries go first, whatever their age.
 * The journal is pruned every hour, once at start, and **at once** when you save the settings.
-* **TeamSpeak servers watched** lists each virtual server that is being watched - by live events or every 15 seconds - with how many clients are on it, and says why one cannot be: no API key and no SSH login, SSH refused, the server not answering, or no permission to see addresses.
+* **TeamSpeak servers watched** has the *Record who joins* switch of the chosen connection, or with **All servers** one for every connection and two buttons for all at once. The switch belongs to the connection, so it applies to all its virtual servers. Switching off asks first and names the connections, because [Raid Protection](Raid-Protection) stops working there too. Below a switched-on connection stands each virtual server that is being watched - by live events or every 15 seconds - with how many clients are on it, and says why one cannot be: no API key and no SSH login, SSH refused, the server not answering, or no permission to see addresses.
 * **Country lookup** is described [above](#the-country-of-an-address).
-* **Clear the journal** deletes everything after a confirmation; the page says how many entries are stored and how old the oldest is.
+* **Clear the journal** deletes everything after a confirmation, whichever server is chosen at the top; the page says how many entries are stored and how old the oldest is.
 
 Addresses are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-sign-ins) lists everything the app stores.
 
 ***
-v0.5, last edited 10.11.2026
+v0.6, last edited 24.12.2026

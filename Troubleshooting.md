@@ -243,9 +243,10 @@ Live events use an SSH query session of their own ([why SSH](Getting-Started#why
 
 ## The Connection Journal shows no TeamSpeak clients
 
-Open the [Connection Journal](Connection-Journal)'s **Settings** tab and look at **TeamSpeak servers watched**: it lists each virtual server that is being watched, how (live events or every 15 seconds) and how many clients it has right now. What it says tells you where to look:
+Open the [Connection Journal](Connection-Journal)'s **Settings** tab and look at **TeamSpeak servers watched**. It shows the connection chosen at the top, or every one with **All servers**: whether its joins are recorded, which of its virtual servers are being watched, how (live events or every 15 seconds) and how many clients it has right now. What it says tells you where to look:
 
-- **The connection is not listed.** Recording is off (the master switch on that tab, or *Record who joins* in **Settings → Connections** for this connection), or the connection is disabled.
+- **Nothing stands below the connection.** Recording is off (the master switch on that tab, or the connection's own switch next to its name), or the connection is disabled.
+- **Clients of another server are missing in the list.** The list follows the server selector at the top; choose **All servers** to see them all.
 - **It is listed as "not watched".** It has neither an API key nor an SSH login (a connection that only runs music bots), so there is nothing to ask the server with.
 - **"The SSH login does not work".** The connection has no API key and its SSH login is refused or not reachable. See [Event triggers and chat commands don't fire](#event-triggers-and-chat-commands-dont-fire) for the usual causes. The journal does not retry a refused SSH login for 15 minutes unless the credentials change, because repeated failed logins can trip the server's own query ban.
 - **"The server did not answer".** The WebQuery connection to it failed the last time it was asked. Nothing is closed because of that: a failure to look is not an end.
@@ -270,4 +271,4 @@ The country comes from a database file on your server ([how](Connection-Journal#
 For **this app's** own logs — the backend, the bot engine, the music bots — use `docker compose logs -f backend` instead.
 
 ***
-v1.55, last edited 24.12.2026
+v1.56, last edited 24.12.2026
