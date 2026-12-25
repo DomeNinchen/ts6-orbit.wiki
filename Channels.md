@@ -71,7 +71,7 @@ Tick the boxes in front of two or more channels and press **Edit Selected**. (Wi
 
 ## Channel icons
 
-A channel can show an icon from the virtual server's **icon pool**.
+A channel can show an icon from the virtual server's **icon pool**. TeamSpeak clients show it next to the channel's name, and so do the [server widgets](Widgets#channel-icons).
 
 - In the **General** tab, **Choose icon...** opens a picker with the icons already in the pool, and the **×** next to the icon removes it. The picker only chooses: to add an icon, upload it on the [Icons](Icons) page first.
 - **Choosing needs the SSH credentials of the server connection.** TeamSpeak's WebQuery has no file-transfer commands, so the picker and the Icons page read the pool over SSH ServerQuery. Without them the picker says so — see [Getting Started](Getting-Started#why-ssh-is-optional-and-what-you-lose-without-it).
@@ -96,4 +96,4 @@ The delete button asks for confirmation. Before the channel goes, the manager ta
 **Several channels at once:** tick them and press **Delete Selected**. The confirmation lists the channels that will go; their sub-channels go with them, so a ticked sub-channel of a ticked channel is not listed separately. One backup is taken first, and the notice offers the same way back. If some channels cannot be deleted, a window lists them with the reason. Deleting needs the **channels.delete** right.
 
 ***
-v0.15, last edited 24.12.2026
+v0.16, last edited 25.12.2026

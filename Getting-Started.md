@@ -38,9 +38,9 @@ Everything else runs over WebQuery alone: the permission editor, groups, clients
 
 The reason is structural rather than arbitrary. WebQuery is request/response: the manager can ask questions and issue commands, but the server has no way to push an event back over it, and it has no file-transfer commands at all. Subscribing to events needs a connection that stays open, which is what SSH ServerQuery provides.
 
-So if you never want event-driven automation, a live event feed or a file browser, you can skip SSH entirely and nothing else is diminished.
+So if you never want event-driven automation, a live event feed or a file browser, you can skip SSH entirely.
 
-One thing works without SSH but is better with it: the [Connection Journal](Connection-Journal#teamspeak). With an SSH login it listens to the server's live events and misses no join, however short, and every leave comes with the reason TeamSpeak gave. Without one it asks the server who is there every 15 seconds, so a visit shorter than that is not seen and a leave has no reason.
+Two things work without SSH but are better with it. The first is the [server widgets](Widgets): without an SSH login they leave out the pictures that lie on the TeamSpeak server: the [channel icons](Widgets#channel-icons), the server group icons and the [channel banners](Widgets#channel-banners) stored there. The second is the [Connection Journal](Connection-Journal#teamspeak). With an SSH login it listens to the server's live events and misses no join, however short, and every leave comes with the reason TeamSpeak gave. Without one it asks the server who is there every 15 seconds, so a visit shorter than that is not seen and a leave has no reason.
 
 ## What the API key actually is
 
@@ -60,4 +60,4 @@ Store it like a root password. The manager encrypts it at rest (see `ENCRYPTION_
 New to TeamSpeak's permission system? [Permissions](Permissions) explains the five layers and which one wins — that is where most administration time gets lost.
 
 ***
-v0.13, last edited 19.12.2026
+v0.14, last edited 25.12.2026

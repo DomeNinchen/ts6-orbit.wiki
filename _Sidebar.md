@@ -333,6 +333,7 @@
 * [Creating one](Widgets#creating-one)
 * [Visible channels](Widgets#choosing-the-visible-channels)
 * [Spacer channels](Widgets#spacer-channels)
+* [Channel icons](Widgets#channel-icons)
 * [Channel banners](Widgets#channel-banners)
 * [Releasing a channel for banners](Widgets#releasing-a-channel-for-banners)
 * [Public server page](Widgets#the-public-server-page)
