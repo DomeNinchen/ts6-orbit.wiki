@@ -2,12 +2,14 @@
 
 A widget is an embeddable, public snapshot of a server — the kind of live status banner you put on a website or forum so visitors can see who's online without opening TeamSpeak. A widget can also be a complete [public server page](#the-public-server-page) with the channel tree and join links. You manage them from the **Embed widgets** button on the Dashboard. It needs the permission *Embed widgets and public server pages*, which only Admin holds by default; under Settings → Roles it can be given to other roles, and someone who holds it sees and changes only the widgets of the virtual servers they can access. Not to be confused with the dashboard's own [tiles](Dashboard#arranging-the-tiles), which every user arranges for themselves.
 
+The widget manager follows the server selector (from frontend 4.26.0): with a single server chosen it lists the widgets of that virtual server, with **All servers** those of every virtual server you can access. If there are widgets on other servers, a notice above the list says how many, and **Show all servers** in it lists them all without closing the dialog.
+
 ## Creating one
 
 In the widget manager, **Create** and set:
 
 - **Name** — for your own reference.
-- **Server** and **Virtual Server ID** — which server it reports on.
+- **Server** and **Virtual Server ID** — which server it reports on. The server chosen in the server selector is filled in; with **All servers** it is the last single one you had chosen.
 - **Theme** — a visual style for the rendered banner.
 - **Show Channel Tree** / **Show Clients** — what the widget includes.
 - **Hide Empty Channels** and **Max Channel Depth** — trim a large tree down to something that fits in a banner (the public page always shows the full depth).
@@ -159,4 +161,4 @@ A widget shows only what you enabled — channel tree and/or client list for the
 The live page and the public server page store nothing in the visitor's browser and show no storage notice, because they are opened by visitors or sit on somebody else's site; see [Privacy and Hosting](Privacy-and-Hosting#widgets-on-other-sites).
 
 ***
-v0.19, last edited 25.12.2026
+v0.20, last edited 25.12.2026

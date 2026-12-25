@@ -15,7 +15,7 @@ The dashboard is made of twelve **tiles**, and every user can arrange them for t
 - **Support** — waiting clients, available supporters and the longest current wait of the [support queues](Support-Queue), one line per queue when there are several, refreshed every 10 seconds. It only appears while the virtual server has a queue switched on, and only for users who may see the server's client list.
 - **Online by group** — who is connected from the server groups you pick, with their channel; see [Online by group](#online-by-group).
 
-Admins also have an **Embed widgets** button in the header. It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
+Whoever may manage embed widgets (by default only Admin) also has an **Embed widgets** button in the header, with a single server as well as with [All servers](#all-servers-at-a-glance) (from frontend 4.26.0). It manages the embeddable [widgets](Widgets) for other websites — a separate feature that has nothing to do with the dashboard's own tiles.
 
 ## All servers at a glance
 
@@ -135,4 +135,4 @@ With **All servers** in the selector the Statistics page shows every server belo
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.21, last edited 25.12.2026
+v0.22, last edited 25.12.2026
