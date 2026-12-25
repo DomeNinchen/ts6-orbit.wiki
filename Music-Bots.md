@@ -68,7 +68,11 @@ A bot's card on the **Bots** tab says what it is doing while it isn't connected 
 
 - **Connecting** — an attempt is running right now.
 - **Retrying** — the last attempt failed. The card shows the retry number (of 10) and a countdown to the next attempt. The pauses grow with every failure, and the **Stop** button cancels the retries.
-- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong or missing server password, a full server, a permission the bot needs to connect, an identity whose security level is below what the server requires, or the bot's unique ID already being connected - see [The bot's identity](#the-bots-identity)). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
+- **Failed** — no further automatic attempt. Either the bot gave up after the 10th retry, or the server refused it for good (a real ban, a wrong or missing server password, a full server, a permission the bot needs to connect, an identity whose security level is below what the server requires, the bot's unique ID already being connected - see [The bot's identity](#the-bots-identity) - or a nickname TeamSpeak does not accept). Press **Start** to try again once the cause is fixed; a manual start counts from one again.
+
+**The nickname** needs 3 to 30 characters; spaces around it do not count, and TeamSpeak leaves out some decorated letters (for example 𝕄𝕦𝕤𝕚𝕜). A new nickname shows from the next track or the next connection on. From backend 4.19.1 a name of the wrong length is refused when you save it.
+
+**Start** right after **Stop** first lets the old connection end, which takes half a second at most. While an attempt is already connecting, another **Start** is refused and says so (backend 4.19.1 and later).
 
 Each state shows the reason below the headline in the server's own words — a ban's reason and the time left, the flood protection, an unresolvable host, a timeout — with a plain sentence for each kind of refusal. A **Start** that fails shows the same reason in its notification instead of a generic error. The list refreshes by itself every few seconds while a bot is connecting or waiting. Causes and fixes: [Troubleshooting](Troubleshooting#a-music-bot-wont-connect-or-play).
 
@@ -384,4 +388,4 @@ yt-dlp needs cookies for those. Manage them under **Settings → YouTube** — u
 The same cookies help when YouTube takes the server for a bot and asks for a sign-in, which can happen with any video, not only restricted ones. The error message says which of the two it is.
 
 ***
-v0.41, last edited 24.12.2026
+v0.42, last edited 25.12.2026
