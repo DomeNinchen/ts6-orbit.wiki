@@ -78,7 +78,7 @@ The choice applies to the **Server monitoring** and **Online users** tiles and t
 
 The **Online by group** tile lists who is connected from the server groups you choose, for example your admins and moderators. Its gear button opens the choice: tick the groups and set how many members each one lists (five unless you change it). The rest of a group shows as *+N more*, and every listed member comes with the channel they are in. The tile refreshes every 10 seconds.
 
-An icon in front of each name shows the same status as the [channel tree](Channels#clients-in-the-tree): active (green circle), away (moon, with the away message when you point at it) or idle (clock, dimmed). A small icon after the name marks a muted microphone or muted speakers. When someone counts as idle follows your own **Idle after** setting on the Channels page (five minutes unless you change it).
+An icon in front of each name shows the same status as the [channel tree](Channels#clients-in-the-tree): active (green circle), away (moon, with the away message when you point at it) or idle (clock). A small icon after the name marks a muted microphone or muted speakers. When someone counts as idle follows your own **Idle after** setting on the Channels page (five minutes unless you change it).
 
 - The choice belongs to **your account** and to **one virtual server**, because server groups differ from server to server. Other users pick their own.
 - It follows the same rule as the online count: ServerQuery logins never appear, and this manager's music bots stay out when the online count leaves them out. A group you pick explicitly is always shown, even if the online count ignores it.
@@ -135,4 +135,4 @@ With **All servers** in the selector the Statistics page shows every server belo
 The manager does not offer a Prometheus metrics endpoint; its figures are meant to be read on the Dashboard and the Statistics page. If you need one, it can be added on request: open an issue.
 
 ***
-v0.20, last edited 24.12.2026
+v0.21, last edited 25.12.2026

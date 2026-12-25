@@ -53,7 +53,7 @@ A section TeamSpeak refuses to show says *Not available (TeamSpeak refused acces
 | **Nickname** | Bans exactly this nickname, in any capitalisation. (The rule is the nickname as an anchored pattern with its special characters escaped, so it does not catch nicknames that merely contain it.) |
 | **IP address** | Bans the last known address — and so everyone else who connects from it. (Again an exact, anchored pattern.) |
 
-An item is greyed out when none of the selected profiles has a value for it (no address on record, say); if only some have none, the dialog tells you how many get no rule. **Duration:** one hour (the default), one day, one week, 30 days or permanent; the reason is optional. With more than one profile, the button first reads **Check**: the dialog shows how many profiles would get rules and which would be skipped, and why (no value for the ticked items, or a profile that no longer exists); the next click bans. Changing the ticked items drops the check. Afterwards a short message confirms it; if a profile got no rule or a rule failed, a window lists each one with the reason.
+An item cannot be ticked when none of the selected profiles has a value for it (no address on record, say); if only some have none, the dialog tells you how many get no rule. **Duration:** one hour (the default), one day, one week, 30 days or permanent; the reason is optional. With more than one profile, the button first reads **Check**: the dialog shows how many profiles would get rules and which would be skipped, and why (no value for the ticked items, or a profile that no longer exists); the next click bans. Changing the ticked items drops the check. Afterwards a short message confirms it; if a profile got no rule or a rule failed, a window lists each one with the reason.
 
 A ban from the [Connection Journal](Connection-Journal#banning-an-address) works the other way round: it starts from an address that was seen, not from a profile.
 
@@ -87,4 +87,4 @@ The file is made in your browser; nothing about the export is stored on the serv
 The list contains **IP addresses**. They are data your TeamSpeak server reports to your admins, and in many places count as personal data — see [Privacy and Hosting](Privacy-and-Hosting#what-your-own-hosting-adds).
 
 ***
-v0.8, last edited 12.12.2026
+v0.9, last edited 25.12.2026

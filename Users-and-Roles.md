@@ -58,7 +58,7 @@ A server connection added **without an API key** offers only the music bots and 
 **Settings → Roles** (admins only) lists every role with how many permissions it holds and how many accounts have it.
 
 * **Built-in roles** — open one to tick what it may do, from the full list of permissions. A changed role is marked *changed* and gets a button to reset it to its defaults. Admin cannot be changed, and the built-in roles keep their names and cannot be deleted.
-* **Roles of your own** — give one a name and tick its permissions; it then appears in the role menu of **Settings → Users** like the built-in ones. It can hold any permission except those that let someone raise privileges (see *Choose with care* above), which are greyed out. A role can only be deleted once no account has it any more; the message names the accounts that still do.
+* **Roles of your own** — give one a name and tick its permissions; it then appears in the role menu of **Settings → Users** like the built-in ones. It can hold any permission except those that let someone raise privileges (see *Choose with care* above), which cannot be ticked. A role can only be deleted once no account has it any more; the message names the accounts that still do.
 
 A change applies to everyone with that role at once: the backend checks the next request against it, and pages that are open pick it up within about a minute, without signing anyone out. Changes to roles land in the [Change Log](Change-Log) like changes to users.
 
@@ -99,4 +99,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.20, last edited 18.12.2026
+v0.21, last edited 25.12.2026
