@@ -19,7 +19,7 @@ One row for every request that **changes** something - creating, editing, deleti
 
 **Downloading a [backup](Backups)** is recorded too, although it changes nothing: a backup holds password hashes and encrypted credentials. So is a scheduled backup that failed, as a change by *system*, and a restore: the restored log gets an entry for it at the start. A [temporary group membership](Server-and-Channel-Groups#temporary-memberships) that the manager removes when its time is up is recorded as a change by *system* as well. A TeamSpeak user who gives themselves a group or takes one away in the [self-service portal](Self-Service-Portal#groups) appears as `Portal: <nickname> (<unique ID>)` with the role *Self-service portal* and the area `portal`. A correction of a client's time on the [Rank System](Rank-System#correcting-a-time) page appears in the area `ranks`, with its required reason among the values sent; the tier group changes that follow from it and from the rank system's own counting are not rows of their own.
 
-**A user's own account** is recorded too: changing their password, switching two-factor authentication on or off, and the interface language.
+**A user's own account** is recorded too: changing their password, switching two-factor authentication on or off, the interface language, and setting or removing a profile picture (only that it happened, never the picture).
 
 **Not recorded:**
 
@@ -100,4 +100,4 @@ The **Settings** tab of the page:
 Addresses, and who changed what, are personal data in many places, so how long to keep them is your decision. This page is not legal advice; [Privacy and Hosting](Privacy-and-Hosting#what-the-server-keeps-about-changes) lists what the app stores.
 
 ***
-v0.13, last edited 19.12.2026
+v0.14, last edited 26.12.2026

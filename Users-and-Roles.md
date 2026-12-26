@@ -50,7 +50,7 @@ A server connection added **without an API key** offers only the music bots and 
 
 * **Add User** asks for a username, a display name, a password and a role (Viewer by default).
 * **The role** is a menu in the row (the built-in roles, then your own), **Enabled** a switch: a disabled account cannot sign in. On your own row both are locked. Picking another role first shows what it may do on the assigned servers, and the change is only saved once you confirm it; **Add User** shows the same list under the role field. A role change takes effect on the account's next request, without signing it out.
-* The row's buttons: **Edit** (username and display name), **Server access** (only for non-admins — an admin sees every server), **Sessions**, **Reset password** (at least 6 characters; it replaces the password at once) and **Delete**, which asks first and is permanent.
+* The row's buttons: **Edit** (username, display name and [profile picture](#your-own-account)), **Server access** (only for non-admins — an admin sees every server), **Sessions**, **Reset password** (at least 6 characters; it replaces the password at once) and **Delete**, which asks first and is permanent.
 * **Sessions** lists one entry per device or browser the account is signed in on. **Revoke** forces that device to sign in again; **Revoke All** does it for all of them. Revoking your own current session signs you out too.
 
 ## Changing roles and adding your own
@@ -76,6 +76,10 @@ Admins are never limited by this - they reach every connection and virtual serve
 
 **Settings → Account**, for every role:
 
+* **Profile Picture** (from backend 4.21.0 and frontend 4.30.0): upload, change or remove a picture of your own - PNG, JPEG or WebP, up to 1 MB, shown round and cut to its middle. It belongs to your account, not to a TeamSpeak server. It shows at the top right and wherever your account is named, for example in the user list, the change log and the connection journal; without one the usual symbol stays.
+  * Everyone who can sign in may see it. The [public pages, widgets](Widgets) and the [self-service portal](Self-Service-Portal) never show it.
+  * An admin can set or remove the picture of any account under **Settings → Users → Edit**.
+  * If a reverse proxy of your own refuses the upload, raise its request-size limit a little above 1 MB (nginx: `client_max_body_size`, 1 MB by default).
 * **Change Password:** the current password, then the new one twice (at least 6 characters).
 * **Two-Factor Authentication:** a one-time code from an authenticator app (Google Authenticator, Authy and similar) on top of the password.
   1. **Enable 2FA** shows a QR code to scan — or a key to type in by hand — and asks for the 6-digit code the app then shows.
@@ -99,4 +103,4 @@ Under **Settings → SSO**, point the app at any standard OpenID Connect provide
 Then enable it. A first-time SSO login always lands as a **Viewer** with no server access — promote them and assign servers manually afterwards. This is deliberate: it means simply having an account at your identity provider never grants access to a server on its own. Local username/password sign-in stays available next to it.
 
 ***
-v0.21, last edited 25.12.2026
+v0.22, last edited 26.12.2026

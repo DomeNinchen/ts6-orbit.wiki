@@ -7,7 +7,7 @@ The installation-wide admin tasks that don't belong to any one server. Almost al
 | Tab | Who | What it is for |
 |---|---|---|
 | **Connections** | admins | The TeamSpeak servers the manager talks to — [below](#connections), and the setup guides ([same machine](Setup-Same-Machine), [elsewhere or rented](Setup-Remote-or-Hosted)) |
-| **Account** | everyone | Your own password, two-factor authentication and your Telegram link — [Users and Roles](Users-and-Roles#your-own-account), [Telegram Bot](Telegram-Bot#linking-your-telegram-account) |
+| **Account** | everyone | Your own profile picture, password, two-factor authentication and your Telegram link — [Users and Roles](Users-and-Roles#your-own-account), [Telegram Bot](Telegram-Bot#linking-your-telegram-account) |
 | **WebGui** | everyone | Your theme, accent and language; for admins also the installation defaults and the storage notice — [Themes and Appearance](Themes-and-Appearance), [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice) |
 | **Users** | admins | Accounts, roles, server access and sessions — [Users and Roles](Users-and-Roles#managing-users) |
 | **Roles** | admins | What each role may do, and roles of your own — [Users and Roles](Users-and-Roles#changing-roles-and-adding-your-own) |
@@ -75,4 +75,4 @@ Age-restricted and members-only video needs YouTube cookies, managed under **Set
 **Settings → WebGui** has a switch for the small notice about what the interface keeps in the browser. It is on by default, applies to everyone including the login page, and is purely informational. What it says, what it is not, and what your own hosting adds are on [Privacy and Hosting](Privacy-and-Hosting#the-storage-notice).
 
 ***
-v0.18, last edited 24.12.2026
+v0.19, last edited 26.12.2026
