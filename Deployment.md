@@ -201,7 +201,7 @@ These database steps add a second or two to every start.
 
 During the build the old containers keep serving as usual. Only when `docker compose up` replaces them is nobody answering for a few seconds (more if the backend takes long to start). The same happens with the scheduled restart.
 
-* **Pages that are already open** show a notice that the manager is not reachable and carry on by themselves once it answers again: they reload if the update brought a new frontend, otherwise they only fetch fresh data, so nothing typed into a form is lost. Nothing to configure.
+* **Pages that are already open** show a notice that the manager is not reachable and carry on by themselves once it answers again: they reload if the update brought a new frontend, otherwise they only fetch fresh data, so nothing typed into a form is lost. Nothing to configure. A visible page looks for this every 15 seconds, and at once when you come back to its tab (from backend 4.19.2 and frontend 4.27.4). If the restart was over before it looked, there is no notice: the page fetches fresh data, and for a new frontend a bar offers **Reload page**.
 * **A page opened in exactly that moment** (a restored tab after starting the browser, say) reaches nobody. With a reverse proxy of your own in front of the manager, the visitor gets that proxy's bare `502 Bad Gateway` and has to reload by hand. The proxy can answer with a small page instead that reloads itself. In nginx, roughly the following; it is a sketch - which file it goes into depends on your distribution and setup, and the wording is yours to change:
 
 ```nginx
@@ -247,4 +247,4 @@ The [Backups](Backups) page backs up the database on demand or on a schedule, do
 Credentials inside the database are encrypted with `ENCRYPTION_KEY`, so a backup is only restorable together with that key. Keep it somewhere separate from the backup. Restored files have to belong to uid `1000` again ([above](#running-unprivileged)); for the named volumes of the compose file the next `docker compose up` takes care of that.
 
 ***
-v0.27, last edited 19.12.2026
+v0.28, last edited 26.12.2026
