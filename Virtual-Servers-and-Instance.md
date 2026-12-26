@@ -15,6 +15,15 @@ The page opens with four counters — **Servers** (online + offline), **Autostar
 
 **Create Server** asks for a name, the number of slots (32 by default), optionally a port (empty means the first free one) and whether it should start together with the instance.
 
+### All servers on this page
+
+With **All servers** in the server selector (from frontend 4.28.0) the page shows every connection below the other, each with its name, its own counters, its virtual servers and its own **Create Server** button.
+
+* **An action only affects the connection it belongs to.** The dialogs for creating and deleting name that connection. **Stop** does not ask here either.
+* **Select** makes a virtual server the one the rest of the app works on. This page stays on **All servers** and marks it.
+* **A click on a connection's name** opens that connection alone.
+* A connection without an API key has no virtual servers to show and says so. One that cannot be reached or is disabled shows the reason.
+
 ### Deleting a virtual server
 
 **Delete** works only on a **stopped** virtual server; on a running one the button is greyed out and says to stop it first. So deleting is always two steps: **Stop** (which disconnects everybody), then **Delete**.
@@ -85,4 +94,4 @@ The **Instance** page is the view from above:
 Per user: an upload quota and a download quota in MB, and an upload and download bandwidth in bytes per second. `0` means unlimited.
 
 ***
-v0.6, last edited 26.11.2026
+v0.7, last edited 26.12.2026

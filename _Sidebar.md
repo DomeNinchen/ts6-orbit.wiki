@@ -82,6 +82,7 @@
 <summary><a href="/DomeNinchen/ts6-orbit/wiki/Virtual-Servers-and-Instance">Virtual Servers and Instance</a></summary>
 
 * [Virtual Servers](Virtual-Servers-and-Instance#virtual-servers)
+* [All servers on this page](Virtual-Servers-and-Instance#all-servers-on-this-page)
 * [Deleting a virtual server](Virtual-Servers-and-Instance#deleting-a-virtual-server)
 * [Instance](Virtual-Servers-and-Instance#instance)
 * [Advanced Settings](Virtual-Servers-and-Instance#advanced-settings)
